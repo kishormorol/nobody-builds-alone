@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody Builds Alone • Meet the people behind your dependencies</title>
+<meta name="description" content="Turn a public GitHub project into a universe of open-source contributors. Trace dependency paths, play the credits and share your mosaic.">
+<meta name="theme-color" content="#0b0b0e"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Nobody Builds Alone"><meta property="og:description" content="How many people helped build your software? Explore the open-source projects behind your app.">
+<meta property="og:image" content="https://kishormorol.github.io/nobody-builds-alone/assets/social.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="33">Nobody Builds Alone</a>
+<nav><button id="method">How it works</button><a class="git" href="https://github.com/kishormorol/nobody-builds-alone" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2 4.4 4.4 0 0 1 .1-3.3s1-.4 3.4 1.2a11 11 0 0 1 6.2 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.3a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3.2c0 .4.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>Star on </span>GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div id="home">
+<div class="eyebrow"><i></i> Open source credits</div>
+<h1>Nobody<br>builds <em>alone.</em></h1>
+<p>See the people behind your software. Turn a GitHub repo into a living map of its dependencies and their contributors.</p>
+</div>
+<div id="result" hidden>
+<button class="back" id="back">← Another project</button>
+<p id="repo"></p>
+<h1><span id="total"></span><br><em>accounts.</em></h1>
+<p id="summary"></p>
+<div class="actions"><button class="primary" id="share">Share credits ↗</button><button class="outline" id="film">▶ Play reveal</button></div>
+</div>
+<div id="start">
+<form id="search">
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M20 16H6a2 2 0 0 0-2 2M9 7v5l2-1.6 2 1.6V7Z"/></svg>
+<input id="query" aria-label="Public GitHub repository" placeholder="owner/repository" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
+<button class="primary" id="go">Explore <b>→</b></button>
+</form>
+<div id="message" role="status"></div>
+<div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button></div>
+<small>Public GitHub repos with a root package.json</small>
+</div>
+</div>
+<div class="stage">
+<canvas id="sky" width="840" height="840" aria-label="Interactive contributor map. Drag to rotate or select a contributor. A searchable list follows below."></canvas>
+<div id="tip" hidden></div>
+<div id="caption" hidden></div>
+<div class="controls"><button id="pause" aria-label="Pause motion">Ⅱ</button><div class="switch"><button data-view="universe" aria-pressed="true">Universe</button><button data-view="mosaic">Mosaic</button><button data-view="credits">Credits</button></div></div>
+</div>
+</section>
+<section class="bar"><div><small id="tag">Featured project</small><a id="featured" target="_blank" rel="noopener"></a></div><div class="metrics"><div><strong id="count"></strong> accounts</div><div><strong id="upstream"></strong> upstream repos</div></div><a href="#people" class="jump">Explore contributors ↓</a></section>
+<section id="people">
+<div class="eyebrow"><i></i> Trace a connection</div>
+<h2>Who’s in the credits?</h2>
+<p>Select an account to follow its dependency path. You can also search across all three featured snapshots.</p>
+<div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Include all examples</label></div>
+<div id="list"></div><button id="more" class="outline">Load more</button>
+<details><summary>Coverage and source repositories</summary><p id="coverage"></p><div id="sources"></div></details>
+</section>
+</main>
+<footer><span>Built by <a href="https://github.com/kishormorol">Kishor Morol</a> and the open-source community.</span><a href="https://github.com/kishormorol/nobody-builds-alone">View source ↗</a></footer>
+<dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<template id="about">
+<h2>How it works</h2>
+<p>We read a public repository’s root package.json and, where available, its npm lockfile. We follow up to four levels of runtime dependencies and check up to 32 distinct package names against the npm registry. Without a locked or exact version, we look up the latest package metadata.</p>
+<p>For up to ten linked GitHub repositories we sample the first 100 contributor records each, exclude GitHub bot types and some bot names, and deduplicate by account ID. Automation can still appear. Photos are representative. Dots and initials stand in for unloaded portraits.</p>
+<p>These connections show contributions to upstream repositories across their history. They don’t establish authorship of code in a particular release. Private projects, inaccessible sources, unlinked commits and non-code contributions may be missing.</p>
+<p>Search runs in your browser. GitHub receives repository and avatar requests. npm receives package names and versions. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
+</template>
+<script type="module" src="app.mjs"></script>
+</body></html>

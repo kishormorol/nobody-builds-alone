@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody Builds Alone • Meet the people behind your dependencies</title>
+<meta name="description" content="Turn a public GitHub project into a universe of open-source contributors. Trace dependency paths, play the credits and share your mosaic.">
+<meta name="theme-color" content="#0b0b0e"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Nobody Builds Alone"><meta property="og:description" content="How many people helped build your software? Explore the open-source projects behind your app.">
+<meta property="og:image" content="https://kishormorol.github.io/nobody-builds-alone/assets/social.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22%23ff714f%22%3E%0A%3Cpath%20id%3D%22p%22%20d%3D%22M20%2020C13%2018%200%2012%203%205s15-1%2017%2015Z%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(90%2020%2020)%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(180%2020%2020)%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(270%2020%2020)%22%2F%3E%3C%2Fsvg%3E%0A"><style>:root{color-scheme:dark;--coral:#ff7857;--line:#302f34;--dim:#aaaab4;--panel:#17171c;--paper:#f7f5f0;font:16px Arial,Helvetica,sans-serif;color:var(--paper);background:#0b0b0e}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1550px;padding:0 5.8%;background:radial-gradient(ellipse 45% 570px at 77% 420px,#201a212f,transparent)}
+button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}button{border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--coral)}button:disabled{opacity:.6}input{border:0;background:none;min-width:0}
+:focus-visible{outline:2px solid #ffaf98;outline-offset:3px}
+header,nav,.brand,.git,.actions,.examples,.controls,.switch,form,.bar,.metrics,.filter,footer,.eyebrow,.person,.identity{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.9px;gap:11px}
+nav{gap:32px;font-size:14px}nav button{color:#cac9cf}
+.git,.outline{border:1px solid #444349;padding:12px 17px;border-radius:100px;font-weight:600}
+.git{gap:5px}.git svg{margin-right:4px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:30px 0 34px;min-height:min(76vh,800px)}
+.intro{z-index:1;pointer-events:none;padding:26px 0}.intro>*{pointer-events:auto}
+.eyebrow,small,.back,#repo{font:12px ui-monospace,Menlo,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow{color:var(--coral);gap:10px}.eyebrow i{border-radius:100%;width:7px;height:7px;background:currentColor;box-shadow:0 0 13px var(--coral)}
+h1{font-size:clamp(64px,7.45vw,118px);font-weight:600;line-height:.96;letter-spacing:-.08em;margin:26px 0 24px}
+em{font-family:Georgia,'Times New Roman',serif;color:var(--coral);font-weight:400;letter-spacing:-.07em}
+p{color:#bdbcc5;font-size:17px;line-height:1.6;max-width:46ch}
+.intro p{max-width:420px;margin-bottom:30px;font-size:clamp(16px,1.33vw,20px)}
+form,.filter input[type=search],.copy{border-radius:15px;background:var(--panel);border:1px solid #3a393f}
+form{padding:7px;gap:10px;max-width:510px}form svg{margin-left:10px;color:var(--dim);flex:none}
+form input{width:100%;padding:8px 2px;outline:none!important}
+form:focus-within{border-color:var(--coral)}
+.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--coral);border-radius:10px;color:#1d0f0c;font-size:15px;font-weight:700;gap:14px;padding:0 21px;height:48px;white-space:nowrap}
+.primary:hover{background:#ff9878;color:#160906}.primary b{font-size:21px;font-weight:400}
+.examples{margin:17px 0;gap:9px;color:var(--dim);font-size:13px}.examples button{border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:#d3d2dc}
+.examples button:hover{border-color:var(--coral)}#start small{letter-spacing:.1px;text-transform:none;color:#9796a0}
+#message:not(:empty){color:#ffac91;max-width:440px;font-size:14px;line-height:1.5;margin-top:12px}
+#repo{color:#fff;text-transform:none;font-size:16px;letter-spacing:0;overflow-wrap:anywhere;margin:32px 0 14px}
+.actions{gap:12px;flex-wrap:wrap;font-size:14px}.actions .outline{border-radius:10px;height:48px}
+.stage{position:relative;min-width:0;margin:-20px -5% 0 -3%;text-align:center}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}.controls{justify-content:center;margin-top:-6%;gap:10px;position:relative}
+.switch,#pause{padding:4px;border:1px solid #38373d;background:#111115ec;border-radius:40px;font-size:13px;color:#c6c6cd}
+.switch button{padding:9px 16px;border-radius:30px}.switch [aria-pressed=true]{color:white;background:#303038}
+#pause{width:42px;height:42px}#tip,#caption{pointer-events:none;position:absolute;border-radius:8px;padding:8px 12px;background:#141418e8;border:1px solid #414148;font:13px monospace}
+#caption{bottom:15%;left:50%;transform:translateX(-50%);font:italic clamp(20px,2vw,30px) Georgia,serif;white-space:nowrap}
+.bar,footer{border-block:1px solid var(--line);gap:24px;padding:27px 0;font-size:14px}
+.bar small{display:block;color:var(--dim);font-size:10px;margin-bottom:8px}
+#featured{font-weight:600;overflow-wrap:anywhere}.metrics{gap:32px;color:var(--dim)}
+.metrics strong{color:white;font-size:20px;margin-right:4px}.jump,.back,footer a,dialog a{color:var(--coral)}
+#people{padding:80px 0}h2{font-size:clamp(30px,4vw,60px);letter-spacing:-.056em;margin:20px 0}
+#people p{max-width:65ch}.filter{gap:24px;flex-wrap:wrap;margin:28px 0}.filter input[type=search],.copy{padding:14px;width:min(370px,100%)}
+label{color:#d0cfd5;font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:var(--coral)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-bottom:25px}
+.person{gap:12px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden}
+.person:hover{background:var(--panel)}.person span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person small{display:block;text-transform:none;letter-spacing:0;margin-top:5px;color:var(--dim)}
+.face{flex:none;border-radius:50%;width:42px;height:42px;background:#403745 center/cover;display:grid;place-items:center;font:17px Georgia}
+details{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}summary{cursor:pointer}#sources a{display:block;padding:8px 0;font:14px monospace;overflow-wrap:anywhere}
+footer{color:var(--dim);line-height:1.6}dialog{background:#141418;border:1px solid #36353c;color:var(--paper);width:min(540px,94vw);padding:36px;border-radius:22px}dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog h2{font-size:33px;overflow-wrap:anywhere}dialog p{font-size:15px}#close{position:absolute;right:18px;top:12px;font-size:28px;color:var(--dim)}
+.identity{gap:16px}.path{border-left:1px solid var(--coral);padding:10px 16px;line-height:1.8;overflow-wrap:anywhere;margin:16px 0;background:#ffffff04}
+.copy{width:100%;margin:10px 0;font:13px monospace}.note{color:var(--dim);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:900px){body{padding:0 4%}.hero{grid-template-columns:50% 50%;min-height:auto}.stage{margin:0 -7% 0 -5%}h1{font-size:7.9vw}.metrics{gap:12px}.bar{flex-wrap:wrap}.controls{margin-top:0}.primary{padding:0 14px}}
+@media(max-width:720px){body{padding:0 5%}header{height:68px}.brand{font-size:16px;gap:6px}.brand img{width:25px}nav{gap:12px;font-size:12px}.git{padding:8px 10px}.git span,.git svg{display:none}.hero{display:flex;flex-direction:column;padding:38px 0 25px}.intro{width:100%;padding:0}.intro p{margin:18px 0 20px;line-height:1.45}.eyebrow{font-size:10px}h1{font-size:14vw;margin:18px 0 0;line-height:.93}h1 br{display:none}#home h1 br:after{content:' '}#home h1 br{display:block}.stage{width:107%;margin:0 -3.5%}.controls{margin-top:-4%}.bar{gap:18px}.metrics{width:100%;gap:22px}.examples{margin:12px 0;gap:6px}.examples button{padding:5px 8px}form{gap:6px}form svg{margin-left:4px}.primary{height:43px;gap:6px;font-size:14px}.filter{gap:12px}#people{padding:50px 0}#result h1 span{margin-right:.15em}#repo{margin:14px 0 8px;font-size:14px}dialog{padding:24px}footer{align-items:start}.actions .outline{height:43px}}
+@media(max-width:410px){nav button{font-size:11px}.brand{font-size:14px}.git{padding:7px}nav{gap:7px}.switch button{padding:8px 12px}form svg{display:none}form input{padding-left:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="preview.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22%23ff714f%22%3E%0A%3Cpath%20id%3D%22p%22%20d%3D%22M20%2020C13%2018%200%2012%203%205s15-1%2017%2015Z%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(90%2020%2020)%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(180%2020%2020)%22%2F%3E%3Cuse%20href%3D%22%23p%22%20transform%3D%22rotate(270%2020%2020)%22%2F%3E%3C%2Fsvg%3E%0A" alt="" width="33">Nobody Builds Alone</a>
+<nav><button id="method">How it works</button><a class="git" href="https://github.com/kishormorol/nobody-builds-alone" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2 4.4 4.4 0 0 1 .1-3.3s1-.4 3.4 1.2a11 11 0 0 1 6.2 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.3a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3.2c0 .4.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>Star on </span>GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div id="home">
+<div class="eyebrow"><i></i> Open source credits</div>
+<h1>Nobody<br>builds <em>alone.</em></h1>
+<p>See the people behind your software. Turn a GitHub repo into a living map of its dependencies and their contributors.</p>
+</div>
+<div id="result" hidden>
+<button class="back" id="back">← Another project</button>
+<p id="repo"></p>
+<h1><span id="total"></span><br><em>accounts.</em></h1>
+<p id="summary"></p>
+<div class="actions"><button class="primary" id="share">Share credits ↗</button><button class="outline" id="film">▶ Play reveal</button></div>
+</div>
+<div id="start">
+<form id="search">
+<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M20 16H6a2 2 0 0 0-2 2M9 7v5l2-1.6 2 1.6V7Z"/></svg>
+<input id="query" aria-label="Public GitHub repository" placeholder="owner/repository" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
+<button class="primary" id="go">Explore <b>→</b></button>
+</form>
+<div id="message" role="status"></div>
+<div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button></div>
+<small>Public GitHub repos with a root package.json</small>
+</div>
+</div>
+<div class="stage">
+<canvas id="sky" width="840" height="840" aria-label="Interactive contributor map. Drag to rotate or select a contributor. A searchable list follows below."></canvas>
+<div id="tip" hidden></div>
+<div id="caption" hidden></div>
+<div class="controls"><button id="pause" aria-label="Pause motion">Ⅱ</button><div class="switch"><button data-view="universe" aria-pressed="true">Universe</button><button data-view="mosaic">Mosaic</button><button data-view="credits">Credits</button></div></div>
+</div>
+</section>
+<section class="bar"><div><small id="tag">Featured project</small><a id="featured" target="_blank" rel="noopener"></a></div><div class="metrics"><div><strong id="count"></strong> accounts</div><div><strong id="upstream"></strong> upstream repos</div></div><a href="#people" class="jump">Explore contributors ↓</a></section>
+<section id="people">
+<div class="eyebrow"><i></i> Trace a connection</div>
+<h2>Who’s in the credits?</h2>
+<p>Select an account to follow its dependency path. You can also search across all three featured snapshots.</p>
+<div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Include all examples</label></div>
+<div id="list"></div><button id="more" class="outline">Load more</button>
+<details><summary>Coverage and source repositories</summary><p id="coverage"></p><div id="sources"></div></details>
+</section>
+</main>
+<footer><span>Built by <a href="https://github.com/kishormorol">Kishor Morol</a> and the open-source community.</span><a href="https://github.com/kishormorol/nobody-builds-alone">View source ↗</a></footer>
+<dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<template id="about">
+<h2>How it works</h2>
+<p>We read a public repository’s root package.json and, where available, its npm lockfile. We follow up to four levels of runtime dependencies and check up to 32 distinct package names against the npm registry. Without a locked or exact version, we look up the latest package metadata.</p>
+<p>For up to ten linked GitHub repositories we sample the first 100 contributor records each, exclude GitHub bot types and some bot names, and deduplicate by account ID. Automation can still appear. Photos are representative. Dots and initials stand in for unloaded portraits.</p>
+<p>These connections show contributions to upstream repositories across their history. They don’t establish authorship of code in a particular release. Private projects, inaccessible sources, unlinked commits and non-code contributions may be missing.</p>
+<p>Search runs in your browser. GitHub receives repository and avatar requests. npm receives package names and versions. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
+</template>
+<script type="module">const presets = ['kishormorol/adaptive-ai-scaffold','expressjs/express','microsoft/vscode']
+const valid = /^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/i
+function project(input) {
+  const name = input.trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\/$/,'').replace(/\.git$/i,'')
+  if(!valid.test(name) || /^\.+$/.test(name.split('/')[1])) throw Error('Enter owner/repo or a public GitHub repository URL.')
+  return name
+}
+function source(info) {
+  const value = info?.repository?.url ?? info?.repository ?? ''
+  const match = typeof value==='string' && value.match(/^(?:(?:git\+)?(?:https?|git|ssh):\/\/(?:git@)?github\.com[/:]|git@github\.com:|github:)([^/#?]+\/[^/#?]+)\/?(?:#.*)?$/i)
+  if(!match) return
+  try { return project(match[1]) } catch { return }
+}
+function routes(manifest, lock, limit=32) {
+  const out=[], seen=new Set(), queue=[{deps:manifest.dependencies,path:[],dir:''}]
+  for(const {deps,path,dir} of queue) {
+    for (const [name,spec] of Object.entries(deps??{})) {
+      if(!/^(?:@[a-z0-9._-]+\/)?[a-z0-9][a-z0-9._-]*$/i.test(name) || seen.has(name) || typeof spec!=='string' || /:|\/|^file|^workspace/.test(spec)) continue
+      let base=dir, key
+      while(true){
+        key=base+'node_modules/'+name
+        if(lock?.packages?.[key] || !base) break
+        base=base.slice(0,base.lastIndexOf('node_modules/'))
+      }
+      const entry=lock?.packages?.[key]
+      // Only send public registry package names to npm.
+      if(entry?.link || (entry?.resolved && !entry.resolved.startsWith('https://registry.npmjs.org/'))) continue
+      const version=entry?.version || spec
+      const ref=/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version)?version:'latest'
+      const route={name,ref,path:path.concat(name)}
+      seen.add(name)
+      out.push(route)
+      if(out.length>=limit) return out
+      if(entry && path.length<3) queue.push({deps:entry.dependencies,dir:key+'/',path:route.path})
+    }
+  }
+  return out
+}
+function combine(groups) {
+  const map=new Map()
+  groups.forEach(({users},i)=> {
+    for(const {id,login,type} of users) {
+      if(type!=='User' || !Number.isSafeInteger(id) || id<=0 || !/^[a-z\d-]+$/i.test(login) || /(?:^|-)bot$|\[bot\]$/i.test(login)) continue
+      if(!map.has(id)) map.set(id,{id,login,via:[]})
+      map.get(id).via.push(i)
+    }
+  })
+  return [...map.values()]
+}
+async function read(url,signal) {
+  const res=await fetch(url,{signal:signal??AbortSignal.timeout(15000),credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!res.ok) throw Object.assign(Error('Request failed ('+res.status+')'),{status:res.status})
+  if(Number(res.headers.get('content-length'))>8000000) throw Error('File too large')
+  return res.json()
+}
+async function pool(items, count, job) {
+  let next=0
+  const results=[]
+  await Promise.all(Array.from({length:Math.min(count,items.length)},async()=>{
+    while(next<items.length) { const i=next++; results[i]=await job(items[i]) }
+  }))
+  return results
+}
+async function build(input,{json=read,progress=()=>{},maxSources=10,signal}={}) {
+  const repo=project(input)
+  const base='https://raw.githubusercontent.com/'+repo+'/HEAD/'
+  progress('Reading the public project manifest…')
+  const [manifest,lock]=await Promise.all(['package.json','package-lock.json'].map(async path=>{
+    try {return await json(base+path)} catch { return null }
+  }))
+  if(!manifest) throw Error('Could not read a public package.json at the repository root. Check the name and connection, or try an example.')
+  const paths=routes(manifest,lock)
+  if(!paths.length) throw Error('No supported runtime npm dependencies in this root package.json. Try a project with dependencies.')
+  progress('Tracing '+paths.length+' packages through npm…')
+  const found=await pool(paths,5,async row=>{
+    signal?.throwIfAborted()
+    try {
+      const info=await json('https://registry.npmjs.org/'+encodeURIComponent(row.name)+'/'+row.ref)
+      const slug=source(info)
+      if(slug && slug.toLowerCase()!==repo.toLowerCase()) return {...row,slug}
+    } catch {}
+  })
+  const unique=found.filter((r,i)=>r && found.findIndex(x=>x?.slug.toLowerCase()===r.slug.toLowerCase())===i)
+  let limited=false, done=0
+  const groups=(await pool(unique.slice(0,maxSources),2,async row=>{
+    signal?.throwIfAborted()
+    if(limited) return
+    progress('Looking up contributors · '+(++done)+' / '+Math.min(maxSources,unique.length))
+    try {
+      const users=await json('https://api.github.com/repos/'+row.slug+'/contributors?per_page=100')
+      if(Array.isArray(users) && users.length) return {...row,users}
+    } catch (e) { if([403,429].includes(e.status)) limited=true }
+  })).filter(Boolean)
+  const people=combine(groups)
+  if(!people.length) throw Error(limited?'GitHub rate limit reached. Try a saved example or return later.':'No contributor data found. Check your connection or try a saved example.')
+  return {repo,date:new Date().toISOString().slice(0,10),scanned:paths.length,found:unique.length,
+    direct:Object.keys(manifest.dependencies||{}).length,locked:!!lock?.packages,limited,
+    groups:groups.map(({users,...row})=>row),people}
+}
+
+const tau=Math.PI*2
+const colors=['#e47854','#ffd29e','#cc98b5','#a79ada','#9fbabd','#e8cfbf']
+const images=new Map()
+function image(who) {
+  const key=who.id||who.login
+  if(images.has(key)) return images.get(key)
+  const img=new Image()
+  img.crossOrigin='anonymous'
+  img.src=who.id?'https://avatars.githubusercontent.com/u/'+who.id+'?s=96':'https://avatars.githubusercontent.com/'+encodeURIComponent(who.login)+'?s=256'
+  images.set(key,img)
+  return img
+}
+const rand=i=>Math.sin(i*123.456+47.11)*954.231%1*.5+.5
+const arc=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
+function face(c,p,x,y,r,photo,ring) {
+  c.save()
+  c.fillStyle=colors[p.id%6]
+  arc(c,x,y,r)
+  if(photo?.naturalWidth) {
+    c.save();c.clip();c.drawImage(photo,x-r,y-r,2*r,2*r);c.restore()
+  }else if(r>10){
+    c.fillStyle='#21191b';c.textAlign='center';c.font='bold '+r+'px Arial'
+    c.fillText(p.login[0].toUpperCase(),x,y+r*.35)
+  }
+  if(r>6){c.lineWidth=ring?2.2:1;c.strokeStyle=ring?'#ff916c':'#ffefe877';c.stroke()}
+  c.restore()
+}
+function label(c,x,y,text) {
+  c.font='15px Menlo, monospace';c.textAlign='center'
+  const w=c.measureText(text).width+24
+  x=Math.max(w/2+5,Math.min(795-w/2,x))
+  c.fillStyle='#16161bef';c.strokeStyle='#ffffff40';c.lineWidth=1
+  c.beginPath();c.roundRect(x-w/2,y-16,w,32,9);c.fill();c.stroke()
+  c.fillStyle='#f8ede6';c.fillText(text,x,y+5)
+}
+class Sky {
+  constructor(canvas){
+    this.canvas=canvas
+    this.c=canvas.getContext('2d')
+    canvas.width=canvas.height=1440
+    this.mode='universe'
+    this.angle=0;this.t=0;this.hits=[];this.paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+    let last=0
+    const animate=now=>{
+      if(this.data && now-last>(this.paused&&!this.drag?180:40)){
+        const dt=Math.min((now-last)/1000,.1)
+        if(!this.paused&&!this.drag){this.angle+=dt*.05;this.t+=dt}
+        this.draw()
+        last=now
+      }
+      requestAnimationFrame(animate)
+    }
+    requestAnimationFrame(animate)
+  }
+  set(data){
+    this.data=data;this.t=0;this.angle=0;this.hover=null
+    const people=[...data.people].sort((a,b)=>rand(a.id)-rand(b.id))
+    this.stars=people.map((p,i)=>({p,i,photo:i<72?image(p):null,a:i*2.39996,h:1-2*((i*0.41421356+.5)%1),r:.3+rand(i+3)**.46*.68}))
+    this.owner=image({login:data.repo.split('/')[0]})
+    this.pixels=null
+    this.draw()
+  }
+  pick(x,y){
+    let closest=Infinity,selected
+    for(const h of this.hits){
+      const d=Math.hypot(x-h.x,y-h.y)
+      if(d<Math.max(10,h.r)&&d<closest){closest=d;selected=h.p}
+    }
+    return selected
+  }
+  draw(){
+    const c=this.c
+    c.setTransform(1.8,0,0,1.8,0,0)
+    c.clearRect(0,0,800,800)
+    this.hits=[]
+    const g=c.createRadialGradient(400,380,0,400,380,385)
+    g.addColorStop(0,'#822f213d');g.addColorStop(.64,'#b7523015');g.addColorStop(1,'#b7523000')
+    c.fillStyle=g;c.fillRect(0,0,800,800)
+    for(let i=0;i<530;i++){
+      c.fillStyle=i%4?'#ffdbbe62':'#b09fde88'
+      arc(c,rand(i*2)*800,rand(i*2+1)*730+10,.5+rand(i*5)*1.1)
+    }
+    if(this.mode==='universe') this.globe(c)
+    if(this.mode==='mosaic') this.mosaic(c)
+    if(this.mode==='credits') this.credits(c)
+    if(this.mode==='film') this.film(c)
+  }
+  globe(c,scale=1){
+    c.save()
+    c.translate(400,382);c.scale(scale,scale);c.translate(-400,-382)
+    for(let i=0;i<7;i++){
+      c.beginPath();c.ellipse(400,382,305+i*12,98+32*i,i*.69-.48,0,tau)
+      c.strokeStyle=i%3?'#f2ceb32e':'#ff825540';c.lineWidth=1
+      c.setLineDash(i%2?[2,6]:[]);c.stroke()
+    }
+    c.setLineDash([])
+    const points=this.stars.map(s=>{
+      const theta=s.a+this.angle,dx=Math.sqrt(1-s.h*s.h)
+      const z=dx*Math.cos(theta),l=315*s.r
+      const y=s.h*l, x=dx*Math.sin(theta)*l
+      const size=s.i<14?23+rand(s.i)*12:s.i<72?11+rand(s.i)*8:1.6+rand(s.i)*2.7
+      return {...s,x:400+x*.91+y*.41,y:382+y*.91-x*.41,z,r:size*(.83+.24*z)}
+    })
+    c.strokeStyle='#ffb98937';c.lineWidth=.9;c.beginPath()
+    for(let i=0;i<Math.min(300,points.length);i++){
+      const a=points[i]
+      for(let j=i+1;j<Math.min(i+95,points.length);j++){
+        const b=points[j]
+        if((a.x-b.x)**2+(a.y-b.y)**2<7400){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}
+      }
+    }
+    c.stroke()
+    const shown=[]
+    for(const a of points.sort((a,b)=>b.r-a.r)){
+      if(a.r>6 && shown.some(b=>(b.x-a.x)**2+(b.y-a.y)**2<(b.r+a.r+3)**2)) a.r=3
+      else if(a.r>6) shown.push(a)
+    }
+    for(const a of points.reverse()){
+      const {x,y,r,p,z,photo}=a
+      c.globalAlpha=r>6?.98:.68+.29*z
+      if(r>16 || (p.id%11===0 && r<6)){c.shadowColor='#ff7647a0';c.shadowBlur=15}
+      face(c,p,x,y,r,photo,this.hover===p || r>24)
+      c.shadowBlur=0
+      this.hits.push(a)
+    }
+    c.globalAlpha=1
+    for(const [i,test] of [(a)=>a.x<330&&a.y<360,(a)=>a.x>495&&a.y>410].entries()){
+      const a=shown.find(test)
+      if(a && !this.hover) label(c,a.x+(i?50:-50),a.y+a.r+15,'@'+a.p.login)
+    }
+    c.restore()
+  }
+  mosaic(c){
+    const n=Math.min(32,Math.ceil(Math.sqrt(this.stars.length))),w=586/n
+    if(this.owner.naturalWidth && !this.pixels){
+      const off=document.createElement('canvas');off.width=off.height=n
+      const ctx=off.getContext('2d');ctx.drawImage(this.owner,0,0,n,n)
+      this.pixels=ctx.getImageData(0,0,n,n).data
+    }
+    for(let i=0;i<n*n;i++){
+      const s=this.stars[i%this.stars.length],x=107+(i%n+.5)*w,y=83+(Math.floor(i/n)+.5)*w
+      const k=i*4,d=this.pixels
+      const img=s.photo
+      c.fillStyle=d?'rgb('+d[k]+','+d[k+1]+','+d[k+2]+')':colors[i%6]
+      c.fillRect(x-w/2,y-w/2,w-1,w-1)
+      if(img?.naturalWidth && s.photo){
+        c.globalAlpha=.54;c.drawImage(img,x-w/2,y-w/2,w-1,w-1);c.globalAlpha=1
+      }else{
+        c.fillStyle='#fff6';c.font='bold '+w*.57+'px Arial';c.textAlign='center';c.fillText(s.p.login[0],x,y+w*.22)
+      }
+      this.hits.push({x,y,r:w*.7,p:s.p})
+    }
+    label(c,400,710,'@'+this.data.repo.split('/')[0]+' · '+this.stars.length+' accounts')
+  }
+  credits(c){
+    const total=this.stars.length, start=this.t*1.35
+    for(let j=-1;j<12;j++){
+      const y=123+(j-start%1)*53
+      if(y<94||y>665)continue
+      const s=this.stars[(Math.floor(start)+j+total)%total]
+      c.globalAlpha=Math.min(1,(y-80)/100,(680-y)/100)
+      face(c,s.p,142,y,19,s.photo,false)
+      c.font='21px Arial';c.fillStyle='#fff';c.textAlign='left';c.fillText('@'+s.p.login,180,y+7,257)
+      c.font='16px monospace';c.fillStyle='#ffac89';c.textAlign='right';c.fillText(this.data.groups[s.p.via[0]].name,680,y+5,215)
+      this.hits.push({x:142,y,r:25,p:s.p})
+    }
+    c.globalAlpha=1
+    label(c,400,49,'OPEN SOURCE CREDITS')
+  }
+  film(c){
+    const t=this.t
+    if(t>1.35 && t<7) this.globe(c,Math.min(1,.15+(t-1.35)*.42))
+    if(t<3.45){
+      const r=Math.max(0,132-64*Math.max(t-1.4,0))
+      face(c,{login:this.data.repo,id:0},400,382,r,this.owner,true)
+    }
+    if(t>=7) this.mosaic(c)
+  }
+}
+
+
+// A self-contained SVG. The animation does not need scripts or external images.
+function widget(data) {
+  const repo=project(data.repo),count=data.people.length
+  const colors=['#ff7857','#d6ac97','#a99fef','#ffe0b7']
+  const dots=data.people.slice(0,90).map(({id},i)=>{
+    const a=i*2.39996,r=5+Math.sqrt(i)*5.7
+    return '<circle cx="'+(r*Math.cos(a)).toFixed(1)+'" cy="'+(r*Math.sin(a)).toFixed(1)+'" r="'+(i%5===0?3:1.5)+'" fill="'+colors[id%4]+'"/>'
+  }).join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="150" viewBox="0 0 540 150" role="img" aria-labelledby="title">
+<title id="title">${repo} · ${count} sampled contributor accounts</title>
+<rect width="540" height="150" rx="18" fill="#101014"/>
+<style>@keyframes orbit{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:no-preference){.points{animation:orbit 70s linear infinite}}</style>
+<g transform="translate(76 75)"><ellipse rx="72" ry="26" stroke="#874839" fill="none" transform="rotate(-32)"/><g class="points">${dots}</g></g>
+<g font-family="Arial,sans-serif" fill="#f7f5f0"><text x="160" y="45" font-size="24" font-weight="bold">Nobody builds <tspan fill="#ff7857" font-style="italic" font-family="Georgia,serif">alone.</tspan></text>
+<text x="160" y="80" font-size="16">${count} accounts sampled across ${data.groups.length} upstream repos</text>
+<text x="160" y="111" fill="#c0bec6" font-size="13">${repo.length>47?repo.slice(0,44)+'…':repo} ↗</text></g></svg>`
+}
+
+
+
+
+const $=id=>document.getElementById(id)
+const text=(tag,s,cls='')=>{const el=document.createElement(tag);el.textContent=s;el.className=cls;return el}
+function link(path,title=path){
+  const a=text('a',title);a.href='https://github.com/'+path;a.target='_blank';a.rel='noopener';return a
+}
+function button(s,fn,cls='outline'){const b=text('button',s,cls);b.onclick=fn;return b}
+const sky=new Sky($('sky')),memory=new Map(), snapshots=[{"repo":"kishormorol/adaptive-ai-scaffold","date":"2026-12-30","scanned":20,"found":16,"direct":3,"locked":true,"limited":false,"groups":[{"name":"next","ref":"14.2.35","path":["next"],"slug":"vercel/next.js"},{"name":"react","ref":"18.3.1","path":["react"],"slug":"facebook/react"},{"name":"@swc/helpers","ref":"0.5.5","path":["next","@swc/helpers"],"slug":"swc-project/swc"},{"name":"busboy","ref":"1.6.0","path":["next","busboy"],"slug":"mscdex/busboy"},{"name":"caniuse-lite","ref":"1.0.30001790","path":["next","caniuse-lite"],"slug":"browserslist/caniuse-lite"},{"name":"graceful-fs","ref":"4.2.11","path":["next","graceful-fs"],"slug":"isaacs/node-graceful-fs"},{"name":"postcss","ref":"8.4.31","path":["next","postcss"],"slug":"postcss/postcss"},{"name":"styled-jsx","ref":"5.1.1","path":["next","styled-jsx"],"slug":"vercel/styled-jsx"},{"name":"loose-envify","ref":"1.4.0","path":["react","loose-envify"],"slug":"zertosh/loose-envify"},{"name":"@swc/counter","ref":"0.1.3","path":["next","@swc/helpers","@swc/counter"],"slug":"swc-project/pkgs"}],"people":[{"id":22380829,"login":"ijjk","via":[0,7]},{"id":6324199,"login":"timneutkens","via":[0,2,7]},{"id":1365881,"login":"sokra","via":[0]},{"id":4800338,"login":"huozhi","via":[0,7]},{"id":616428,"login":"Timer","via":[0,7]},{"id":4586894,"login":"mischnic","via":[0,2,5,6]},{"id":12292047,"login":"eps1lon","via":[0,1,7]},{"id":1939140,"login":"ztanner","via":[0]},{"id":29931815,"login":"kdy1","via":[0,2,9]},{"id":3676859,"login":"shuding","via":[0,7]},{"id":180404,"login":"bgw","via":[0,1]},{"id":761683,"login":"unstubbable","via":[0,1]},{"id":210140,"login":"lukesandberg","via":[0,2]},{"id":755844,"login":"wbinnssmith","via":[0,2]},{"id":120007119,"login":"devjiwonchoi","via":[0]},{"id":229881,"login":"styfle","via":[0,7]},{"id":50838,"login":"arunoda","via":[0,7]},{"id":1210596,"login":"kwonoj","via":[0,2]},{"id":21013447,"login":"icyJoseph","via":[0]},{"id":8845940,"login":"ForsakenHarmony","via":[0]},{"id":9113740,"login":"leerob","via":[0,7]},{"id":18369201,"login":"balazsorban44","via":[0]},{"id":3624098,"login":"acdlite","via":[0,1]},{"id":66901228,"login":"aurorascharff","via":[0]},{"id":13698226,"login":"lubieowoce","via":[0]},{"id":633002,"login":"wyattjoh","via":[0]},{"id":1621758,"login":"alexkirsz","via":[0]},{"id":2716369,"login":"gnoff","via":[0,1]},{"id":32464864,"login":"delbaoliveira","via":[0]},{"id":775227,"login":"nkzawa","via":[0,7]},{"id":112982,"login":"jridgewell","via":[0,2]},{"id":28912696,"login":"samcx","via":[0]},{"id":11064311,"login":"feedthejim","via":[0]},{"id":13041,"login":"rauchg","via":[0,7]},{"id":3468483,"login":"Brooooooklyn","via":[0,2]},{"id":25056922,"login":"hanneslund","via":[0,2]},{"id":39828164,"login":"sampoder","via":[0]},{"id":1265681,"login":"HaNdTriX","via":[0]},{"id":2865858,"login":"padmaia","via":[0]},{"id":4278345,"login":"lfades","via":[0]},{"id":88115388,"login":"JamBalaya56562","via":[0]},{"id":12820484,"login":"jankaifer","via":[0]},{"id":2085704,"login":"jamiboym","via":[0]},{"id":2109932,"login":"Janpot","via":[0]},{"id":40715044,"login":"SukkaW","via":[0,2]},{"id":6071338,"login":"jimmyhmiller","via":[0]},{"id":1477230,"login":"devknoll","via":[0]},{"id":6142074,"login":"janicklas-ralph","via":[0]},{"id":598730,"login":"guybedford","via":[0]},{"id":63648,"login":"sebmarkbage","via":[0,1]},{"id":992008,"login":"chibicode","via":[0]},{"id":8715352,"login":"arlyon","via":[0]},{"id":810438,"login":"gaearon","via":[0,1]},{"id":165799,"login":"impronunciable","via":[0]},{"id":5691926,"login":"huv1k","via":[0]},{"id":8526945,"login":"atcastle","via":[0]},{"id":11590024,"login":"dav-is","via":[0,7]},{"id":14317828,"login":"maxproske","via":[0]},{"id":2096101,"login":"Kikobeats","via":[0]},{"id":1634922,"login":"javivelasco","via":[0]},{"id":2054772,"login":"Schniz","via":[0]},{"id":512240,"login":"mmastrac","via":[0]},{"id":19852293,"login":"SyMind","via":[0,2]},{"id":2976287,"login":"rishabhpoddar","via":[0]},{"id":25597854,"login":"bgub","via":[0]},{"id":726049,"login":"dvoytenko","via":[0]},{"id":1935696,"login":"karlhorky","via":[0,7]},{"id":22930449,"login":"molebox","via":[0]},{"id":39780486,"login":"matamatanot","via":[0]},{"id":446260,"login":"manovotny","via":[0]},{"id":51530311,"login":"todortotev","via":[0]},{"id":6170607,"login":"leo","via":[0,7]},{"id":23662329,"login":"raunofreiberg","via":[0,1]},{"id":119669540,"login":"lumirlumir","via":[0]},{"id":96699542,"login":"marcoshernanz","via":[0,2]},{"id":11849,"login":"kassens","via":[0,1]},{"id":11258286,"login":"darshkpatel","via":[0]},{"id":7355009,"login":"mknichel","via":[0]},{"id":20753323,"login":"stefanprobst","via":[0]},{"id":6616955,"login":"lucleray","via":[0]},{"id":16470547,"login":"Cy-Tek","via":[0]},{"id":2933988,"login":"tknickman","via":[0]},{"id":123822,"login":"vvo","via":[0]},{"id":5960497,"login":"prateekbh","via":[0]},{"id":40386398,"login":"PapatMayuri","via":[0]},{"id":25501269,"login":"mayank1513","via":[0]},{"id":494043,"login":"andrewimm","via":[0]},{"id":75556609,"login":"DuCanhGH","via":[0]},{"id":3165635,"login":"oliviertassinari","via":[0]},{"id":711311,"login":"giuseppeg","via":[0,7]},{"id":383212,"login":"brikou","via":[0]},{"id":47594764,"login":"DavidIlie","via":[0]},{"id":94120295,"login":"vinaykulk621","via":[0]},{"id":11896398,"login":"rafaelalmeidatk","via":[0]},{"id":16144158,"login":"Ethan-Arrowood","via":[0]},{"id":8445,"login":"zpao","via":[1]},{"id":6820,"login":"sophiebits","via":[1]},{"id":6425824,"login":"josephsavona","via":[1]},{"id":1390709,"login":"poteto","via":[1]},{"id":9595985,"login":"jimfb","via":[1]},{"id":1519870,"login":"trueadm","via":[1]},{"id":565765,"login":"gsathya","via":[1]},{"id":34200447,"login":"mofeiZ","via":[1]},{"id":29597,"login":"bvaughn","via":[1]},{"id":239742,"login":"petehunt","via":[1]},{"id":2440089,"login":"rickhanlonii","via":[1]},{"id":28902667,"login":"hoxyq","via":[1]},{"id":1909539,"login":"chenglou","via":[1]},{"id":197597,"login":"vjeux","via":[1]},{"id":55161,"login":"yungsters","via":[1]},{"id":8965173,"login":"jackpope","via":[1]},{"id":5750,"login":"benjamn","via":[1]},{"id":2735514,"login":"lunaruan","via":[1]},{"id":4117,"login":"subtleGradient","via":[1]},{"id":590904,"login":"nhunzaker","via":[1]},{"id":1714255,"login":"syranide","via":[1]},{"id":13352,"login":"cpojer","via":[1]},{"id":1114467,"login":"flarnie","via":[1]},{"id":250407,"login":"koba04","via":[1]},{"id":6886061,"login":"aweary","via":[1]},{"id":1629813,"login":"mvitousek","via":[1]},{"id":1001890,"login":"mondaychen","via":[1]},{"id":128431,"login":"marocchino","via":[1]},{"id":117921,"login":"rubennorte","via":[1]},{"id":7623979,"login":"kohei-takata","via":[1]},{"id":249164,"login":"elicwhite","via":[1]},{"id":5868353,"login":"tyao1","via":[1]},{"id":1733610,"login":"sammy-SC","via":[1]},{"id":8551887,"login":"jbrown215","via":[1]},{"id":1507086,"login":"chicoxyzzy","via":[1]},{"id":2268452,"login":"keyz","via":[1]},{"id":239676,"login":"necolas","via":[1]},{"id":61091,"login":"mcsheffrey","via":[1]},{"id":2286579,"login":"salazarm","via":[1]},{"id":18418010,"login":"NE-SmallTown","via":[1]},{"id":240284,"login":"joshduck","via":[1]},{"id":72331432,"login":"Biki-das","via":[1]},{"id":1404810,"login":"SimenB","via":[1,5,9]},{"id":5676,"login":"javache","via":[1]},{"id":57368278,"login":"jorge-cab","via":[1]},{"id":20482229,"login":"EugeneChoi4","via":[1]},{"id":44199,"login":"aickin","via":[1]},{"id":339286,"login":"jquense","via":[1]},{"id":458591,"login":"philipp-spiess","via":[1]},{"id":91933,"login":"Daniel15","via":[1]},{"id":227879,"login":"iamdustan","via":[1]},{"id":18808,"login":"threepointone","via":[1]},{"id":8071845,"login":"michaelfaith","via":[1]},{"id":7158882,"login":"mattcarrollcode","via":[1]},{"id":3630346,"login":"raphamorim","via":[1]},{"id":977348,"login":"jordwalke","via":[1]},{"id":498274,"login":"sompylasar","via":[1]},{"id":28530,"login":"fabiomcosta","via":[1]},{"id":169760,"login":"fisherwebdev","via":[1]},{"id":719641,"login":"Simek","via":[1]},{"id":1099068,"login":"arkist","via":[1]},{"id":5393571,"login":"noahlemen","via":[1]},{"id":1382156,"login":"waldreiter","via":[1]},{"id":8873545,"login":"iamchenxin","via":[1]},{"id":16987322,"login":"bl00mber","via":[1]},{"id":13947,"login":"tomocchino","via":[1]},{"id":2246565,"login":"motiz88","via":[1]},{"id":3012,"login":"mroch","via":[1]},{"id":1730853,"login":"graue","via":[1]},{"id":7537033,"login":"elas7","via":[1]},{"id":4290500,"login":"SamChou19815","via":[1]},{"id":9800850,"login":"Andarist","via":[1]},{"id":1120478,"login":"kmeht","via":[1]},{"id":147321,"login":"ivanzotov","via":[1]},{"id":1926649,"login":"DarkScorpion","via":[1]},{"id":7663987,"login":"bhamodi","via":[1]},{"id":557590,"login":"RReverser","via":[1]},{"id":50130,"login":"leebyron","via":[1]},{"id":10223856,"login":"lucasecdb","via":[1]},{"id":22427967,"login":"ymqy","via":[1]},{"id":1597584,"login":"fxxkscript","via":[1]},{"id":1315101,"login":"yangshun","via":[1]},{"id":11155177,"login":"jddxf","via":[1]},{"id":200876,"login":"yiminghe","via":[1]},{"id":479223,"login":"rickbeerendonk","via":[1]},{"id":4068864,"login":"nikeee","via":[1]},{"id":70602,"login":"JoshuaGross","via":[1]},{"id":24449,"login":"joecritch","via":[1]},{"id":112170,"login":"jaredly","via":[1]},{"id":23095052,"login":"hristo-kanchev","via":[1]},{"id":4567934,"login":"alexander-akait","via":[2]},{"id":7829098,"login":"magic-akari","via":[2,9]},{"id":15013925,"login":"Austaras","via":[2]},{"id":1609021,"login":"dsherret","via":[2]},{"id":8509934,"login":"CPunisher","via":[2,9]},{"id":30187863,"login":"bvanjoi","via":[2]},{"id":17216317,"login":"g-plane","via":[2]},{"id":6626206,"login":"ArturAralin","via":[2]},{"id":89718456,"login":"RiESAEX","via":[2]},{"id":8898718,"login":"hardfist","via":[2]},{"id":14838850,"login":"sosukesuzuki","via":[2]},{"id":49502170,"login":"hyfdev","via":[2]},{"id":19409,"login":"devongovett","via":[2]},{"id":252781095,"login":"baltasarblanco","via":[2]},{"id":29990554,"login":"nayeemrmn","via":[2]},{"id":9057181,"login":"williamtetlow","via":[2]},{"id":6286761,"login":"quininer","via":[2]},{"id":17974631,"login":"IWANABETHATGUY","via":[2]},{"id":58852732,"login":"GiveMe-A-Name","via":[2]},{"id":7237365,"login":"chenjiahan","via":[2]},{"id":57202839,"login":"JSerFeng","via":[2]},{"id":72995223,"login":"realtimetodie","via":[2]},{"id":17228098,"login":"nissy-dev","via":[2]},{"id":13602871,"login":"bartlomieju","via":[2]},{"id":10465670,"login":"h-a-n-a","via":[2]},{"id":20639676,"login":"IronLu233","via":[2]},{"id":35959,"login":"0xe","via":[2]},{"id":9765936,"login":"cuyl","via":[2]},{"id":238069,"login":"tmpfs","via":[2]},{"id":175127021,"login":"CodeMan62","via":[2,9]},{"id":29857559,"login":"leafypout","via":[2]},{"id":415655,"login":"stormslowly","via":[2]},{"id":1859135,"login":"punkeel","via":[2,3]},{"id":3071003,"login":"xnuk","via":[2]},{"id":42857895,"login":"ahabhgk","via":[2]},{"id":9961514,"login":"limerickgds","via":[2]},{"id":42742053,"login":"Shinyaigeek","via":[2]},{"id":15936231,"login":"CGQAQ","via":[2]},{"id":138762578,"login":"gmcsorley-work","via":[2]},{"id":11674,"login":"braddunbar","via":[2]},{"id":28481035,"login":"xin2017338","via":[2]},{"id":7673145,"login":"erikdesjardins","via":[2]},{"id":14008915,"login":"underfin","via":[2]},{"id":2519820,"login":"dpchamps","via":[2]},{"id":4303,"login":"jdalton","via":[2]},{"id":11622394,"login":"imjordanxd","via":[2]},{"id":186050549,"login":"blueavee","via":[2]},{"id":351915,"login":"gmalette","via":[2]},{"id":26471,"login":"andersk","via":[2]},{"id":23382699,"login":"liaoyinglong","via":[2]},{"id":4435445,"login":"simnalamburt","via":[2]},{"id":52237913,"login":"redfire75369","via":[2]},{"id":39466936,"login":"orionmiz","via":[2]},{"id":7829205,"login":"lucacasonato","via":[2]},{"id":368848,"login":"crawford","via":[2]},{"id":30546882,"login":"wjw99830","via":[2]},{"id":557937,"login":"overlookmotel","via":[2]},{"id":16560775,"login":"nilptr","via":[2]},{"id":34734102,"login":"parkhojeong","via":[2]},{"id":8143258,"login":"ZakisM","via":[2]},{"id":1611595,"login":"fabiosantoscode","via":[2]},{"id":252317,"login":"cyjake","via":[2]},{"id":376504,"login":"cspotcode","via":[2]},{"id":470642,"login":"alvra","via":[2]},{"id":22871609,"login":"95th","via":[2]},{"id":6201376,"login":"Thiry1","via":[2]},{"id":1044413,"login":"k4b7","via":[2]},{"id":1617736,"login":"Manishearth","via":[2]},{"id":11341955,"login":"Menci","via":[2]},{"id":1098399,"login":"ghostd","via":[2]},{"id":33367781,"login":"wavesheep","via":[2]},{"id":8974488,"login":"meskill","via":[2]},{"id":9291503,"login":"jerrykingxyz","via":[2]},{"id":2663351,"login":"LingyuCoder","via":[2]},{"id":8262650,"login":"dr2009","via":[2]},{"id":230646,"login":"chenyukang","via":[2]},{"id":4,"login":"wycats","via":[2]},{"id":1524432,"login":"vovacodes","via":[2]},{"id":308886,"login":"vsumner","via":[2]},{"id":50201324,"login":"Timeless0911","via":[2]},{"id":780408,"login":"rtsao","via":[2]},{"id":54666,"login":"mscdex","via":[3]},{"id":1225898,"login":"gwicke","via":[3]},{"id":212094,"login":"asnowfix","via":[3]},{"id":115237,"login":"silverwind","via":[3]},{"id":788946,"login":"AvianFlu","via":[3]},{"id":2551138,"login":"cristi8","via":[3]},{"id":93583958,"login":"dszczepaniak-cksource","via":[3]},{"id":205760,"login":"kemitchell","via":[3]},{"id":1672337,"login":"ryan1234","via":[3]},{"id":845425,"login":"SamyPesse","via":[3]},{"id":347870,"login":"Sebmaster","via":[3]},{"id":33618798,"login":"vipulbhj","via":[3]},{"id":6019373,"login":"amir-arad","via":[3]},{"id":19343,"login":"ai","via":[4,6]},{"id":177763422,"login":"edoerpani","via":[4]},{"id":1282980,"login":"ben-eb","via":[4,6]},{"id":32498324,"login":"lukewarlow","via":[4]},{"id":3607926,"login":"JLHwung","via":[4]},{"id":5677153,"login":"43081j","via":[4,6]},{"id":10073962,"login":"Beretta1979","via":[4]},{"id":11521496,"login":"romainmenke","via":[4,6]},{"id":64103,"login":"ddbeck","via":[4]},{"id":212972,"login":"Natureshadow","via":[4]},{"id":45469,"login":"ljharb","via":[4]},{"id":8980561,"login":"floodcode","via":[4]},{"id":1737375,"login":"andyjansson","via":[4,6]},{"id":2784308,"login":"yisibl","via":[4]},{"id":9287,"login":"isaacs","via":[5]},{"id":903597,"login":"coreyfarrell","via":[5]},{"id":51505,"login":"dylang","via":[5]},{"id":424045,"login":"nlf","via":[5]},{"id":899444,"login":"addaleax","via":[5]},{"id":377024,"login":"welwood08","via":[5]},{"id":249542,"login":"ZauberNerd","via":[5]},{"id":1226324,"login":"heavyk","via":[5]},{"id":696611,"login":"thefourtheye","via":[5]},{"id":411689,"login":"RomainMuller","via":[5]},{"id":10347,"login":"ryan-allen","via":[5]},{"id":17607,"login":"sam-github","via":[5]},{"id":1535036,"login":"tamird","via":[5]},{"id":167966,"login":"bluelovers","via":[5]},{"id":3923654,"login":"yamadapc","via":[5]},{"id":15084146,"login":"yoshixi","via":[5]},{"id":291301,"login":"ChALkeR","via":[5]},{"id":9517,"login":"reid","via":[5]},{"id":56914,"login":"myrne","via":[5]},{"id":1841067,"login":"malud","via":[5]},{"id":10196611,"login":"FeelyChau","via":[5]},{"id":4381579,"login":"etiktin","via":[5]},{"id":133579,"login":"leedm777","via":[5]},{"id":158859,"login":"davidaurelio","via":[5]},{"id":8505766,"login":"ramosbugs","via":[5]},{"id":78450,"login":"alloy-d","via":[5]},{"id":7077307,"login":"bogdan0083","via":[6]},{"id":628431,"login":"davidtheclark","via":[6]},{"id":73133951,"login":"muddv","via":[6]},{"id":157534,"login":"MoOx","via":[6]},{"id":188426,"login":"jonathantneal","via":[6]},{"id":779047,"login":"remcohaszing","via":[6]},{"id":5635476,"login":"TrySound","via":[6,7]},{"id":654597,"login":"hudochenkov","via":[6]},{"id":188,"login":"nex3","via":[6]},{"id":21972317,"login":"kimoofey","via":[6]},{"id":8246283,"login":"hzlmn","via":[6]},{"id":10491533,"login":"tim-we","via":[6]},{"id":9868643,"login":"adalinesimonian","via":[6]},{"id":2142817,"login":"lydell","via":[6,8]},{"id":5698350,"login":"azat-io","via":[6]},{"id":2615508,"login":"bradlc","via":[6]},{"id":558581,"login":"MadLittleMods","via":[6]},{"id":7530507,"login":"paulshryock","via":[6]},{"id":4712046,"login":"MohammadYounes","via":[6]},{"id":335467,"login":"pascalduez","via":[6]},{"id":1171691,"login":"gucong3000","via":[6]},{"id":13544213,"login":"janczer","via":[6]},{"id":2789192,"login":"Scrum","via":[6]},{"id":9639995,"login":"mizdra","via":[6]},{"id":5701149,"login":"Siilwyn","via":[6]},{"id":9289498,"login":"sarathfrancis90","via":[6]},{"id":12936317,"login":"KingSora","via":[6]},{"id":2323027,"login":"maximkoretskiy","via":[6]},{"id":86069420,"login":"MahinAnowar","via":[6]},{"id":1424573,"login":"johno","via":[6]},{"id":160078153,"login":"jedmao","via":[6]},{"id":1198848,"login":"Semigradsky","via":[6]},{"id":106309863,"login":"Mallikarjun-0","via":[6]},{"id":1307927,"login":"nucliweb","via":[6]},{"id":5969049,"login":"7rulnik","via":[6]},{"id":139571373,"login":"adityajai119","via":[6]},{"id":566536,"login":"sylvainpolletvillard","via":[6]},{"id":360703,"login":"simonsmith","via":[6]},{"id":18165039,"login":"segfaultmedaddy","via":[6]},{"id":377873,"login":"oscarotero","via":[6]},{"id":8356421,"login":"ivan-solovev","via":[6]},{"id":3452011,"login":"ismamz","via":[6]},{"id":65135356,"login":"Don-Yin","via":[6]},{"id":30594,"login":"andreypopp","via":[6]},{"id":5098878,"login":"shvaikalesh","via":[6]},{"id":419884,"login":"cvrebert","via":[6]},{"id":2153660,"login":"archana-s","via":[6]},{"id":494795,"login":"aoberoi","via":[6]},{"id":46503702,"login":"zardoy","via":[6]},{"id":2088672,"login":"BondarenkoAlex","via":[6]},{"id":392907,"login":"shrpne","via":[6]},{"id":639482,"login":"WolfgangKluge","via":[6]},{"id":270491,"login":"lahmatiy","via":[6]},{"id":1326208,"login":"philip-peterson","via":[6]},{"id":8802980,"login":"mattcompiles","via":[6]},{"id":175974,"login":"markfinger","via":[6]},{"id":2952332,"login":"marcustisater","via":[6]},{"id":3297602,"login":"yuezk","via":[6]},{"id":430267,"login":"kubosho","via":[6]},{"id":559321,"login":"iamstarkov","via":[6]},{"id":5496284,"login":"valtlai","via":[6]},{"id":513452,"login":"komlev","via":[6]},{"id":757292,"login":"justim","via":[6]},{"id":815848,"login":"Termina1","via":[6]},{"id":75598106,"login":"SupremusMA","via":[6]},{"id":38894,"login":"stephenway","via":[6]},{"id":15367484,"login":"ReadmeCritic","via":[6]},{"id":49545,"login":"tivac","via":[6]},{"id":1568803,"login":"cojaco","via":[6]},{"id":568085,"login":"nicksheffield","via":[6]},{"id":125203,"login":"kugaevsky","via":[6]},{"id":162764842,"login":"Nic-Polumeyv","via":[6]},{"id":3523268,"login":"peterramsing","via":[6]},{"id":792558,"login":"josephkaptur","via":[6]},{"id":23049315,"login":"mondeja","via":[6]},{"id":1428546,"login":"zhouwenbin","via":[6]},{"id":9271436,"login":"strarsis","via":[6]},{"id":2817396,"login":"simeydotme","via":[6]},{"id":164054284,"login":"rootvector2","via":[6]},{"id":9962080,"login":"pazams","via":[6]},{"id":7664426,"login":"navanshu","via":[6]},{"id":1704588,"login":"iahu","via":[6]},{"id":34133492,"login":"fpetrakov","via":[6]},{"id":64930955,"login":"fabercancio","via":[6]},{"id":34116392,"login":"bluwy","via":[6]},{"id":2085402,"login":"antyakushev","via":[6]},{"id":5267816,"login":"yunusga","via":[6]},{"id":9497404,"login":"Xvezda","via":[6]},{"id":221166,"login":"madyankin","via":[6]},{"id":830952,"login":"zertosh","via":[6,8]},{"id":2878545,"login":"alanzabihi","via":[6]},{"id":16376476,"login":"Arthie","via":[6]},{"id":322311,"login":"benmccann","via":[6,9]},{"id":810601,"login":"thysultan","via":[7]},{"id":347650,"login":"a-ignatov-parc","via":[7]},{"id":384629,"login":"ryanfitzer","via":[7]},{"id":74385,"login":"rstacruz","via":[7]},{"id":6004414,"login":"fatfisz","via":[7]},{"id":73433748,"login":"nikvm","via":[7]},{"id":1419437,"login":"jrandiny","via":[7]},{"id":25207499,"login":"theoludwig","via":[7]},{"id":252646423,"login":"ThisGuyChris","via":[7]},{"id":926026,"login":"twltwl","via":[7]},{"id":452711,"login":"shidhincr","via":[7]},{"id":10351822,"login":"samuelroy","via":[7]},{"id":34588,"login":"okuryu","via":[7]},{"id":15171036,"login":"snelsi","via":[7]},{"id":605501,"login":"Rowno","via":[7]},{"id":19176241,"login":"rbenvenuto","via":[7]},{"id":1530684,"login":"piperchester","via":[7]},{"id":31903668,"login":"Monstarrrr","via":[7]},{"id":1308971,"login":"MicheleBertoli","via":[7]},{"id":1037931,"login":"arcanis","via":[7]},{"id":836375,"login":"rgbkrk","via":[7]},{"id":79936503,"login":"spa5k","via":[7]},{"id":7459652,"login":"cnwangjie","via":[7]},{"id":1020551,"login":"wilsonpage","via":[7]},{"id":1700355,"login":"zgreen","via":[7]},{"id":31679681,"login":"pudility","via":[7]},{"id":14192979,"login":"doniyor2109","via":[7]},{"id":56476162,"login":"emielta","via":[7]},{"id":1800369,"login":"jshimazu","via":[7]},{"id":2551722,"login":"omardelarosa","via":[7]},{"id":5635709,"login":"pungggi","via":[7]},{"id":5937440,"login":"shYkiSto","via":[7]},{"id":13075469,"login":"smackgg","via":[7]},{"id":28659384,"login":"timdeschryver","via":[7]},{"id":4124528,"login":"tkalliom","via":[7]},{"id":16523864,"login":"iFwu","via":[7]},{"id":297461,"login":"alampros","via":[7]},{"id":292365,"login":"sheerun","via":[7]},{"id":54924880,"login":"arrudadev","via":[7]},{"id":615381,"login":"AndersDJohnson","via":[7]},{"id":5203820,"login":"Grimones","via":[7]},{"id":173025,"login":"sidorares","via":[7]},{"id":3242828,"login":"arpitjain099","via":[7]},{"id":47095648,"login":"renbaoshuo","via":[7]},{"id":250617,"login":"callumlocke","via":[7]},{"id":14012511,"login":"iChenLei","via":[7]},{"id":577345,"login":"Macil","via":[7]},{"id":5473697,"login":"cgood92","via":[7]},{"id":9046616,"login":"danielr18","via":[7]},{"id":282903,"login":"davegomez","via":[7]},{"id":120439,"login":"emilsedgh","via":[7]},{"id":8242873,"login":"erasmo-marin","via":[7]},{"id":29096,"login":"ericf","via":[7]},{"id":1148334,"login":"pixelass","via":[7]},{"id":588473,"login":"hzoo","via":[7]},{"id":34810942,"login":"newbornfrontender","via":[7]},{"id":1610614,"login":"lixiaoyan","via":[7]},{"id":12591890,"login":"jabacchetta","via":[7]},{"id":7502365,"login":"jasonkylefrank","via":[7]},{"id":105127,"login":"developit","via":[7]},{"id":1754873,"login":"jaydenseric","via":[7]},{"id":12418905,"login":"JeremyRH","via":[7]},{"id":1141869,"login":"TehShrike","via":[7]},{"id":1186119,"login":"mattiasa","via":[8]},{"id":628508,"login":"realityking","via":[8]},{"id":1244486,"login":"tomashanacek","via":[8]},{"id":7189823,"login":"charpeni","via":[9]},{"id":16567111,"login":"aaronhuggins","via":[9]},{"id":10776615,"login":"JSMonk","via":[9]},{"id":10988056,"login":"briankosw","via":[9]},{"id":650035,"login":"everett1992","via":[9]},{"id":8160654,"login":"strmer15","via":[9]},{"id":12140467,"login":"Coly010","via":[9]},{"id":36148073,"login":"Davit-G","via":[9]},{"id":2072871,"login":"escaton","via":[9]},{"id":88225527,"login":"frankpengau","via":[9]},{"id":4142719,"login":"haydenbleasel","via":[9]},{"id":345274,"login":"fannheyward","via":[9]},{"id":73648977,"login":"JasonFyfe","via":[9]},{"id":29926675,"login":"lucasfcnunes","via":[9]},{"id":137174537,"login":"lukpsaxo","via":[9]},{"id":40201647,"login":"MarkAshraf96","via":[9]},{"id":815869,"login":"mwolting","via":[9]},{"id":6183867,"login":"MatyiFKBT","via":[9]},{"id":201101,"login":"ShogunPanda","via":[9]},{"id":121314722,"login":"gameroman","via":[9]},{"id":11851527,"login":"vincentlepot","via":[9]},{"id":135688952,"login":"danPwiz","via":[9]},{"id":6293752,"login":"lake2","via":[9]}]}
+,{"repo":"expressjs/express","date":"2026-12-30","scanned":28,"found":28,"direct":28,"locked":false,"limited":false,"groups":[{"name":"accepts","ref":"latest","path":["accepts"],"slug":"jshttp/accepts"},{"name":"body-parser","ref":"latest","path":["body-parser"],"slug":"expressjs/body-parser"},{"name":"content-disposition","ref":"latest","path":["content-disposition"],"slug":"jshttp/content-disposition"},{"name":"content-type","ref":"latest","path":["content-type"],"slug":"jshttp/content-type"},{"name":"cookie","ref":"latest","path":["cookie"],"slug":"jshttp/cookie"},{"name":"cookie-signature","ref":"latest","path":["cookie-signature"],"slug":"visionmedia/node-cookie-signature"},{"name":"debug","ref":"latest","path":["debug"],"slug":"debug-js/debug"},{"name":"depd","ref":"latest","path":["depd"],"slug":"dougwilson/nodejs-depd"},{"name":"encodeurl","ref":"latest","path":["encodeurl"],"slug":"pillarjs/encodeurl"},{"name":"escape-html","ref":"latest","path":["escape-html"],"slug":"component/escape-html"}],"people":[{"id":67512,"login":"dougwilson","via":[0,1,2,3,4,6,7,8,9]},{"id":643505,"login":"jonathanong","via":[0,1,6]},{"id":1027776,"login":"wesleytodd","via":[0,1,2]},{"id":104881,"login":"federomero","via":[0]},{"id":5110813,"login":"UlisesGascon","via":[0,1,2,3,4,8]},{"id":1588321,"login":"carpasse","via":[0,2,3,4]},{"id":1088987,"login":"blakeembrey","via":[0,1,2,3,4,8]},{"id":2337648,"login":"krsriq","via":[0]},{"id":50120,"login":"hayeah","via":[0]},{"id":824669,"login":"nook-scheel","via":[0,2]},{"id":17254592,"login":"Phillip9587","via":[0,1,2,3,4,8]},{"id":47188858,"login":"ravibisht","via":[0]},{"id":103585995,"login":"bjohansebas","via":[0,1,4,8]},{"id":12915102,"login":"krzysdz","via":[0,1]},{"id":373545,"login":"papandreou","via":[1]},{"id":1093990,"login":"Fishrock123","via":[1]},{"id":12915163,"login":"jonchurch","via":[1,4]},{"id":22709264,"login":"Rawal27","via":[1]},{"id":25435858,"login":"inigomarquinez","via":[1,8]},{"id":5212744,"login":"aqeelat","via":[1]},{"id":96713,"login":"lazywithclass","via":[1]},{"id":6671151,"login":"azhao12345","via":[1]},{"id":1742586,"login":"melikhov-dev","via":[1]},{"id":77799760,"login":"Ayoub-Mabrouk","via":[1]},{"id":69275128,"login":"Binilkks","via":[1,2]},{"id":36491,"login":"beeman","via":[1]},{"id":54666,"login":"mscdex","via":[1,4]},{"id":366926,"login":"danielgindi","via":[1]},{"id":4219842,"login":"djchie","via":[1]},{"id":8130264,"login":"efekrskl","via":[1]},{"id":13859249,"login":"govindrai","via":[1]},{"id":64767361,"login":"Hashim1999164","via":[1]},{"id":737120,"login":"yanxyz","via":[1]},{"id":2802204,"login":"johnnyhuirilef","via":[1]},{"id":6244529,"login":"HopefulLlama","via":[1]},{"id":3017823,"login":"jdspugh","via":[1]},{"id":45469,"login":"ljharb","via":[1]},{"id":229261008,"login":"Mani7527","via":[1]},{"id":910219,"login":"msemtd","via":[1]},{"id":177992788,"login":"saadkhantareen","via":[1]},{"id":1690926,"login":"sehrope","via":[1]},{"id":484730,"login":"shawninder","via":[1]},{"id":2047962,"login":"thethp","via":[1]},{"id":551402,"login":"tlhunter","via":[1]},{"id":3527,"login":"TomK32","via":[1]},{"id":5197530,"login":"Timokasse","via":[1]},{"id":4395417,"login":"CommanderRoot","via":[1,2,3,4,6]},{"id":5426427,"login":"wojtekmaj","via":[1]},{"id":109011481,"login":"cha147","via":[1]},{"id":87073104,"login":"maxtaran2010","via":[1]},{"id":225998461,"login":"kilisamemarisaaa","via":[1,3]},{"id":687961,"login":"alexstrat","via":[2]},{"id":178960,"login":"evert","via":[2]},{"id":52350067,"login":"Jaybhade","via":[2]},{"id":2119212,"login":"jsoref","via":[2]},{"id":1047813,"login":"ksmyth","via":[2]},{"id":136257088,"login":"MFA-G","via":[2]},{"id":1442281,"login":"fvoronin","via":[2]},{"id":239690017,"login":"spokodev","via":[2,4]},{"id":291301,"login":"ChALkeR","via":[2]},{"id":229804345,"login":"akshay-it23","via":[3]},{"id":5546456,"login":"bbamsch","via":[3]},{"id":1175095,"login":"gr0uch","via":[3]},{"id":276251120,"login":"deepview-autofix","via":[3]},{"id":6451239,"login":"imangas","via":[3]},{"id":10388933,"login":"marswong","via":[3]},{"id":84792,"login":"defunctzombie","via":[4]},{"id":74184888,"login":"saripovdenis","via":[4]},{"id":1427204,"login":"Cauldrath","via":[4]},{"id":112982,"login":"jridgewell","via":[4]},{"id":15016564,"login":"raksbisht","via":[4,8]},{"id":1689692,"login":"tucan","via":[4]},{"id":162155285,"login":"hdtmccallie","via":[4]},{"id":1759475,"login":"TorstenDittmann","via":[4]},{"id":108052,"login":"rowan-m","via":[4]},{"id":28588124,"login":"p3x-robot","via":[4]},{"id":2601015,"login":"jonboulle","via":[4]},{"id":43971542,"login":"3imed-jaberi","via":[4]},{"id":988209,"login":"victorenator","via":[4]},{"id":156269,"login":"fengmk2","via":[4,6]},{"id":10355267,"login":"ifivebig","via":[4]},{"id":245704867,"login":"offyotto","via":[4]},{"id":250856,"login":"pazguille","via":[4]},{"id":71939973,"login":"proudparrot2","via":[4]},{"id":380411,"login":"smondal","via":[4]},{"id":13295106,"login":"yinm","via":[4]},{"id":677646,"login":"afanasy","via":[4]},{"id":1788245,"login":"isnifer","via":[4]},{"id":5059100,"login":"Uzlopak","via":[4]},{"id":119598239,"login":"bewinsnw","via":[4]},{"id":8584475,"login":"CarlMungazi","via":[4]},{"id":15305612,"login":"dvtate","via":[4]},{"id":643410,"login":"gabeio","via":[4]},{"id":74139498,"login":"gurgunday","via":[4]},{"id":502146,"login":"kurtextrem","via":[4]},{"id":150330,"login":"getify","via":[4]},{"id":148990144,"login":"mahmoodhamdi","via":[4,6]},{"id":122839503,"login":"mao-sz","via":[4]},{"id":188915,"login":"coderbyheart","via":[4]},{"id":102488,"login":"mjohnsullivan","via":[4]},{"id":368886,"login":"mikesamuel","via":[4]},{"id":46217391,"login":"mhmda-83","via":[4]},{"id":265902,"login":"natevw","via":[5]},{"id":25254,"login":"tj","via":[5,6,9]},{"id":14154314,"login":"jodevsa","via":[5]},{"id":83420,"login":"jyasskin","via":[5]},{"id":550353,"login":"tenbits","via":[5]},{"id":131406,"login":"kapouer","via":[5]},{"id":2036040,"login":"codebytere","via":[5]},{"id":71256,"login":"TooTallNate","via":[6]},{"id":885648,"login":"Qix-","via":[6]},{"id":2799276,"login":"thebigredgeek","via":[6]},{"id":1219256,"login":"yamikuronue","via":[6]},{"id":1396,"login":"anaisbetts","via":[6]},{"id":5991,"login":"slaskis","via":[6]},{"id":1280446,"login":"dmarcelino","via":[6]},{"id":39188636,"login":"ossdev07","via":[6]},{"id":43438,"login":"timoxley","via":[6]},{"id":100092,"login":"vpulim","via":[6]},{"id":829476,"login":"AccaliaDeElementia","via":[6]},{"id":1499476,"login":"sdaitzman","via":[6]},{"id":628508,"login":"realityking","via":[6]},{"id":499038,"login":"zhuangya","via":[6]},{"id":1620265,"login":"vkarpov15","via":[6]},{"id":2101743,"login":"mooyoul","via":[6]},{"id":1682198,"login":"escwald","via":[6]},{"id":5158436,"login":"pi0","via":[6]},{"id":357191,"login":"miensol","via":[6]},{"id":3671070,"login":"piamancini","via":[6]},{"id":2162413,"login":"panuhorsmalahti","via":[6]},{"id":390146,"login":"outsideris","via":[6]},{"id":498775,"login":"MylesBorins","via":[6]},{"id":4687396,"login":"musikov","via":[6]},{"id":287222957,"login":"JiuYue0820","via":[6]},{"id":8210863,"login":"msasad","via":[6]},{"id":1636655,"login":"profiprog","via":[6]},{"id":247048,"login":"mblarsen","via":[6]},{"id":5199594,"login":"miaulightouch","via":[6]},{"id":1037931,"login":"arcanis","via":[6]},{"id":8513095,"login":"FantasticFiasco","via":[6]},{"id":170299,"login":"matthewmueller","via":[6]},{"id":6043371,"login":"mattlyons0","via":[6]},{"id":168540585,"login":"Justmatt","via":[6]},{"id":1964408,"login":"wryk","via":[6]},{"id":2358339,"login":"ExplodingCabbage","via":[6]},{"id":122434,"login":"medikoo","via":[6]},{"id":340062,"login":"febbraro","via":[6]},{"id":6308496,"login":"vitalikpi","via":[6]},{"id":1011721,"login":"slavaGanzin","via":[6]},{"id":35865,"login":"containmentbreach","via":[6]},{"id":949928,"login":"nopnop","via":[6]},{"id":976776,"login":"mykwillis","via":[6]},{"id":1813603,"login":"mlucool","via":[6]},{"id":370733,"login":"jochenberger","via":[6]},{"id":7143133,"login":"gitname","via":[6]},{"id":1171407,"login":"exoticknight","via":[6]},{"id":6825277,"login":"calvintwr","via":[6]},{"id":34116392,"login":"bluwy","via":[6]},{"id":3081451,"login":"denouche","via":[6]},{"id":2062363,"login":"tomtomau","via":[6]},{"id":249800,"login":"timruffles","via":[6]},{"id":555003,"login":"taylor1791","via":[6]},{"id":170270,"login":"sindresorhus","via":[6]},{"id":32509,"login":"sorccu","via":[6]},{"id":6144353,"login":"lwolf","via":[6]},{"id":716621,"login":"freewil","via":[6]},{"id":8408911,"login":"kwolfy","via":[6]},{"id":78827206,"login":"pdahal-cx","via":[6]},{"id":1740641,"login":"es128","via":[6]},{"id":12223584,"login":"EirikBirkeland","via":[6]},{"id":3818,"login":"EdwardBetts","via":[6]},{"id":2006839,"login":"DiegoRBaquero","via":[6]},{"id":6873926,"login":"DevSide","via":[6]},{"id":133579,"login":"leedm777","via":[6]},{"id":1542454,"login":"dvicory","via":[6]},{"id":827205,"login":"DanielRuf","via":[6]},{"id":1606808,"login":"DanielOchoa","via":[6]},{"id":613729,"login":"tellnes","via":[6]},{"id":4171707,"login":"bmacnaughton","via":[6]},{"id":275871,"login":"bnoordhuis","via":[6]},{"id":8845940,"login":"ForsakenHarmony","via":[6]},{"id":7466144,"login":"abenhamdine","via":[6]},{"id":110870,"login":"timaschew","via":[6]},{"id":1502505,"login":"andrzejdus","via":[6]},{"id":476186,"login":"lurch","via":[6]},{"id":905963,"login":"amir-s","via":[6]},{"id":1661587,"login":"yields","via":[6]},{"id":113003,"login":"botverse","via":[6]},{"id":345102,"login":"alexey-pelykh","via":[6]},{"id":4664956,"login":"lzilioli","via":[6]},{"id":15064535,"login":"LucianBuzzo","via":[6]},{"id":5067638,"login":"levithomason","via":[6]},{"id":494592,"login":"letharion","via":[6]},{"id":1911142,"login":"diedsmiling","via":[6]},{"id":804687,"login":"lchenay","via":[6]},{"id":4483057,"login":"KyleStay","via":[6]},{"id":861819,"login":"kribblo","via":[6]},{"id":7768078,"login":"kristofkalocsai","via":[6]},{"id":230061,"login":"KlausTrainer","via":[6]},{"id":947110,"login":"kkirsche","via":[6]},{"id":474603,"login":"joaovieira","via":[6]},{"id":163205,"login":"jalleyne","via":[6]},{"id":3067460,"login":"zacronos","via":[6]},{"id":139208,"login":"adrianheine","via":[7]},{"id":75811924,"login":"awais-ur-rehman","via":[8]},{"id":134373,"login":"SeanHayes","via":[8]},{"id":84263676,"login":"yxshee","via":[8]},{"id":1538624,"login":"TimothyGu","via":[9]},{"id":617481,"login":"domenic","via":[9]},{"id":1260646,"login":"ForbesLindesay","via":[9]},{"id":21236,"login":"Gozala","via":[9]},{"id":263024,"login":"ScottWeinstein","via":[9]},{"id":22091,"login":"prescod","via":[9]}]}
+,{"repo":"microsoft/vscode","date":"2026-12-30","scanned":32,"found":26,"direct":68,"locked":false,"limited":false,"groups":[{"name":"@devcontainers/cli","ref":"0.91.0","path":["@devcontainers/cli"],"slug":"devcontainers/cli"},{"name":"@hpke/core","ref":"latest","path":["@hpke/core"],"slug":"dajiaji/hpke-js"},{"name":"@microsoft/1ds-core-js","ref":"latest","path":["@microsoft/1ds-core-js"],"slug":"microsoft/ApplicationInsights-JS"},{"name":"@microsoft/dev-tunnels-ssh","ref":"latest","path":["@microsoft/dev-tunnels-ssh"],"slug":"microsoft/dev-tunnels-ssh"},{"name":"@novnc/novnc","ref":"1.7.0","path":["@novnc/novnc"],"slug":"novnc/noVNC"},{"name":"@parcel/watcher","ref":"latest","path":["@parcel/watcher"],"slug":"parcel-bundler/watcher"},{"name":"@vscode/codicons","ref":"latest","path":["@vscode/codicons"],"slug":"microsoft/vscode-codicons"},{"name":"@vscode/copilot-api","ref":"latest","path":["@vscode/copilot-api"],"slug":"Microsoft/vscode-extension-telemetry"},{"name":"@vscode/deviceid","ref":"latest","path":["@vscode/deviceid"],"slug":"Microsoft/vscode-deviceid"}],"people":[{"id":9205389,"login":"chrmarti","via":[0,7]},{"id":24955913,"login":"samruddhikhandale","via":[0]},{"id":23246594,"login":"joshspicer","via":[0]},{"id":1824461,"login":"stuartleeks","via":[0]},{"id":15967687,"login":"eljog","via":[0]},{"id":157102811,"login":"v-Mathiyarasy","via":[0]},{"id":51725820,"login":"edgonmsft","via":[0]},{"id":178183,"login":"trxcllnt","via":[0]},{"id":14060121,"login":"alexander-smolyakov","via":[0]},{"id":147703805,"login":"gauravsaini04","via":[0]},{"id":186041440,"login":"v-Kaniska244","via":[0]},{"id":159782310,"login":"prathameshzarkar9","via":[0]},{"id":13760,"login":"joshaber","via":[0,3]},{"id":45323234,"login":"brooke-hamilton","via":[0]},{"id":137001048,"login":"abdurriq","via":[0]},{"id":10366678,"login":"robjackstewart","via":[0]},{"id":312252,"login":"Chuxel","via":[0]},{"id":43856946,"login":"sam-byng","via":[0]},{"id":32049413,"login":"yokonao","via":[0]},{"id":25310137,"login":"bamurtaugh","via":[0]},{"id":7199958,"login":"rzhao271","via":[0,5,7,8]},{"id":33221237,"login":"AlvaroRausell","via":[0]},{"id":42221804,"login":"craigloewen-msft","via":[0]},{"id":5047891,"login":"alexdima","via":[0,6]},{"id":31778302,"login":"ShauryaAg","via":[0]},{"id":6373201,"login":"CodeMan99","via":[0]},{"id":161571,"login":"aledbf","via":[0]},{"id":6254153,"login":"ross-p-smith","via":[0]},{"id":1467123,"login":"imphil","via":[0]},{"id":23452927,"login":"dhhyi","via":[0]},{"id":54841865,"login":"ych-tnk","via":[0]},{"id":74579078,"login":"toddlerer","via":[0]},{"id":8508804,"login":"meleu","via":[0]},{"id":36413794,"login":"koralowiec","via":[0]},{"id":16673615,"login":"jarrodcolburn","via":[0]},{"id":46193371,"login":"hellodword","via":[0]},{"id":244447098,"login":"V-Subhankar-infy","via":[0]},{"id":3422268,"login":"stewartfrancis","via":[0]},{"id":128874481,"login":"shuaiyuanxx","via":[0]},{"id":830915,"login":"fechu","via":[0]},{"id":16098159,"login":"krewi1","via":[0]},{"id":376408,"login":"natescherer","via":[0]},{"id":53061066,"login":"juzuluag","via":[0]},{"id":746020,"login":"jkeech","via":[0]},{"id":177722249,"login":"ishwar170695","via":[0]},{"id":7092378,"login":"EyeDevelop","via":[0]},{"id":2458265,"login":"mrexodia","via":[0]},{"id":1735971,"login":"davidwallacejackson","via":[0]},{"id":25775673,"login":"ddoyle2017","via":[0]},{"id":931165,"login":"kmpf","via":[0]},{"id":49292637,"login":"leopoldsedev","via":[0]},{"id":19412775,"login":"chris-major-improbable","via":[0]},{"id":19343,"login":"ai","via":[0]},{"id":5435069,"login":"amurzeau","via":[0]},{"id":10601430,"login":"aaronlehmann","via":[0]},{"id":3192030,"login":"dajiaji","via":[1]},{"id":241506,"login":"panva","via":[1]},{"id":33645481,"login":"DicksonWu654","via":[1]},{"id":88557639,"login":"lishaduck","via":[1]},{"id":31482,"login":"snorp","via":[1]},{"id":414463,"login":"jiep","via":[1]},{"id":574696,"login":"paulmillr","via":[1]},{"id":59678453,"login":"developStorm","via":[1]},{"id":9531747,"login":"LukaJCB","via":[1]},{"id":54870357,"login":"MSNev","via":[2]},{"id":20286820,"login":"jpiyali","via":[2]},{"id":20292261,"login":"xiao-lix","via":[2]},{"id":10049593,"login":"MaxShehovtsov","via":[2]},{"id":79606506,"login":"Karlie-777","via":[2]},{"id":39923391,"login":"hectorhdzg","via":[2]},{"id":123212536,"login":"siyuniu-ms","via":[2]},{"id":5515583,"login":"markwolff","via":[2]},{"id":66494519,"login":"kryalama","via":[2]},{"id":11968377,"login":"AlexBulankou","via":[2]},{"id":16087841,"login":"regexrowboat","via":[2]},{"id":4926351,"login":"OsvaldoRosado","via":[2]},{"id":47067795,"login":"JacksonWeber","via":[2]},{"id":22488539,"login":"rads-1996","via":[2]},{"id":12818796,"login":"kartang","via":[2]},{"id":11999467,"login":"iusafaro","via":[2]},{"id":95232570,"login":"Assaf-Neufeld","via":[2]},{"id":197043094,"login":"giladsub","via":[2]},{"id":10120301,"login":"abaranch","via":[2]},{"id":10762162,"login":"ramthi","via":[2]},{"id":434140,"login":"aaronpowell","via":[2]},{"id":3662774,"login":"fudgepop01","via":[2]},{"id":8355091,"login":"olegsych","via":[2]},{"id":12164228,"login":"KamilSzostak","via":[2]},{"id":42930731,"login":"florianchevallier","via":[2]},{"id":330810410,"login":"krishna-br-in","via":[2]},{"id":17888193,"login":"dnduffy","via":[2]},{"id":47758986,"login":"bl-slalom","via":[2]},{"id":667115,"login":"ameyagholkar","via":[2]},{"id":82123567,"login":"adityareddy-dev","via":[2]},{"id":6445614,"login":"dfederm","via":[2]},{"id":120031791,"login":"aimbrenda","via":[2]},{"id":77808,"login":"stewartadam","via":[2]},{"id":3874909,"login":"jorupp","via":[2]},{"id":19146226,"login":"Itherael","via":[2]},{"id":803046,"login":"FineTralfazz","via":[2]},{"id":2068657,"login":"andrewconnell","via":[2]},{"id":7879048,"login":"adstep","via":[2]},{"id":4329231,"login":"remijean","via":[2]},{"id":952232,"login":"rggammon","via":[2]},{"id":10674897,"login":"rossgrambo","via":[2]},{"id":1052079,"login":"peitschie","via":[2]},{"id":8638460,"login":"pajzo","via":[2]},{"id":10904763,"login":"pizzaz93","via":[2]},{"id":25957468,"login":"patrickdemooij","via":[2]},{"id":20822401,"login":"pnoodles","via":[2]},{"id":4312346,"login":"develohpanda","via":[2]},{"id":495892,"login":"mortonfox","via":[2]},{"id":378196,"login":"monish001","via":[2]},{"id":421682,"login":"techtor","via":[2]},{"id":3712700,"login":"MaximBalaganskiy","via":[2]},{"id":1851362,"login":"brainrepo","via":[2]},{"id":66692409,"login":"Mats-Jakobsson","via":[2]},{"id":4519697,"login":"naavis","via":[2]},{"id":10168290,"login":"slolam","via":[2]},{"id":19590129,"login":"simonurmi","via":[2]},{"id":8005145,"login":"simonua","via":[2]},{"id":135563,"login":"dereckson","via":[2]},{"id":1243486,"login":"tomatau","via":[2]},{"id":50703224,"login":"chenxinyanc","via":[2]},{"id":1418465,"login":"berickson1","via":[2]},{"id":763605,"login":"Linkgoron","via":[2]},{"id":3836488,"login":"mateoatr","via":[2]},{"id":82737406,"login":"nev21","via":[2]},{"id":92363,"login":"nulltoken","via":[2]},{"id":5609740,"login":"webbes","via":[2]},{"id":240729,"login":"alippai","via":[2]},{"id":1139901,"login":"madaz","via":[2]},{"id":3704736,"login":"aef123","via":[2]},{"id":8110440,"login":"andywcoder","via":[2]},{"id":85222749,"login":"Barry-RG","via":[2]},{"id":16587477,"login":"freerangeeggs","via":[2]},{"id":5489711,"login":"capfei","via":[2]},{"id":5091556,"login":"orthoplex64","via":[2]},{"id":23126456,"login":"cfeltner","via":[2]},{"id":1780620,"login":"dalibormesaric","via":[2]},{"id":151573964,"login":"danfiedler-msft","via":[2,3,7,8]},{"id":16448634,"login":"derekbekoe","via":[2,3]},{"id":12158043,"login":"Dmitry-Matveev","via":[2]},{"id":186454,"login":"lotsahelp","via":[2]},{"id":182437001,"login":"hof21","via":[2]},{"id":4112046,"login":"gregjhogan","via":[2]},{"id":1635825,"login":"Styxxy","via":[2]},{"id":30386992,"login":"1shz","via":[2]},{"id":6027232,"login":"debugthings","via":[2]},{"id":518436,"login":"vyrotek","via":[2]},{"id":35973180,"login":"HopperTech","via":[2]},{"id":90813519,"login":"v-gjy","via":[2]},{"id":292698,"login":"jonlt","via":[2]},{"id":33550671,"login":"josephsivits","via":[2]},{"id":4544102,"login":"juliandavidmr","via":[2]},{"id":51932180,"login":"KevBrown-MSFT","via":[2]},{"id":4676461,"login":"bittola","via":[2]},{"id":28888039,"login":"LeopoldLerch","via":[2]},{"id":26568,"login":"lindsayevans","via":[2]},{"id":11352223,"login":"schneiderl","via":[2]},{"id":2574412,"login":"MarkPieszak","via":[2]},{"id":13093042,"login":"jasongin","via":[3]},{"id":950290,"login":"DavidObando","via":[3]},{"id":25800054,"login":"klvnraju","via":[3]},{"id":42591254,"login":"jessetrinity","via":[3]},{"id":15989459,"login":"IlyaBiryukov","via":[3]},{"id":22527892,"login":"microsoftopensource","via":[3,6]},{"id":8161247,"login":"jramsay","via":[3]},{"id":48521719,"login":"plequere-ms","via":[3]},{"id":1176981,"login":"taiyosogawa","via":[3]},{"id":249847898,"login":"juanpacostaaa","via":[3]},{"id":37163639,"login":"setaskin","via":[3]},{"id":1372881,"login":"JacobRoberts","via":[3]},{"id":12804248,"login":"jfullerton44","via":[3]},{"id":12524436,"login":"PiDiBi","via":[3]},{"id":25115070,"login":"jeanp413","via":[3]},{"id":585619,"login":"avanderhoorn","via":[3]},{"id":5313099,"login":"anvar-ramazanov","via":[3]},{"id":7281574,"login":"nicolasnoble","via":[3]},{"id":52861243,"login":"aixiao0621","via":[3]},{"id":4117162,"login":"samhed","via":[4]},{"id":6640916,"login":"CendioOssman","via":[4]},{"id":70127,"login":"kanaka","via":[4]},{"id":119737,"login":"DirectXMan12","via":[4]},{"id":122010116,"login":"CendioZeijlon","via":[4]},{"id":3322485,"login":"juanjoDiaz","via":[4]},{"id":54897152,"login":"CendioNiko","via":[4]},{"id":146726448,"login":"CendioHalim","via":[4]},{"id":1276492,"login":"quicklyfrozen","via":[4]},{"id":119406383,"login":"tobfah","via":[4]},{"id":987297,"login":"snorkeyg","via":[4]},{"id":435630,"login":"kosmasgiannis","via":[4]},{"id":1497661,"login":"ossman","via":[4]},{"id":2193169,"login":"pdlan","via":[4]},{"id":28985763,"login":"nnn1590","via":[4]},{"id":38977,"login":"sleepsonthefloor","via":[4]},{"id":2943163,"login":"patrakov","via":[4]},{"id":830457,"login":"tsukasa-au","via":[4]},{"id":24927,"login":"kassah","via":[4]},{"id":168028,"login":"lhchavez","via":[4]},{"id":772445,"login":"wrouesnel","via":[4]},{"id":394885,"login":"soheilhy","via":[4]},{"id":3691490,"login":"PeterDaveHello","via":[4]},{"id":556521,"login":"mas90","via":[4]},{"id":298721,"login":"julien-f","via":[4]},{"id":5630967,"login":"jp-bennett","via":[4]},{"id":866780,"login":"danielhb","via":[4]},{"id":10364051,"login":"afbjorklund","via":[4]},{"id":634765,"login":"vjohansen","via":[4]},{"id":164740,"login":"koying","via":[4]},{"id":628573,"login":"moobyfr","via":[4]},{"id":4324946,"login":"WardF","via":[4]},{"id":14076351,"login":"tims-bsquare","via":[4]},{"id":1695095,"login":"tkedwards","via":[4]},{"id":3534830,"login":"jcpunk","via":[4]},{"id":79452982,"login":"niatle","via":[4]},{"id":18616370,"login":"andrwwbstr","via":[4]},{"id":2663782,"login":"any1","via":[4]},{"id":5641944,"login":"flumm","via":[4]},{"id":37669174,"login":"elikoga","via":[4]},{"id":2417916,"login":"takaha","via":[4]},{"id":9895,"login":"retr0h","via":[4]},{"id":225909,"login":"mandre","via":[4]},{"id":5521,"login":"thekvn","via":[4]},{"id":1384600,"login":"mjamro","via":[4]},{"id":345511,"login":"irphilli","via":[4]},{"id":965550,"login":"pmhahn","via":[4]},{"id":717869,"login":"qkdreyer","via":[4]},{"id":6048186,"login":"ramondeklein","via":[4]},{"id":10933561,"login":"nwtgck","via":[4]},{"id":702540,"login":"smussmann","via":[4]},{"id":2841495,"login":"remisarrailh","via":[4]},{"id":30410812,"login":"ssafari-PARC","via":[4]},{"id":5609929,"login":"shiramax","via":[4]},{"id":7670818,"login":"sbungartz","via":[4]},{"id":5371440,"login":"natsumetakashi","via":[4]},{"id":271940,"login":"otherwiseguy","via":[4]},{"id":320269,"login":"toddfreese","via":[4]},{"id":4662509,"login":"phildriscoll","via":[4]},{"id":545514,"login":"petrkle","via":[4]},{"id":140719376,"login":"otthou","via":[4]},{"id":20167,"login":"ohadlevy","via":[4]},{"id":516367,"login":"djipko","via":[4]},{"id":3775,"login":"nbibler","via":[4]},{"id":7767781,"login":"mykola-mokhnach","via":[4]},{"id":435815,"login":"mnaser","via":[4]},{"id":7534274,"login":"m1k1o","via":[4]},{"id":43657314,"login":"milotype","via":[4]},{"id":191026269,"login":"voilier-martineke","via":[4]},{"id":200109,"login":"martinpitt","via":[4]},{"id":638982,"login":"markpeek","via":[4]},{"id":60373614,"login":"zk-wz","via":[4]},{"id":6715282,"login":"farukomercakmak","via":[4]},{"id":13489095,"login":"zarmhast","via":[4]},{"id":44513142,"login":"yatru","via":[4]},{"id":34113745,"login":"wxtewx","via":[4]},{"id":168427849,"login":"tianzedavid","via":[4]},{"id":6830845,"login":"sidequestlegend","via":[4]},{"id":110054254,"login":"saftall","via":[4]},{"id":145866377,"login":"Rohit-Singh-01","via":[4]},{"id":94954964,"login":"pykgi6","via":[4]},{"id":21068187,"login":"nunojusto","via":[4]},{"id":91071137,"login":"nickcFRU","via":[4]},{"id":12218311,"login":"nggit","via":[4]},{"id":61650578,"login":"leedagee","via":[4]},{"id":81370685,"login":"Leostruka","via":[4]},{"id":37443982,"login":"dmotte","via":[4]},{"id":49735406,"login":"dim5x","via":[4]},{"id":1995496,"login":"colin-zhou","via":[4]},{"id":4980327,"login":"yvanoers","via":[4]},{"id":38288705,"login":"YoongiKim","via":[4]},{"id":14147190,"login":"williamsjoblom","via":[4]},{"id":1346323,"login":"vanym","via":[4]},{"id":42005666,"login":"uklatt","via":[4]},{"id":54074,"login":"tghw","via":[4]},{"id":8153256,"login":"trananhkma","via":[4]},{"id":28908758,"login":"Bobini1","via":[4]},{"id":86657,"login":"dark","via":[4]},{"id":5879173,"login":"haroldh","via":[4]},{"id":827790,"login":"ganeshv","via":[4]},{"id":19409,"login":"devongovett","via":[5]},{"id":2175521,"login":"DeMoorJasper","via":[5]},{"id":900690,"login":"bpasero","via":[5,6,8]},{"id":4586894,"login":"mischnic","via":[5]},{"id":1404810,"login":"SimenB","via":[5]},{"id":580382,"login":"taratatach","via":[5]},{"id":20600565,"login":"alichtman","via":[5]},{"id":2567,"login":"tmm1","via":[5]},{"id":29579245,"login":"101arrowz","via":[5]},{"id":23202896,"login":"zongou","via":[5]},{"id":8305679,"login":"neilpang","via":[5]},{"id":24468766,"login":"effectivecui","via":[5]},{"id":31808124,"login":"tanishqkancharla","via":[5]},{"id":3923654,"login":"yamadapc","via":[5]},{"id":1800460,"login":"nicksrandall","via":[5]},{"id":416025,"login":"matttyson","via":[5]},{"id":2865858,"login":"padmaia","via":[5]},{"id":4498266,"login":"kirjavascript","via":[5]},{"id":22350,"login":"joaomoreno","via":[5,6]},{"id":3565,"login":"Floppy","via":[5]},{"id":6644545,"login":"harryadel","via":[5]},{"id":3173562,"login":"DavidGoldman","via":[5]},{"id":3709715,"login":"cclauss","via":[5]},{"id":322311,"login":"benmccann","via":[5]},{"id":18344,"login":"aptinio","via":[5]},{"id":25487940,"login":"mrleemurray","via":[6]},{"id":25163139,"login":"daviddossett","via":[6]},{"id":103326,"login":"hbons","via":[6]},{"id":9581278,"login":"dmitrivMS","via":[6,7]},{"id":38270282,"login":"alexr00","via":[6]},{"id":4325318,"login":"rstaib","via":[6]},{"id":61460952,"login":"aiday-mar","via":[6,7]},{"id":201316543,"login":"eli-w-king","via":[6]},{"id":29464607,"login":"meganrogge","via":[6]},{"id":39117631,"login":"Giuspepe","via":[6]},{"id":7075677,"login":"chryw","via":[6]},{"id":8218016,"login":"Profesor08","via":[6]},{"id":4544166,"login":"lramos15","via":[6,7]},{"id":3372902,"login":"lszomoru","via":[6,7]},{"id":39639992,"login":"hawkticehurst","via":[6]},{"id":1632141,"login":"drob","via":[6]},{"id":43508,"login":"ItalyPaleAle","via":[6]},{"id":44439583,"login":"benibenj","via":[6]},{"id":11527621,"login":"EstebanDalelR","via":[6]},{"id":323878,"login":"roblourens","via":[6]},{"id":11495566,"login":"desean1625","via":[6]},{"id":80917157,"login":"circlePulse","via":[6]},{"id":42496508,"login":"piersdeseilligny","via":[6]},{"id":16890566,"login":"ramya-rao-a","via":[7]},{"id":6561887,"login":"sbatten","via":[7]},{"id":41652029,"login":"vijayupadya","via":[7]},{"id":21326913,"login":"AnanyaJha","via":[7]},{"id":1794099,"login":"jrieken","via":[7]},{"id":287584,"login":"radeksimko","via":[7]},{"id":4674940,"login":"kieferrm","via":[7]},{"id":18260178,"login":"ale-benassi","via":[7]},{"id":972891,"login":"DanielRosenwasser","via":[7]},{"id":1487073,"login":"chrisdias","via":[7]},{"id":363559,"login":"aeisenberg","via":[7]},{"id":13080965,"login":"Almenon","via":[7]},{"id":12157751,"login":"sezna","via":[7]},{"id":2351748,"login":"Eskibear","via":[7]},{"id":1335972,"login":"ryanluker","via":[7]},{"id":103891157,"login":"oliversen","via":[7]},{"id":16928427,"login":"minestarks","via":[7]},{"id":5164099,"login":"michaelprichardson","via":[7]},{"id":12552271,"login":"Yoyokrazy","via":[7]},{"id":726445,"login":"kmagiera","via":[7]},{"id":148094031,"login":"ilia-db","via":[7]},{"id":49281874,"login":"v-dmpr","via":[7]},{"id":1682753,"login":"devm33","via":[7]},{"id":2193314,"login":"Tyriar","via":[7]},{"id":126538,"login":"alextercete","via":[7]},{"id":17558378,"login":"pieandcakes","via":[8]},{"id":3473026,"login":"craxal","via":[8]},{"id":16320859,"login":"tagattie","via":[8]},{"id":101259035,"login":"jonathanjyi","via":[8]},{"id":19817196,"login":"sontixyou","via":[8]},{"id":12143025,"login":"ryan-dawson","via":[8]}]}
+].map(item=>Promise.resolve(item))
+let data,examples=[],limit=20,controller,rolling,active=false
+const base=location.protocol==='file:'?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
+const url=()=>base+'?repo='+encodeURIComponent(data.repo)
+function modal(...nodes){
+  $('body').replaceChildren(...nodes);$('dialog').showModal()
+  const old=sky.paused;sky.paused=true
+  $('dialog').onclose=()=>{sky.paused=old}
+}
+$('method').onclick=()=>modal($('about').content.cloneNode(true))
+$('close').onclick=()=>$('dialog').close()
+$('dialog').onclick=e=>{if(e.target===$('dialog')) {
+  const r=e.target.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) e.target.close()
+}}
+function photo(p) {
+  const node=text('div',p.login[0].toUpperCase(),'face'),img=image(p)
+  function paint(){node.textContent='';node.style.backgroundImage='url("'+img.src+'")'}
+  if(img.naturalWidth)paint()
+  else img.addEventListener('load',paint,{once:true})
+  return node
+}
+const projects=()=>[data,...examples.filter(d=>d.repo.toLowerCase()!==data.repo.toLowerCase())]
+function detail(p){
+  const hd=text('div','','identity');hd.append(photo(p),link(p.login,'@'+p.login+' ↗'))
+  const nodes=[hd,text('h2','Follow the connection')]
+  for(const d of projects()){
+    const person=d.people.find(a=>a.id===p.id)
+    if(!person)continue
+    for(const i of person.via){
+      const g=d.groups[i],line=text('div','','path')
+      line.append(link(d.repo),text('div','↳ '+g.path.join(' → ')),link(g.slug+'/graphs/contributors','↳ '+g.slug+' ↗'))
+      nodes.push(line)
+    }
+  }
+  nodes.push(text('p','GitHub lists this account in the upstream project’s contributors. The path doesn’t identify who wrote the code in an installed version.','note'))
+  modal(...nodes)
+}
+function list(reset=true){
+  if(!data)return
+  if(reset)limit=20
+  const term=$('person').value.trim().toLowerCase().replace(/^@/,'')
+  const byId=new Map()
+  for(const d of $('all').checked?projects():[data]){
+    for(const p of d.people)if(p.login.toLowerCase().includes(term)&&!byId.has(p.id))byId.set(p.id,{p,d})
+  }
+  const results=[...byId.values()].sort((a,b)=>Number(b.p.login.toLowerCase()===term)-Number(a.p.login.toLowerCase()===term))
+  $('list').replaceChildren()
+  if(!results.length)$('list').append(text('p','No match in this sample. The account may be outside the first page of contributors.'))
+  for(const {p,d} of results.slice(0,limit)){
+    const b=button('',()=>detail(p),'person'),name=text('span','@'+p.login)
+    name.append(text('small',d.groups[p.via[0]].name+(p.via.length>1?' +'+(p.via.length-1):'')))
+    b.append(photo(p),name);$('list').append(b)
+  }
+  $('more').hidden=results.length<=limit
+}
+$('more').onclick=()=>{limit+=20;list(false)}
+$('person').oninput=()=>list();$('all').onchange=()=>list()
+function pause(state){
+  sky.paused=state;$('pause').textContent=state?'▶':'Ⅱ'
+  $('pause').setAttribute('aria-label',state?'Resume motion':'Pause motion')
+}
+pause(sky.paused)
+$('pause').onclick=()=>pause(!sky.paused)
+function view(name){
+  clearInterval(rolling)
+  sky.mode=name;sky.t=0;sky.hover=null
+  $('caption').hidden=name!=='film';$('tip').hidden=true
+  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===name)
+  if(name==='film'){
+    pause(false)
+    $('caption').textContent='One project.'
+    rolling=setInterval(()=>{
+      if(sky.t>10){view('universe');return}
+      $('caption').textContent=sky.t<1.5?'One project.':sky.t<4?data.direct+' direct dependencies.':sky.t<7?data.people.length+' accounts in the sample.':'Nobody builds alone.'
+    },80)
+  }
+  if(name==='mosaic'||name==='film'){
+    const batch=sky.stars
+    // Fetch extra avatars only after the visitor asks to see the mosaic.
+    let i=72
+    async function load(){
+      while(batch===sky.stars && i<batch.length && ['mosaic','film'].includes(sky.mode)){
+        const s=batch[i++];s.photo=image(s.p)
+        await s.photo.decode().catch(()=>{})
+      }
+    }
+    for(let j=0;j<5;j++)load()
+  }
+  sky.draw()
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
+$('film').onclick=()=>{view('film');$('sky').scrollIntoView({block:'center'})}
+function render(d,isResult){
+  data=d;active=isResult
+  sky.set(d);view('universe')
+  $('home').hidden=$('start').hidden=isResult;$('result').hidden=!isResult
+  $('repo').textContent=d.repo
+  $('total').textContent=$('count').textContent=d.people.length
+  $('upstream').textContent=d.groups.length
+  $('summary').textContent='Sampled across '+d.groups.length+' upstream repositories linked to '+d.repo.split('/')[1]+'. Explore the credits to see how they connect.'+(d.limited?' GitHub limited this sample.':'')
+  $('tag').textContent=isResult?'Selected project':'Featured project'
+  $('featured').href='https://github.com/'+d.repo
+  $('featured').textContent=d.repo+' ↗'
+  $('coverage').textContent=d.date+' · '+d.direct+' direct dependencies. Checked '+d.scanned+' package names using '+(d.locked?'the npm lockfile where available':'manifest versions and latest metadata')+'. Sampled '+d.groups.length+' of '+d.found+' linked repositories, up to 100 records each. Accounts may include automation. See How it works for limits.'
+  $('sources').replaceChildren(...d.groups.map(g=>link(g.slug,g.path.join(' → ')+'  ↗ '+g.slug+(g.ref==='latest'?' (latest metadata)':' @ '+g.ref))))
+  $('person').value='';$('all').checked=false;list()
+  document.title=isResult?d.repo+' • Nobody Builds Alone':'Nobody Builds Alone • Open source credits'
+}
+async function openProject(input,save=true){
+  if(active && data){render(data,false)}
+  controller?.abort()
+  const current=controller=new AbortController()
+  const message=s=>{if(!current.signal.aborted)$('message').textContent=s}
+  $('go').disabled=true
+  try{
+    const name=project(input),key=name.toLowerCase()
+    const preset=presets.findIndex(r=>r.toLowerCase()===key)
+    const d=memory.get(key) || (preset>=0 && await snapshots[preset]) || await build(name,{progress:message,signal:current.signal,json:async u=>{
+      const r=await fetch(u,{signal:AbortSignal.any([current.signal,AbortSignal.timeout(14000)]),credentials:'omit'})
+      if(!r.ok)throw Object.assign(Error('Unavailable'),{status:r.status})
+      if(Number(r.headers.get('content-length'))>8000000)throw Error('File too large')
+      return r.json()
+    }})
+    if(current.signal.aborted)return
+    memory.set(key,d);message('');render(d,true)
+    if(save && location.protocol!=='file:')history.pushState(null,'',url())
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sky.paused)view('film')
+  }catch(e){message(e.message)}
+  finally{if(!current.signal.aborted)$('go').disabled=false}
+}
+function home(){
+  controller?.abort();$('go').disabled=false;$('message').textContent=''
+  if(examples.length)render(examples[0],false)
+}
+$('back').onclick=()=>{if(location.protocol!=='file:')history.pushState(null,'',base);home();$('query').focus()}
+$('search').onsubmit=e=>{e.preventDefault();openProject($('query').value)}
+for(const b of document.querySelectorAll('[data-demo]'))b.onclick=()=>openProject(presets[b.dataset.demo])
+function route(){
+  home()
+  const name=new URLSearchParams(location.search).get('repo')
+  if(name){$('query').value=name;openProject(name,false)}
+}
+window.onpopstate=route
+const canvas=$('sky')
+function hit(e){
+  const r=canvas.getBoundingClientRect()
+  return sky.pick((e.clientX-r.left)*800/r.width,(e.clientY-r.top)*800/r.height)
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);sky.drag=[e.clientX,sky.angle,e.clientY]}
+canvas.onpointermove=e=>{
+  if(sky.drag && sky.mode==='universe')sky.angle=sky.drag[1]+(e.clientX-sky.drag[0])*.008
+  const p=sky.hover=sky.drag?null:hit(e)
+  $('tip').hidden=!p
+  if(p){
+    $('tip').textContent='@'+p.login
+    $('tip').style.left=Math.min(e.offsetX+10,canvas.clientWidth-$('tip').offsetWidth)+'px'
+    $('tip').style.top=Math.max(0,e.offsetY-40)+'px'
+  }
+}
+canvas.onpointerup=e=>{
+  const d=sky.drag;sky.drag=null
+  if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[2])<7 && hit(e) && sky.mode!=='film')detail(hit(e))
+}
+canvas.onpointercancel=()=>{sky.drag=null}
+canvas.onpointerleave=()=>{sky.hover=null;$('tip').hidden=true}
+function download(href,ext){
+  const a=document.createElement('a');a.href=href;a.download='nobody-builds-alone.'+ext;a.click()
+}
+function poster(){
+  const out=document.createElement('canvas');out.width=1200;out.height=630
+  const c=out.getContext('2d')
+  c.fillStyle='#0b0b0e';c.fillRect(0,0,1200,630)
+  const old=sky.mode
+  sky.mode=old==='mosaic'?'mosaic':'universe';sky.draw()
+  c.drawImage(canvas,530,-10,670,670);sky.mode=old;sky.draw()
+  c.fillStyle='#ff7857';c.font='bold 20px monospace';c.fillText('✳  OPEN SOURCE CREDITS',64,91)
+  c.fillStyle='#f7f5f0';c.font='bold 84px Arial';c.fillText('Nobody',60,213);c.fillText('builds',60,302)
+  c.font='italic 90px Georgia';c.fillStyle='#ff7857';c.fillText('alone.',322,302,225)
+  c.fillStyle='#f7f5f0';c.font='bold 25px Arial';c.fillText(data.repo,64,403,470)
+  c.font='21px Arial';c.fillText(data.people.length+' accounts sampled across '+data.groups.length+' upstream repos',64,445,475)
+  c.fillStyle='#aaaab4';c.font='16px monospace';c.fillText('github.com/kishormorol/nobody-builds-alone',64,555)
+  download(out.toDataURL('image/png'),'png')
+}
+$('share').onclick=()=>{
+  const input=text('input','','copy');input.readOnly=true;input.value=url();input.setAttribute('aria-label','Share text')
+  const actions=text('div','','actions')
+  const copy=async value=>{
+    input.value=value;input.select()
+    try{await navigator.clipboard.writeText(value);feedback.textContent='Copied to clipboard.'}
+    catch{feedback.textContent='Select and copy the text above.'}
+  }
+  const feedback=text('p','','note')
+  const badge='[![Open source credits](https://img.shields.io/badge/upstream%20accounts%20sampled-'+data.people.length+'-ff7857?style=flat-square)]('+url()+')'
+  actions.append(button('Copy link',()=>copy(url()),'primary'),button('Save poster',poster),button('Copy README badge',()=>copy(badge)))
+  actions.append(button('Save animated widget',()=>{
+    download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(widget(data)),'svg')
+    copy('[![Nobody builds alone](./nobody-builds-alone.svg)]('+url()+')')
+    feedback.textContent='Add the SVG beside your README and paste the Markdown above.'
+  }))
+  if(navigator.share)actions.append(button('Share…',()=>navigator.share({title:document.title,url:url()}).catch(()=>{})))
+  const social=text('div','','actions')
+  const msg='I found '+data.people.length+' contributor accounts across '+data.groups.length+' upstream repos behind '+data.repo+'. Explore the open-source credits ↓'
+  const post=encodeURIComponent(msg+' '+url())
+  for(const [name,href] of [['Bluesky','https://bsky.app/intent/compose?text='+post],['X','https://twitter.com/intent/tweet?text='+post],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url())]]){
+    const a=link('',name+' ↗');a.href=href;social.append(a)
+  }
+  modal(text('h2','Share the credits'),text('p','Choose Mosaic before sharing to save a portrait. The README badge captures today’s sample count. A live search can change over time.'),input,actions,feedback,social)
+}
+examples=(await Promise.all(snapshots)).filter(Boolean)
+if(!active&&!controller)route()
+else if(active)list()
+</script>
+</body></html>
