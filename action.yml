@@ -1,5 +1,5 @@
 name: Nobody Builds Alone
-description: Generate an animated SVG of sampled upstream contributor accounts from a public GitHub project
+description: Turn public dependency data into an animated README widget, contributor change reports and release credits.
 inputs:
   repository:
     description: Public owner/repo to scan

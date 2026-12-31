@@ -6,7 +6,7 @@
 
 [Compare two repos](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&compare=microsoft%2Fvscode&via=1404810) · [Discover your impact](https://kishormorol.github.io/nobody-builds-alone/#impact) · [Try GitHub Wrapped](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress&year=2025)
 
-[**Explore a GitHub repo →**](https://kishormorol.github.io/nobody-builds-alone/) · [Follow a real connection](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343) · [Watch the 12-second demo](https://kishormorol.github.io/nobody-builds-alone/launch/)
+[**Use the GitHub Action**](#github-action-quickstart) · [**Explore a GitHub repo →**](https://kishormorol.github.io/nobody-builds-alone/) · [Follow a real connection](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343) · [Watch the 12-second demo](https://kishormorol.github.io/nobody-builds-alone/launch/)
 
 [![A single GitHub avatar expands into an orbit of contributors and returns as a mosaic of their portraits](assets/reveal.gif)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold)
 
@@ -63,6 +63,22 @@ The samples cover different fractions of each project. Comparing totals won’t 
 - **Make a portrait.** Switch to **Mosaic** and select **Share credits → Save poster**. [Show your discovery](https://github.com/kishormorol/nobody-builds-alone/discussions/1) or [download the launch videos](https://kishormorol.github.io/nobody-builds-alone/launch/).
 
 - **Export a video or contributor card.** Choose **Share credits → Save 12s video** and keep the tab visible. Compatible browsers produce a silent WebM or MP4. Select any account to save a square PNG of its first sampled path.
+
+## GitHub Action quickstart
+
+Add these steps to a job on a Linux runner for a public project with a [supported root manifest](#supported-manifests). The Action samples upstream contributors without installing your project’s dependencies.
+
+```yaml
+steps:
+  - uses: actions/setup-node@v4
+    with:
+      node-version: 22
+  - uses: kishormorol/nobody-builds-alone@v0.3.1
+    id: credits
+  - run: echo "Sampled ${{ steps.credits.outputs.accounts }} upstream accounts" >> "$GITHUB_STEP_SUMMARY"
+```
+
+The default run writes `nobody-builds-alone.svg` in the workspace. [Keep the image in your README](https://github.com/kishormorol/nobody-builds-alone/blob/v0.3.1/ACTION.md#weekly-readme) with a weekly commit, or [attach a credits reel to releases](https://github.com/kishormorol/nobody-builds-alone/blob/v0.3.1/ACTION.md#attach-movie-credits-to-each-release). Enable `history` and retain the generated JSON between runs for a Markdown report of newly observed accounts.
 
 ## Add credits to your README
 

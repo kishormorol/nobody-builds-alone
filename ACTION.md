@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: kishormorol/nobody-builds-alone@v0.3.0
+      - uses: kishormorol/nobody-builds-alone@v0.3.1
         with:
           history: 'true'
       - name: Commit generated credits
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: kishormorol/nobody-builds-alone@v0.3.0
+      - uses: kishormorol/nobody-builds-alone@v0.3.1
         with:
           revision: ${{ github.sha }}
           release: ${{ github.event.release.tag_name }}
