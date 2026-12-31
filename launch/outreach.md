@@ -1,6 +1,6 @@
 # Outreach drafts
 
-Use these only after verifying both public links. The featured numbers come from the December 2026 scaffold snapshot. Adapt the message to each audience and publish only from accounts you control.
+Use these drafts on your own channels where AI-assisted text is allowed. The numbers come from the December 2026 scaffold snapshot. [Publication plan and community rules](README.md) · [Video and captions](https://kishormorol.github.io/nobody-builds-alone/launch/)
 
 ## X or Bluesky
 
@@ -24,27 +24,11 @@ I built Nobody Builds Alone to make those connections visible. Click a portrait 
 
 Which dependency surprised you?
 
-https://kishormorol.github.io/nobody-builds-alone/
+https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343
 
-## Show HN submission idea
+## Technical communities
 
-**Title** — Show HN: Nobody Builds Alone – Visualize the contributors behind your dependencies
-
-**URL** — https://kishormorol.github.io/nobody-builds-alone/
-
-Write the discussion in your own words. Good technical points are the shortest observed path, why npm version ranges limit attribution, and why repository history can overstate the people behind a build.
-
-## Developer community discussion
-
-**Title** — I mapped the contributors behind three npm dependencies. How would you handle monorepos?
-
-I made a browser tool that draws an orbit of GitHub contributors and shows the package path when you click a portrait. A small app with Next.js, React and React DOM gave me a sample of 501 accounts across ten upstream repos.
-
-The tricky bit is credit. React and React DOM share a repository, so I collapse that source and deduplicate GitHub IDs. A contributor could still have worked on a different package entirely. Would you keep the whole project in view or offer a narrower path-based filter?
-
-Demo https://kishormorol.github.io/nobody-builds-alone/
-
-Source https://github.com/kishormorol/nobody-builds-alone
+Write original posts yourself. See the [publication plan](README.md) for rules, discussion topics and timing. Do not paste these drafts into Hacker News or r/webdev.
 
 ## Bangla developer communities
 

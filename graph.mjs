@@ -97,3 +97,17 @@ export async function build(input,{json=read,progress=()=>{},maxSources=10,signa
     direct:Object.keys(manifest.dependencies||{}).length,locked:!!lock?.packages,limited,
     groups:groups.map(({users,...row})=>row),people}
 }
+
+// Share the project that contains the account, even after a cross-project search.
+// GitHub account IDs survive username changes.
+export function creditLink(base, projects, id) {
+  const match=projects.find(d=>d.people.some(p=>p.id===id))
+  if(!match || !Number.isSafeInteger(id) || id<1) return null
+  const url=new URL(base)
+  url.search=new URLSearchParams({repo:match.repo,account:String(id)})
+  return url.href
+}
+export function creditAccount(data, token) {
+  if(!/^[1-9]\d*$/.test(token)) return
+  return data.people.find(p=>String(p.id)===token)
+}

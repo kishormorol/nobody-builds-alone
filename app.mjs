@@ -1,5 +1,5 @@
 import {widget} from './widget.mjs'
-import {build,presets,project} from './graph.mjs'
+import {build,presets,project,creditAccount,creditLink} from './graph.mjs'
 import {Sky,image} from './sky.mjs'
 const $=id=>document.getElementById(id)
 const text=(tag,s,cls='')=>{const el=document.createElement(tag);el.textContent=s;el.className=cls;return el}
@@ -15,7 +15,30 @@ const url=()=>base+'?repo='+encodeURIComponent(data.repo)
 function modal(...nodes){
   $('body').replaceChildren(...nodes);$('dialog').showModal()
   const old=sky.paused;sky.paused=true
-  $('dialog').onclose=()=>{sky.paused=old}
+  const openedAt=location.href
+  $('dialog').onclose=()=>{
+    sky.paused=old
+    $('body').querySelector('video')?.pause()
+    if(!standalone && active && data && openedAt===location.href && new URLSearchParams(location.search).has('account')){
+      history.replaceState(null,'',url())
+    }
+  }
+}
+$('story').onclick=()=>{
+  const video=document.createElement('video')
+  video.src='launch/reveal.mp4'
+  video.muted=true;video.playsInline=true;video.controls=true
+  video.setAttribute('aria-label','One avatar opens into hundreds of portraits, then becomes a mosaic.')
+  const more=link('','Download or share the video ↗')
+  more.href='https://kishormorol.github.io/nobody-builds-alone/launch/'
+  modal(text('h2','One project, 501 accounts'),video,text('p','This example samples ten upstream repositories. Their contributors form the project owner’s portrait.'),more)
+  video.play().catch(()=>{video.controls=true})
+}
+$('findMobile').onclick=$('find').onclick=()=>{
+  $('all').checked=true
+  list()
+  $('people').scrollIntoView({block:'start'})
+  $('person').focus({preventScroll:true})
 }
 $('method').onclick=()=>modal($('about').content.cloneNode(true))
 $('close').onclick=()=>$('dialog').close()
@@ -33,7 +56,18 @@ function photo(p) {
 const projects=()=>[data,...examples.filter(d=>d.repo.toLowerCase()!==data.repo.toLowerCase())]
 function detail(p){
   const hd=text('div','','identity');hd.append(photo(p),link(p.login,'@'+p.login+' ↗'))
-  const nodes=[hd,text('h2','Follow the connection')]
+  const address=creditLink(base,projects(),p.id)
+  const feedback=text('span','','note')
+  feedback.setAttribute('role','status')
+  const actions=text('div','','actions')
+  const fallback=text('input','','copy')
+  fallback.hidden=true;fallback.readOnly=true;fallback.value=address
+  fallback.setAttribute('aria-label','Direct link to this contributor')
+  actions.append(button('Copy credit link',async()=>{
+    try{await navigator.clipboard.writeText(address);feedback.textContent='Copied'}
+    catch{fallback.hidden=false;fallback.select();feedback.textContent='Copy the selected link'}
+  },'primary'),feedback)
+  const nodes=[hd,text('h2','Follow the connection'),actions,fallback]
   for(const d of projects()){
     const person=d.people.find(a=>a.id===p.id)
     if(!person)continue
@@ -55,6 +89,7 @@ function list(reset=true){
     for(const p of d.people)if(p.login.toLowerCase().includes(term)&&!byId.has(p.id))byId.set(p.id,{p,d})
   }
   const results=[...byId.values()].sort((a,b)=>Number(b.p.login.toLowerCase()===term)-Number(a.p.login.toLowerCase()===term))
+  $('matches').textContent=results.length+' matching '+(results.length===1?'account':'accounts')+' · '+($('all').checked?'All loaded projects':data.repo)
   $('list').replaceChildren()
   if(!results.length)$('list').append(text('p','No match in this sample. The account may be outside the first page of contributors.'))
   for(const {p,d} of results.slice(0,limit)){
@@ -101,8 +136,30 @@ function view(name){
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
 $('film').onclick=()=>{view('film');$('sky').scrollIntoView({block:'center'})}
+function traceExample(d){
+  const group=d.groups.find(g=>g.name==='postcss') || d.groups.reduce((a,b)=>a.path.length>=b.path.length?a:b)
+  const groupIndex=d.groups.indexOf(group)
+  const people=d.people.filter(person=>person.via.includes(groupIndex))
+  const person=people.find(p=>p.login==='ai') || people[0]
+  $('trace').hidden=!person
+  if(!person)return
+  $('handle').textContent='@'+person.login
+  const trail=$('examplePath')
+  trail.replaceChildren()
+  const route=[d.repo.split('/')[1],...group.path,'@'+person.login]
+  route.forEach((name,i)=>{
+    if(i)trail.append(text('span','→','arrow'))
+    const item=text('span',name,'step')
+    if(i===route.length-1)item.prepend(photo(person))
+    trail.append(item)
+  })
+  trail.append(text('span','View credits ↗','linkText'))
+  trail.onclick=()=>detail(person)
+}
 function render(d,isResult){
   data=d;active=isResult
+  $('story').hidden=isResult||standalone
+  traceExample(d)
   sky.set(d);view('universe')
   $('home').hidden=$('start').hidden=isResult;$('result').hidden=!isResult
   $('repo').textContent=d.repo
@@ -117,7 +174,7 @@ function render(d,isResult){
   $('person').value='';$('all').checked=false;list()
   document.title=isResult?d.repo+' • Nobody Builds Alone':'Nobody Builds Alone • Open source credits'
 }
-async function openProject(input,save=true){
+async function openProject(input,save=true,account=null){
   if(active && data){render(data,false)}
   controller?.abort()
   const current=controller=new AbortController()
@@ -135,7 +192,11 @@ async function openProject(input,save=true){
     if(current.signal.aborted)return
     memory.set(key,d);message('');render(d,true)
     if(save && !standalone)history.pushState(null,'',url())
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sky.paused)view('film')
+    if(account){
+      const person=creditAccount(d,account)
+      if(person)detail(person)
+      else $('summary').append(' The linked account is no longer in this sample.')
+    }else if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sky.paused)view('film')
   }catch(e){message(e.message)}
   finally{if(!current.signal.aborted)$('go').disabled=false}
 }
@@ -143,13 +204,15 @@ function home(){
   controller?.abort();$('go').disabled=false;$('message').textContent=''
   if(examples.length)render(examples[0],false)
 }
-$('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').focus()}
+$('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').select();$('query').focus()}
 $('search').onsubmit=e=>{e.preventDefault();openProject($('query').value)}
 for(const b of document.querySelectorAll('[data-demo]'))b.onclick=()=>openProject(presets[b.dataset.demo])
 function route(){
+  if($('dialog').open)$('dialog').close()
   home()
-  const name=new URLSearchParams(location.search).get('repo')
-  if(name){$('query').value=name;openProject(name,false)}
+  const params=new URLSearchParams(location.search)
+  const name=params.get('repo')
+  if(name){$('query').value=name;openProject(name,false,params.get('account'))}
 }
 window.onpopstate=route
 const canvas=$('sky')

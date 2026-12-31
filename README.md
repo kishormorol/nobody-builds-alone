@@ -2,67 +2,77 @@
 
 # Nobody Builds Alone
 
-**Who helped build the software you thought you wrote alone?**
+**Three npm dependencies led to 501 contributor accounts. Who’s behind your project?**
 
-[Explore your repo](https://kishormorol.github.io/nobody-builds-alone/) · [Try VS Code](https://kishormorol.github.io/nobody-builds-alone/?repo=microsoft%2Fvscode) · [Try Express](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress) · [Download the HTML preview](https://github.com/kishormorol/nobody-builds-alone/raw/main/launch/preview.html)
+[**Explore a GitHub repo →**](https://kishormorol.github.io/nobody-builds-alone/) · [Follow a real connection](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343) · [Watch the 12-second demo](https://kishormorol.github.io/nobody-builds-alone/launch/)
 
-[![An avatar expands into an orbit of contributors before hundreds of portraits form the original avatar](assets/reveal.gif)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold)
+[![A single GitHub avatar expands into an orbit of contributors and returns as a mosaic of their portraits](assets/reveal.gif)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold)
+
+Runs in your browser · No sign-in or API key · [MIT](LICENSE)
 
 </div>
 
-My [small research app](https://github.com/kishormorol/adaptive-ai-scaffold/blob/main/package.json) lists three dependencies. Following the packages they depend on led to **501 distinct contributor accounts across ten upstream repositories** in a December 2026 sample.
+I opened the [package.json for my research app](https://github.com/kishormorol/adaptive-ai-scaffold/blob/main/package.json) and found three names I recognized. Then I followed the [lockfile](https://github.com/kishormorol/adaptive-ai-scaffold/blob/main/package-lock.json) and found a connection I’d missed.
 
-One path goes from [the app’s lockfile](https://github.com/kishormorol/adaptive-ai-scaffold/blob/main/package-lock.json) through Next.js to [PostCSS](https://github.com/postcss/postcss). Click a face to follow a path like that one and see the source.
+**Adaptive AI Scaffold → Next.js → PostCSS → [@ai](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343)**
 
-[Share the 12-second video](https://kishormorol.github.io/nobody-builds-alone/launch/) · [Show your mosaic](https://github.com/kishormorol/nobody-builds-alone/discussions/1)
+GitHub lists that same account among contributors to another dependency, caniuse-lite. Across ten upstream repositories the sample contained 501 distinct accounts. The links show where those accounts contributed. They can’t tell us whose code shipped in my app.
 
-## Find your credits
+## Try a project
 
-1. Paste a public GitHub URL with a root `package.json`, or pick an example. No account or API key needed.
-2. Drag the universe, play the credits, or switch to the owner’s avatar mosaic. Search your username across the three examples and the current project.
-3. Choose **Share credits** to save a poster, copy a link or make an animated README widget. Save the SVG alongside your README and paste the Markdown from the share panel.
+Pick a saved snapshot or [paste a public GitHub URL](https://kishormorol.github.io/nobody-builds-alone/) with a root `package.json` containing npm runtime dependencies.
 
-[![Sample animated credits widget](assets/widget.svg)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold)
+| December 2026 snapshot | Direct dependencies | Upstream repos sampled | Distinct accounts |
+| --- | ---: | ---: | ---: |
+| [Adaptive AI Scaffold](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold) | 3 | 10 | [501](data/0.json) |
+| [VS Code](https://kishormorol.github.io/nobody-builds-alone/?repo=microsoft%2Fvscode) | 68 | 9 | [359](data/2.json) |
+| [Express](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress) | 28 | 10 | [213](data/1.json) |
 
-The project uses native browser APIs, Canvas and JavaScript modules. There are no runtime dependencies, build tools, trackers or hosted databases.
+The samples cover different fractions of each project. Comparing totals won’t tell you which project has the largest community.
+
+- **Find a person.** Drag the globe and pick a portrait, or select **Find my name** and search by GitHub username. The search covers the loaded project and three saved examples.
+- **Share a connection.** Select **Copy credit link** to open that account’s paths directly. The link uses the public repository name and GitHub account ID. A live result can change as the project evolves.
+- **Make a portrait.** Switch to **Mosaic** and select **Share credits → Save poster**. [Show your discovery](https://github.com/kishormorol/nobody-builds-alone/discussions/1) or [download the launch videos](https://kishormorol.github.io/nobody-builds-alone/launch/).
+
+## Add credits to your README
+
+Choose **Share credits → Save animated widget**, put `nobody-builds-alone.svg` beside your README and paste the generated Markdown. The SVG is self-contained. Generate it again to update the count.
+
+[![Animated sample widget showing 501 accounts sampled across 10 repositories](assets/widget.svg)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold)
+
+## What counts?
+
+1. Read the root runtime dependencies. Follow up to four levels when an npm lockfile has a packages map. Keep one short path per package name, up to 32 names. With no supported lockfile, inspect direct dependencies only. For unresolved ranges, use the latest npm metadata.
+2. Map package metadata to public GitHub sources. Sample the first page of up to 100 records from the [contributors endpoint](https://docs.github.com/en/rest/repos/repos#list-repository-contributors) for each of up to ten linked repositories in traversal order.
+3. Exclude non-user accounts and common bot names. Deduplicate by account ID. Select **Coverage and source repositories** to inspect the date, limits and selected paths.
+
+These are samples of repository history. Contributors may have worked on another package in a monorepo, documentation or a later version. Bots may remain. Private work, unlinked commits and many forms of contribution are missing. Projects with only development dependencies or workspace references may have no results.
+
+The globe’s connecting lines are decorative. Use the credit links to verify actual package paths. A mosaic may repeat a few tiles to fill the square.
 
 ## Run locally
 
-Open [launch/preview.html](launch/preview.html) directly after downloading, or serve the source from the project root.
+[Download the single HTML file](https://github.com/kishormorol/nobody-builds-alone/raw/main/launch/preview.html) and open it in a browser. The three snapshots work offline with initials in place of portraits. Live queries and avatar downloads require an internet connection.
+
+To work on the source, run this from the repository root and open [localhost:4189](http://127.0.0.1:4189/).
 
 ```sh
 python3 -m http.server 4189 --bind 127.0.0.1
 ```
 
-Open [localhost:4189](http://127.0.0.1:4189). The example data is bundled. Without internet access the preview uses initials instead of photographs. Live searches require internet access.
-
-## What counts?
-
-| Example snapshot | Direct dependencies | Upstream repos sampled | Distinct accounts |
-| --- | ---: | ---: | ---: |
-| [Adaptive AI Scaffold](data/0.json) | 3 | 10 | 501 |
-| [Express](data/1.json) | 28 | 10 | 213 |
-| [VS Code](data/2.json) | 68 | 9 | 359 |
-
-These samples reflect **repository history**. A contributor might have worked on docs, a different package in a monorepo, or code written after the version you installed. The numbers cannot establish how many people wrote a particular build. A missing name says little about a person’s impact.
-
-- We start with root runtime dependencies. We follow at most four levels in npm lockfiles with a packages map, taking one short path per package name, up to 32 names. Without a lockfile we inspect direct dependencies only. For a range without a resolved version, we query latest npm metadata. Development dependencies, workspaces, private registries and unrecognized repository URLs may be skipped.
-- We sample the [GitHub contributors endpoint](https://docs.github.com/en/rest/repos/repos#list-repository-contributors) for up to ten linked repositories in traversal order. We use the first page of up to 100 records per repository and deduplicate by GitHub ID. We exclude non-User accounts and some bot names. Automation may remain and a person may have several accounts.
-- The universe is an artistic layout. Lines are decorative. Select an account to see the actual dependency path. The mosaic may repeat a few tiles to fill the square. The reverse lookup only searches loaded samples.
-- GitHub receives public repository and avatar requests. The npm registry receives the queried package names and versions. GitHub and npm may rate-limit or block lookups. No access tokens belong in the search box. Sample files contain public handles and IDs. Report an incorrect attribution or request removal through the repository owner’s [profile](https://github.com/kishormorol).
-- Links rerun live searches except for the three saved samples. Counts on downloaded assets reflect the time of export.
-
-## Contribute
-
-The next useful addition is a reader for another lockfile. Start with a tiny fixture, show the exact path you expect, and add a regression test. [Contribution guide](CONTRIBUTING.md) · [Launch assets](launch/README.md)
+Use Node 22+ for the checks and to regenerate the single-file preview. The website uses JavaScript modules and Canvas with no runtime dependencies.
 
 ```sh
 node --test tests/*.test.mjs
 node scripts/preview.mjs
 ```
 
-To intentionally refresh all three snapshots, run `node scripts/snapshot.mjs` with Node 22+ and the authenticated GitHub CLI. Check missing sources and counts before committing and refresh the README, widget and launch graphics if needed.
+To refresh the saved samples intentionally, run `node scripts/snapshot.mjs` with the authenticated GitHub CLI. Review any changes to paths and counts, then update the example checks, preview, widget and graphics together.
 
-## Credits
+## Privacy and attribution
 
-Created by [Kishor Morol](https://github.com/kishormorol) with data from the GitHub API and npm. [MIT](LICENSE) covers the code. Profile images and third-party materials belong to their respective owners. Appearance in a sample does not imply endorsement.
+GitHub receives public project and avatar requests. The npm registry receives queried package names and versions. Use public repositories only and never paste tokens. The site has no analytics scripts or user database. Saved samples include public GitHub handles and IDs.
+
+[Report an incorrect path](https://github.com/kishormorol/nobody-builds-alone/issues/new) · [Contribute a lockfile reader](CONTRIBUTING.md) · [Contact the maintainer about removal](https://github.com/kishormorol)
+
+Created by [Kishor Morol](https://github.com/kishormorol). The [MIT license](LICENSE) covers the code. Third-party profile images belong to their respective owners. Inclusion doesn’t imply endorsement.

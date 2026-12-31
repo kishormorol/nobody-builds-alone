@@ -59,3 +59,46 @@ dialog h2{font-size:33px;overflow-wrap:anywhere}dialog p{font-size:15px}#close{p
 @media(max-width:720px){body{padding:0 5%}header{height:68px}.brand{font-size:16px;gap:6px}.brand img{width:25px}nav{gap:12px;font-size:12px}.git{padding:8px 10px}.git span,.git svg{display:none}.hero{display:flex;flex-direction:column;padding:38px 0 25px}.intro{width:100%;padding:0}.intro p{margin:18px 0 20px;line-height:1.45}.eyebrow{font-size:10px}h1{font-size:14vw;margin:18px 0 0;line-height:.93}h1 br{display:none}#home h1 br:after{content:' '}#home h1 br{display:block}.stage{width:107%;margin:0 -3.5%}.controls{margin-top:-4%}.bar{gap:18px}.metrics{width:100%;gap:22px}.examples{margin:12px 0;gap:6px}.examples button{padding:5px 8px}form{gap:6px}form svg{margin-left:4px}.primary{height:43px;gap:6px;font-size:14px}.filter{gap:12px}#people{padding:50px 0}#result h1 span{margin-right:.15em}#repo{margin:14px 0 8px;font-size:14px}dialog{padding:24px}footer{align-items:start}.actions .outline{height:43px}}
 @media(max-width:410px){nav button{font-size:11px}.brand{font-size:14px}.git{padding:7px}nav{gap:7px}.switch button{padding:8px 12px}form svg{display:none}form input{padding-left:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Credit examples and sharing */
+h1{letter-spacing:-.071em}
+.hero{padding-top:17px}
+#home p{margin-bottom:23px}
+#start small{display:block}
+.story{display:flex;gap:13px;align-items:center;text-align:left;margin-top:26px}
+.story span,.story strong{display:block}
+.story .play{width:42px;height:42px;display:grid;place-items:center;padding-left:3px;border-radius:50%;color:var(--coral);background:#ff785714;border:1px solid #ff78574a}
+.story:hover .play{background:var(--coral);color:#0b0b0e}
+.kicker{font:11px ui-monospace,Menlo,monospace;color:var(--dim);margin-bottom:5px}
+.story strong{font-size:15px;letter-spacing:-.3px}
+dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-ratio:1;background:#0b0b0e}
+.trace{padding:60px 0 46px;border-bottom:1px solid var(--line)}
+.trace h2,#people h2{font-size:clamp(32px,3.5vw,52px);overflow-wrap:anywhere}
+.trace h2 em{letter-spacing:-.04em}
+.trail,.step{display:flex;align-items:center;gap:12px}
+.trail{width:100%;text-align:left;flex-wrap:wrap;margin-top:26px}
+.step{background:#17171c;border:1px solid #34333a;border-radius:12px;padding:12px 16px;min-height:51px;font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;max-width:100%}
+.step:has(.face){padding-block:7px}.step .face{width:34px;height:34px}
+.arrow,.linkText{color:var(--coral)}
+.linkText{margin-left:auto;font-size:14px;font-weight:bold}
+.trail:hover .step{border-color:#ff785782}
+#people{padding-top:52px}
+.matches{font-size:14px;margin:10px 0 20px;color:var(--dim);overflow-wrap:anywhere}
+#close{z-index:2}
+#body .identity a{overflow-wrap:anywhere}
+@media(max-width:900px){.linkText{margin-left:0}nav{gap:16px}}
+#findMobile{display:none}
+@media(max-width:720px){
+  #find{display:none}
+  #findMobile{display:block}
+  .hero{padding-top:28px}
+  .intro{padding:0}#home p{margin:16px 0}
+  .story{margin-top:18px}
+  .trail{flex-direction:column;align-items:flex-start;gap:4px}
+  .step{padding:9px 12px;min-height:40px}
+  .arrow{transform:rotate(90deg);margin-left:14px}
+  .linkText{padding:10px 0}
+  .trace,#people{padding:36px 0}
+  footer{flex-wrap:wrap;gap:14px}
+  footer span{width:100%}
+}
