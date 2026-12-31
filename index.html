@@ -18,7 +18,7 @@
 <div id="home">
 <div class="eyebrow"><i></i> Open source credits</div>
 <h1>Nobody<br>builds <em>alone.</em></h1>
-<p>Paste a public GitHub repo to meet the contributors behind its dependencies. Pick a face to trace the connection.</p>
+<p>What does your project have in common with VS Code? Enter a public GitHub repo to meet the people behind its dependencies.</p>
 </div>
 <div id="result" hidden>
 <button class="back" id="back">← Another project</button>
@@ -30,13 +30,14 @@
 <div id="start">
 <form id="search">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M20 16H6a2 2 0 0 0-2 2M9 7v5l2-1.6 2 1.6V7Z"/></svg>
-<input id="query" aria-label="Public GitHub repository" placeholder="GitHub URL or owner/repo" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
+<input list="repos" id="query" aria-label="Public GitHub repository" placeholder="GitHub URL or owner/repo" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
 <button class="primary" id="go">Explore <b>→</b></button>
 </form>
 <div id="message" role="status"></div>
 <div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button><button data-demo="3">Requests</button><button data-demo="4">ripgrep</button><button data-demo="5">GitHub CLI</button></div>
 <div class="formats"><label for="format">Root manifest</label><select id="format"><option value="auto">Auto-detect</option><option value="javascript">npm / pnpm / Yarn</option><option value="python">Python</option><option value="rust">Rust</option><option value="go">Go</option></select><small>No sign-in</small></div>
 </div>
+<div class="quick actions"><button id="worldJump">Find connections ↓</button><button id="impactJump">Discover my impact ↓</button></div>
 <button class="story" id="story" hidden>
 <span class="play" aria-hidden="true">▶</span>
 <span><span class="kicker">Watch the example · 12 sec</span><strong>3 dependencies. 501 accounts.</strong></span>
@@ -50,6 +51,40 @@
 </div>
 </section>
 <section class="bar"><div><small id="tag">Featured project</small><a id="featured" target="_blank" rel="noopener"></a></div><div class="metrics"><div><strong id="count"></strong> accounts</div><div><strong id="upstream"></strong> upstream repos</div></div><a href="#people" class="jump">Explore contributors ↓</a><button id="findMobile" class="jump">Find my name ↓</button></section>
+<section class="discover" id="discover">
+<div class="eyebrow"><i></i> <span id="scope">Exploring the saved examples</span></div>
+<div id="tools" class="actions" aria-label="Explore the selected repository">
+<button data-panel="world" aria-pressed="true">Small World</button>
+<button data-panel="dna" aria-pressed="false">Open Source DNA</button>
+<button data-panel="year" aria-pressed="false">GitHub Wrapped</button>
+<button data-panel="movie" aria-pressed="false">Movie credits</button>
+</div>
+<div id="world">
+<h2>What do you have <em>in common?</em></h2>
+<p id="overlap" role="status"></p>
+<form id="compare"><input list="repos" placeholder="Compare with another owner/repo" id="peer" aria-label="Second GitHub repository" required autocomplete="off" maxlength="200" spellcheck="false" autocapitalize="none"><button class="primary">Compare →</button></form>
+<datalist id="repos"></datalist>
+<div class="actions" id="suggestions"></div>
+</div>
+<div id="dna" hidden><h2>Your open source <em>DNA.</em></h2><p>One sector per upstream repository. Each dot represents an account in that source. Inner rings show how many dependency steps led there.</p></div>
+<div id="year" hidden><h2>A year in <em>dependencies.</em></h2>
+<p>Compare samples of direct packages at two points in GitHub history. The current year runs through today. This requests public commits and manifests.</p>
+<form id="annual"><input type="number" id="yearInput" min="2008" required aria-label="Year"><button class="primary">Make my Wrapped →</button></form>
+</div>
+<div id="movie" hidden><h2>Roll the <em>credits.</em></h2>
+<p>Turn this sample into a self-contained credits reel. Add an optional title for the premiere. The GitHub Action can generate a fresh reel for a release commit.</p>
+<form id="premiere"><input id="release" aria-label="Credits title" maxlength="70" placeholder="Title, e.g. Winter release"><button class="primary">Play credits →</button></form>
+</div>
+<div class="note" role="status" id="work"></div><div id="storyOutput"></div>
+</section>
+<section id="impact">
+<div class="eyebrow"><i></i> Discover your impact</div>
+<h2>Where does your work <em>show up?</em></h2>
+<p id="reach"></p>
+<form id="lookup"><input id="handleQuery" placeholder="Your GitHub username" aria-label="Exact GitHub username" required autocomplete="off" maxlength="40" spellcheck="false" autocapitalize="none"><button class="primary">Find paths →</button></form>
+<div class="examples">Try <button data-who="SimenB">@SimenB</button><button data-who="cclauss">@cclauss</button><button data-who="ai">@ai</button></div>
+<div id="impactStatus" role="status" class="note"></div><div id="impactOutput"></div>
+</section>
 <section class="trace" id="trace" hidden>
 <div><div class="eyebrow"><i></i> One path through the credits</div>
 <h2>How did <em id="handle"></em> get here?</h2></div>
@@ -58,7 +93,7 @@
 <section id="people">
 <div class="eyebrow"><i></i> Trace a connection</div>
 <h2>Who’s in the credits?</h2>
-<p>Search this project or include the saved examples and other projects you’ve opened. Select an account to copy a link to its credits.</p>
+<p>Search this project or include the index and other projects you’ve opened. Select an account to copy a link to its credits.</p>
 <div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Search all loaded projects</label></div>
 <div class="matches" id="matches" role="status"></div><div id="list"></div><button id="more" class="outline">Load more</button>
 <details><summary>Coverage and source repositories</summary><p id="coverage"></p><div id="sources"></div></details>
@@ -68,11 +103,12 @@
 <dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
 <template id="about">
 <h2>How it works</h2>
-<p>Auto-detection checks public root manifests in order: package.json, pyproject.toml, requirements.txt, Cargo.toml and go.mod. Select a format to override it. Saved examples open instantly on Auto. Choosing a format fetches live data.</p>
+<p>Auto-detection checks public root manifests in order: package.json, pyproject.toml, requirements.txt, Cargo.toml and go.mod. Select a format to override it. Auto uses saved snapshots for indexed projects. Choosing a format fetches live data.</p>
 <p>We check up to 32 names (ten for Rust) and follow up to four levels with supported npm, pnpm or Yarn lockfiles. Without resolved versions we use current npm metadata. Python and Rust use direct package names and current registry links. Go uses direct github.com modules. Local dependencies, workspaces and private sources may be missing.</p>
 <p>For up to ten linked GitHub repositories we sample the first 100 contributor records each, exclude GitHub bot types and some bot names, and deduplicate by account ID. Automation can still appear. Photos are representative. Dots and initials stand in for unloaded portraits.</p>
 <p>These connections show contributions to upstream repositories across their history. They don’t establish authorship of code in a particular release. Private projects, inaccessible sources, unlinked commits and non-code contributions may be missing.</p>
-<p>Search runs in your browser. GitHub receives repository and avatar requests. npm, PyPI or crates.io receive package queries for their ecosystems. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
+<p>Small World matches numeric GitHub account IDs. Discover your impact uses the saved index only. We sample up to five upstream sources per additional indexed project and ten for featured examples or live scans. Read dates on individual paths. Choosing a format requests a live scan.</p>
+<p>Search runs in your browser. GitHub receives repository and avatar requests. npm, PyPI or crates.io receive package queries for their ecosystems. Shared links can include public repository names, a numeric account ID or the selected year. We use no cookies or tracking scripts.</p>
 </template>
 <script type="module" src="app.mjs"></script>
 </body></html>

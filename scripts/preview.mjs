@@ -1,7 +1,7 @@
 // Create a one-file preview with the six examples. No build step is needed for Pages.
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 const get=p=>readFile(new URL('../'+p,import.meta.url),'utf8')
-const scripts=await Promise.all(['readers','graph','sky','widget','export','app'].map(name=>get(name+'.mjs')))
+const scripts=await Promise.all(['readers','graph','sky','widget','export','stories','annual','cards','roll','explore','app'].map(name=>get(name+'.mjs')))
 const data=await Promise.all([0,1,2,3,4,5].map(i=>get('data/'+i+'.json')))
 const parser=Buffer.from(await get('vendor/parsers.mjs')).toString('base64')
 const licenses=await Promise.all(['yaml','smol-toml'].map(name=>get('vendor/'+name+'-LICENSE.txt')))

@@ -1,0 +1,142 @@
+[
+  {
+    "repo": "expressjs/cookie-parser",
+    "date": "2026-12-31",
+    "accounts": 53,
+    "matches": 30,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "pypa/build",
+    "date": "2026-12-31",
+    "accounts": 161,
+    "matches": 52,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "charmbracelet/glow",
+    "date": "2026-12-31",
+    "accounts": 162,
+    "matches": 51,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "ajeetdsouza/zoxide",
+    "date": "2026-12-31",
+    "accounts": 242,
+    "matches": 37,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "pypa/twine",
+    "date": "2026-12-31",
+    "accounts": 355,
+    "matches": 64,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "goreleaser/goreleaser",
+    "date": "2026-12-31",
+    "accounts": 104,
+    "matches": 46,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "ducaale/xh",
+    "date": "2026-12-31",
+    "accounts": 176,
+    "matches": 41,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "sindresorhus/execa",
+    "date": "2026-12-31",
+    "accounts": 27,
+    "matches": 27,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "encode/uvicorn",
+    "date": "2026-12-31",
+    "accounts": 129,
+    "matches": 39,
+    "example": "psf/requests"
+  },
+  {
+    "repo": "restic/restic",
+    "date": "2026-12-31",
+    "accounts": 290,
+    "matches": 54,
+    "example": "expressjs/express"
+  },
+  {
+    "repo": "bootandy/dust",
+    "date": "2026-12-31",
+    "accounts": 187,
+    "matches": 32,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "ctimmerm/axios-mock-adapter",
+    "date": "2026-12-31",
+    "accounts": 14,
+    "matches": 4,
+    "example": "axios/axios"
+  },
+  {
+    "repo": "getsops/sops",
+    "date": "2026-12-31",
+    "accounts": 347,
+    "matches": 64,
+    "example": "expressjs/express"
+  },
+  {
+    "repo": "python-trio/trio",
+    "date": "2026-12-31",
+    "accounts": 149,
+    "matches": 54,
+    "example": "microsoft/vscode"
+  },
+  {
+    "repo": "pypa/pipx",
+    "date": "2026-12-31",
+    "accounts": 387,
+    "matches": 77,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "golang-migrate/migrate",
+    "date": "2026-12-31",
+    "accounts": 299,
+    "matches": 66,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "eslint/eslint-plugin-markdown",
+    "date": "2026-12-31",
+    "accounts": 42,
+    "matches": 12,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "python-jsonschema/jsonschema",
+    "date": "2026-12-31",
+    "accounts": 28,
+    "matches": 36,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "go-task/task",
+    "date": "2026-12-31",
+    "accounts": 159,
+    "matches": 58,
+    "example": "kishormorol/adaptive-ai-scaffold"
+  },
+  {
+    "repo": "python-babel/babel",
+    "date": "2026-12-31",
+    "accounts": 6,
+    "matches": 23,
+    "example": "psf/requests"
+  }
+]

@@ -117,6 +117,49 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 .formats label,.formats select{color:#bdbcc5;font-size:13px}
 .formats select{padding:6px 10px;background:var(--panel);border-radius:7px;border:1px solid #403f47;max-width:100%}
 @media(max-width:420px){.formats{gap:6px}.formats select{max-width:130px}.examples{margin-bottom:10px}}
+
+/* Discovery and share cards */
+.quick{margin-top:22px;color:#ff947a;gap:10px 24px;font-weight:600}
+.discover,#impact{padding:55px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px;overflow-wrap:anywhere}
+.discover h2,#impact h2{font-size:clamp(32px,3.5vw,52px)}
+.discover p,#impact p{max-width:68ch}
+.discover form,#lookup{max-width:640px;padding-left:18px}
+#tools{margin:22px 0 28px;gap:8px}
+#tools button,.chip,.discover select{padding:11px 15px;color:#c6c6cd;border:1px solid #39373f;border-radius:22px;font:14px Arial;background:var(--panel);max-width:100%}
+#tools [aria-pressed=true]{background:var(--paper);color:#16131e;border-color:var(--paper)}
+#tools button:hover,.chip:hover{border-color:var(--coral)}
+#suggestions{gap:8px;margin:14px 0}
+.chip,#suggestions select{font-size:13px;padding:8px 12px}
+#storyOutput,#impactOutput{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4vw}
+#storyOutput:not(:empty),#impactOutput:not(:empty){margin-top:25px}
+.storyCard{cursor:default;border-radius:18px;border:1px solid #423e4a;margin-bottom:16px}
+.visual .note:not(:empty),#work:not(:empty){margin:12px 0}
+.explain{max-height:490px;overflow:auto;padding:4px 12px 4px 4px}
+.explain h3{margin:0 0 12px;letter-spacing:-.04em;font-size:24px}
+.explain h4,.explain .note{margin:9px 0}
+.explain a{color:#ff9a7f;display:block;font-size:14px;line-height:1.55;margin:5px 0}
+.explain small{color:var(--dim);font-size:11px}
+.explain .path a:first-child{font-weight:bold;color:var(--paper)}
+.explain .path{margin:12px 0;padding:6px 14px}
+.explain .path a{margin:0}
+.explain details{margin-top:13px;padding-top:12px}
+.explain select{display:block;margin:7px 0;border-radius:9px}
+.explain .band{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.band span{color:var(--dim);white-space:nowrap}
+#storyOutput iframe{border:1px solid #403f47;border-radius:16px;width:100%;height:455px}
+#storyOutput iframe+.actions{align-content:center}
+#storyOutput a{color:#ff947a}
+#impact form input,.discover form input{font-size:16px}
+@media(max-width:780px){
+  .discover,#impact{padding:32px 0}
+  #storyOutput,#impactOutput{grid-template-columns:minmax(0,1fr);gap:24px}
+  #tools button,.chip{padding:8px 10px;font-size:13px}
+  #tools{margin:16px 0}
+  .quick{font-size:13px;gap:12px}
+  #compare,#premiere{flex-wrap:wrap}
+  #compare input,#premiere input{flex:1 1 170px}
+  #storyOutput iframe{height:340px}
+}
 </style>
 </head>
 <body>
@@ -128,7 +171,7 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 <div id="home">
 <div class="eyebrow"><i></i> Open source credits</div>
 <h1>Nobody<br>builds <em>alone.</em></h1>
-<p>Paste a public GitHub repo to meet the contributors behind its dependencies. Pick a face to trace the connection.</p>
+<p>What does your project have in common with VS Code? Enter a public GitHub repo to meet the people behind its dependencies.</p>
 </div>
 <div id="result" hidden>
 <button class="back" id="back">← Another project</button>
@@ -140,13 +183,14 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 <div id="start">
 <form id="search">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M20 16H6a2 2 0 0 0-2 2M9 7v5l2-1.6 2 1.6V7Z"/></svg>
-<input id="query" aria-label="Public GitHub repository" placeholder="GitHub URL or owner/repo" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
+<input list="repos" id="query" aria-label="Public GitHub repository" placeholder="GitHub URL or owner/repo" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200">
 <button class="primary" id="go">Explore <b>→</b></button>
 </form>
 <div id="message" role="status"></div>
 <div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button><button data-demo="3">Requests</button><button data-demo="4">ripgrep</button><button data-demo="5">GitHub CLI</button></div>
 <div class="formats"><label for="format">Root manifest</label><select id="format"><option value="auto">Auto-detect</option><option value="javascript">npm / pnpm / Yarn</option><option value="python">Python</option><option value="rust">Rust</option><option value="go">Go</option></select><small>No sign-in</small></div>
 </div>
+<div class="quick actions"><button id="worldJump">Find connections ↓</button><button id="impactJump">Discover my impact ↓</button></div>
 <button class="story" id="story" hidden>
 <span class="play" aria-hidden="true">▶</span>
 <span><span class="kicker">Watch the example · 12 sec</span><strong>3 dependencies. 501 accounts.</strong></span>
@@ -160,6 +204,40 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 </div>
 </section>
 <section class="bar"><div><small id="tag">Featured project</small><a id="featured" target="_blank" rel="noopener"></a></div><div class="metrics"><div><strong id="count"></strong> accounts</div><div><strong id="upstream"></strong> upstream repos</div></div><a href="#people" class="jump">Explore contributors ↓</a><button id="findMobile" class="jump">Find my name ↓</button></section>
+<section class="discover" id="discover">
+<div class="eyebrow"><i></i> <span id="scope">Exploring the saved examples</span></div>
+<div id="tools" class="actions" aria-label="Explore the selected repository">
+<button data-panel="world" aria-pressed="true">Small World</button>
+<button data-panel="dna" aria-pressed="false">Open Source DNA</button>
+<button data-panel="year" aria-pressed="false">GitHub Wrapped</button>
+<button data-panel="movie" aria-pressed="false">Movie credits</button>
+</div>
+<div id="world">
+<h2>What do you have <em>in common?</em></h2>
+<p id="overlap" role="status"></p>
+<form id="compare"><input list="repos" placeholder="Compare with another owner/repo" id="peer" aria-label="Second GitHub repository" required autocomplete="off" maxlength="200" spellcheck="false" autocapitalize="none"><button class="primary">Compare →</button></form>
+<datalist id="repos"></datalist>
+<div class="actions" id="suggestions"></div>
+</div>
+<div id="dna" hidden><h2>Your open source <em>DNA.</em></h2><p>One sector per upstream repository. Each dot represents an account in that source. Inner rings show how many dependency steps led there.</p></div>
+<div id="year" hidden><h2>A year in <em>dependencies.</em></h2>
+<p>Compare samples of direct packages at two points in GitHub history. The current year runs through today. This requests public commits and manifests.</p>
+<form id="annual"><input type="number" id="yearInput" min="2008" required aria-label="Year"><button class="primary">Make my Wrapped →</button></form>
+</div>
+<div id="movie" hidden><h2>Roll the <em>credits.</em></h2>
+<p>Turn this sample into a self-contained credits reel. Add an optional title for the premiere. The GitHub Action can generate a fresh reel for a release commit.</p>
+<form id="premiere"><input id="release" aria-label="Credits title" maxlength="70" placeholder="Title, e.g. Winter release"><button class="primary">Play credits →</button></form>
+</div>
+<div class="note" role="status" id="work"></div><div id="storyOutput"></div>
+</section>
+<section id="impact">
+<div class="eyebrow"><i></i> Discover your impact</div>
+<h2>Where does your work <em>show up?</em></h2>
+<p id="reach"></p>
+<form id="lookup"><input id="handleQuery" placeholder="Your GitHub username" aria-label="Exact GitHub username" required autocomplete="off" maxlength="40" spellcheck="false" autocapitalize="none"><button class="primary">Find paths →</button></form>
+<div class="examples">Try <button data-who="SimenB">@SimenB</button><button data-who="cclauss">@cclauss</button><button data-who="ai">@ai</button></div>
+<div id="impactStatus" role="status" class="note"></div><div id="impactOutput"></div>
+</section>
 <section class="trace" id="trace" hidden>
 <div><div class="eyebrow"><i></i> One path through the credits</div>
 <h2>How did <em id="handle"></em> get here?</h2></div>
@@ -168,7 +246,7 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 <section id="people">
 <div class="eyebrow"><i></i> Trace a connection</div>
 <h2>Who’s in the credits?</h2>
-<p>Search this project or include the saved examples and other projects you’ve opened. Select an account to copy a link to its credits.</p>
+<p>Search this project or include the index and other projects you’ve opened. Select an account to copy a link to its credits.</p>
 <div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Search all loaded projects</label></div>
 <div class="matches" id="matches" role="status"></div><div id="list"></div><button id="more" class="outline">Load more</button>
 <details><summary>Coverage and source repositories</summary><p id="coverage"></p><div id="sources"></div></details>
@@ -178,11 +256,12 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
 <dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
 <template id="about">
 <h2>How it works</h2>
-<p>Auto-detection checks public root manifests in order: package.json, pyproject.toml, requirements.txt, Cargo.toml and go.mod. Select a format to override it. Saved examples open instantly on Auto. Choosing a format fetches live data.</p>
+<p>Auto-detection checks public root manifests in order: package.json, pyproject.toml, requirements.txt, Cargo.toml and go.mod. Select a format to override it. Auto uses saved snapshots for indexed projects. Choosing a format fetches live data.</p>
 <p>We check up to 32 names (ten for Rust) and follow up to four levels with supported npm, pnpm or Yarn lockfiles. Without resolved versions we use current npm metadata. Python and Rust use direct package names and current registry links. Go uses direct github.com modules. Local dependencies, workspaces and private sources may be missing.</p>
 <p>For up to ten linked GitHub repositories we sample the first 100 contributor records each, exclude GitHub bot types and some bot names, and deduplicate by account ID. Automation can still appear. Photos are representative. Dots and initials stand in for unloaded portraits.</p>
 <p>These connections show contributions to upstream repositories across their history. They don’t establish authorship of code in a particular release. Private projects, inaccessible sources, unlinked commits and non-code contributions may be missing.</p>
-<p>Search runs in your browser. GitHub receives repository and avatar requests. npm, PyPI or crates.io receive package queries for their ecosystems. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
+<p>Small World matches numeric GitHub account IDs. Discover your impact uses the saved index only. We sample up to five upstream sources per additional indexed project and ten for featured examples or live scans. Read dates on individual paths. Choosing a format requests a live scan.</p>
+<p>Search runs in your browser. GitHub receives repository and avatar requests. npm, PyPI or crates.io receive package queries for their ecosystems. Shared links can include public repository names, a numeric account ID or the selected year. We use no cookies or tracking scripts.</p>
 </template>
 <script type="module">/*Copyright Eemeli Aro <eemeli@gmail.com>
 
@@ -435,9 +514,10 @@ async function pool(items, count, job) {
   }))
   return results
 }
-async function build(input,{json=read,textFile=json===read?u=>read(u,signal,true):async()=>null,ecosystem="auto",progress=()=>{},maxSources=10,signal}={}) {
+async function build(input,{json=read,textFile=json===read?u=>read(u,signal,true):async()=>null,ecosystem="auto",progress=()=>{},maxSources=10,signal,revision="HEAD"}={}) {
   const repo=project(input)
-  const base='https://raw.githubusercontent.com/'+repo+'/HEAD/'
+  if(revision!=='HEAD'&&!/^[a-f0-9]{40}$/i.test(revision))throw Error('Invalid revision.')
+  const base='https://raw.githubusercontent.com/'+repo+'/'+revision+'/'
   progress('Reading the public project manifest…')
   const {paths,...metadata}=await discover(base,ecosystem,json,textFile,routes)
   if(!paths.length)throw Error('No supported public runtime dependencies found.')
@@ -666,7 +746,9 @@ class Sky {
 
 
 // A self-contained SVG. The animation does not need scripts or external images.
-function widget(data) {
+function widget(data,newCount) {
+  const delta=Number.isSafeInteger(newCount)&&newCount>=0?
+    '<text x="160" y="134" fill="#ff997c" font-size="13">'+newCount+' newly observed account'+(newCount===1?'':'s')+' since the previous sample</text>':''
   const repo=project(data.repo),count=data.people.length
   const colors=['#ff7857','#d6ac97','#a99fef','#ffe0b7']
   const dots=data.people.slice(0,90).map(({id},i)=>{
@@ -680,7 +762,7 @@ function widget(data) {
 <g transform="translate(76 75)"><ellipse rx="72" ry="26" stroke="#874839" fill="none" transform="rotate(-32)"/><g class="points">${dots}</g></g>
 <g font-family="Arial,sans-serif" fill="#f7f5f0"><text x="160" y="45" font-size="24" font-weight="bold">Nobody builds <tspan fill="#ff7857" font-style="italic" font-family="Georgia,serif">alone.</tspan></text>
 <text x="160" y="80" font-size="16">${count} accounts sampled across ${data.groups.length} upstream repos</text>
-<text x="160" y="111" fill="#c0bec6" font-size="13">${repo.length>47?repo.slice(0,44)+'…':repo} ↗</text></g></svg>`
+<text x="160" y="111" fill="#c0bec6" font-size="13">${repo.length>47?repo.slice(0,44)+'…':repo} ↗</text>${delta}</g></svg>`
 }
 
 
@@ -768,6 +850,462 @@ async function recordReveal(sky,download,status){
   }
 }
 
+const slugKey=g=>g.slug.toLowerCase()
+function compare(left,right){
+  if(left.repo.toLowerCase()===right.repo.toLowerCase())throw Error('Pick a different project to compare.')
+  const ids=new Map(right.people.map(p=>[p.id,p]))
+  const matches=[]
+  for(const p of left.people){
+    const other=ids.get(p.id)
+    if(!other)continue
+    const pairs=p.via.flatMap(a=>other.via.map(b=>[left.groups[a],right.groups[b]]))
+    const distinct=pairs.find(([a,b])=>slugKey(a)!==slugKey(b))
+    matches.push({p,paths:distinct||pairs[0],distinct:!!distinct})
+  }
+  matches.sort((a,b)=>Number(b.distinct)-Number(a.distinct)||a.p.id-b.p.id)
+  const shared=left.groups.filter(a=>right.groups.some(b=>slugKey(a)===slugKey(b)))
+  return {left,right,shared,matches,bridges:matches.filter(m=>m.distinct).length}
+}
+function smallWorld(d,index){
+  return index.filter(x=>x.repo.toLowerCase()!==d.repo.toLowerCase()).map(x=>compare(d,x))
+    .filter(x=>x.matches.length||x.shared.length)
+    .sort((a,b)=>b.bridges-a.bridges||b.matches.length-a.matches.length)
+}
+function impact(index,term){
+  const query=term.trim().replace(/^@/,'').toLowerCase()
+  if(!/^[a-z\d-]{1,39}$/.test(query))throw Error('Enter a GitHub username, such as SimenB.')
+  const ids=new Set(index.flatMap(d=>d.people.filter(p=>p.login.toLowerCase()===query).map(p=>p.id)))
+  if(ids.size>1)throw Error('This handle maps to different IDs across samples. Open each project to verify the account.')
+  return impactById(index,[...ids][0])
+}
+function impactById(index,id){
+  const paths=[],upstreams=new Set()
+  let account
+  for(const d of index){
+    const p=d.people.find(person=>person.id===id)
+    if(!p)continue
+    account??=p
+    const groups=p.via.map(i=>d.groups[i])
+    for(const g of groups)upstreams.add(slugKey(g))
+    paths.push({d,groups})
+  }
+  return {account,paths,upstreams:upstreams.size,total:index.length}
+}
+// Equal angles for repositories, radial bands for sampled accounts and depth.
+function fingerprint(d){
+  return d.groups.map((g,i)=>({
+    slug:g.slug,name:g.name,depth:g.path.length,
+    ids:d.people.filter(p=>p.via.includes(i)).map(p=>p.id).sort((a,b)=>a-b)
+  })).sort((a,b)=>slugKey(a)<slugKey(b)?-1:slugKey(a)>slugKey(b)?1:0)
+}
+
+
+
+
+async function wrapped(input,year,ecosystem='auto',load=read,now=new Date(),signal){
+  const repo=project(input)
+  if(!Number.isInteger(year)||year<2008||year>now.getUTCFullYear())throw Error('Choose a year from 2008 through the current year.')
+  async function snapshot(until){
+    const commits=await load('https://api.github.com/repos/'+repo+'/commits?per_page=1&until='+until,signal)
+    if(!Array.isArray(commits))throw Error('Could not read public history.')
+    if(!commits.length)return null
+    const sha=commits[0].sha
+    if(!/^[0-9a-f]{40}$/i.test(sha))throw Error('Missing revision.')
+    const base='https://raw.githubusercontent.com/'+repo+'/'+sha+'/'
+    // Read the same bounded subset of direct package names at both ends.
+    let failure
+    async function file(url,plain){
+      if(/\/(package-lock.json|pnpm-lock.yaml|yarn.lock)$/.test(url))return null
+      try{return await load(url,signal,plain)}
+      catch(e){if(e.status!==404)failure=e;throw e}
+    }
+    const d=await discover(base,ecosystem,u=>file(u,false),u=>file(u,true),routes).catch(e=>{throw failure||e})
+    if(failure)throw failure
+    return {sha,format:d.format,ecosystem:d.ecosystem,names:d.paths.map(p=>p.name),direct:d.direct}
+  }
+  const through=year===now.getUTCFullYear()?now.toISOString():year+'-12-31T23:59:59Z'
+  const after=await snapshot(through)
+  if(!after)throw Error('No public commits through this year. Choose a later year.')
+  const before=await snapshot((year-1)+'-12-31T23:59:59Z')
+  if(before && before.format!==after.format)throw Error('The root manifest changed formats. Choose the same ecosystem at both dates.')
+  const old=before?.names||[]
+  const added=after.names.filter(n=>!old.includes(n))
+  const gone=old.filter(n=>!after.names.includes(n))
+  return {repo,year,through:through.slice(0,10),before,after,added,gone,kept:after.names.length-added.length}
+}
+
+
+
+const ink='#f7f5f0',accent='#ff805f',muted='#bab6c3'
+const spectrum=[accent,'#ffd69a','#edabce','#b6a4ff','#85d6d0']
+function drawDNA(c,d,cx,cy,r){
+  const bands=fingerprint(d)
+  c.save()
+  c.translate(cx,cy)
+  c.rotate(-Math.PI/2)
+  bands.forEach(({ids,depth,slug},i)=>{
+    const step=2*Math.PI/bands.length
+    const color=spectrum[i%spectrum.length]
+    const phase=Array.from(slug).reduce((sum,ch)=>sum+ch.charCodeAt(0),0)
+    c.save()
+    c.rotate(i*step)
+    for(let j=0;j<depth;j++){
+      c.beginPath()
+      c.arc(0,0,r*(.29+j*.035),.03,step-.03)
+      c.lineWidth=r*.021;c.strokeStyle=color;c.stroke()
+    }
+    for(const [j,id] of ids.entries()){
+      const theta=(j+.5)/ids.length*step
+      const length=r*(.52+.45*((id+phase)%101)/100)
+      const x=Math.cos(theta),y=Math.sin(theta)
+      c.beginPath();c.moveTo(r*.445*x,r*.445*y);c.lineTo(length*x,length*y)
+      c.lineWidth=r*.005;c.strokeStyle=color+'60';c.stroke()
+      c.beginPath();c.arc(length*x,length*y,r*(.008+(id%5)*.002),0,Math.PI*2)
+      c.fillStyle=color;c.fill()
+    }
+    c.restore()
+  })
+  c.restore()
+}
+
+// The share image doubles as the on-page preview. No remote images required.
+function storyCard(kind,value){
+  const canvas=document.createElement('canvas')
+  canvas.width=1200;canvas.height=630
+  const c=canvas.getContext('2d')
+  c.fillStyle='#100f15';c.fillRect(0,0,1200,630)
+  const glow=c.createRadialGradient(910,300,0,910,300,470)
+  glow.addColorStop(0,'#63373277');glow.addColorStop(1,'#63373200')
+  c.fillStyle=glow;c.fillRect(0,0,1200,630)
+  function line(s,x,y,size,color=ink,w=1080,font='bold @px Arial'){
+    c.font=font.replace('@',size);c.fillStyle=color;c.fillText(s,x,y,w)
+  }
+  const label=(s,x,y,w)=>line(s,x,y,21,muted,w,'@px monospace')
+  const title={dna:'OPEN SOURCE DNA',pair:'SMALL WORLD',impact:'DISCOVER YOUR IMPACT',year:'GITHUB WRAPPED'}[kind]
+  line('✳  '+title,60,68,23,accent,740,'bold @px monospace')
+  line('Nobody builds alone.',891,68,26,ink,255,'italic @px Georgia')
+  c.fillStyle='#ffffff21';c.fillRect(60,99,1080,2);c.fillRect(60,538,1080,2)
+  let alt,foot
+  if(kind==='dna'){
+    const d=value
+    drawDNA(c,d,890,320,214)
+    line(d.repo,60,196,34,ink,575)
+    line(d.people.length.toLocaleString('en-US'),54,365,158,accent,550)
+    line('upstream accounts sampled',60,424,36,ink,555)
+    label(d.groups.length+' sources  /  '+d.direct+' direct dependencies',60,481,560)
+    alt=d.repo+' dependency fingerprint, '+d.people.length+' accounts'
+    foot=d.date+' · Each sector represents an upstream repository.'
+  }else if(kind==='pair'){
+    const {left,right,matches,match}=value
+    line(matches.length+' shared '+(matches.length===1?'account':'accounts'),58,211,76,ink,1070)
+    for(const [i,d] of [left,right].entries()){
+      const y=303+i*142
+      line(d.repo,60,y,36,ink,590)
+      line(match?'↳ '+match.paths[i].path.join(' → '):d.people.length+' accounts sampled',60,y+44,26,spectrum[i],600)
+      if(match){
+        c.beginPath();c.moveTo(675,y);c.bezierCurveTo(770,y,718,374,816,374)
+        c.strokeStyle=spectrum[i];c.lineWidth=4;c.stroke()
+        c.beginPath();c.arc(675,y,7,0,Math.PI*2);c.fillStyle=spectrum[i];c.fill()
+      }
+    }
+    if(match)line('@'+match.p.login,835,386,40,accent,305)
+    alt=left.repo+' and '+right.repo+' share '+matches.length+' accounts in upstream samples'
+    foot='Upstream history · '+[...new Set([left.date,right.date])].join(' / ')
+  }else if(kind==='impact'){
+    const {account,paths,upstreams,total}=value
+    line('@'+account.login,60,194,62,ink,1040)
+    line(String(paths.length),48,390,180,accent,460)
+    line('of '+total+' indexed projects',60,448,34,ink,465)
+    label(upstreams+' upstream '+(upstreams===1?'repository':'repositories'),60,492,490)
+    for(const [{d,groups},i] of paths.slice(0,3).map((row,i)=>[row,i])){
+      line(d.repo,585,275+i*98,31,ink,555)
+      label('↳ '+groups[0].slug,585,313+i*98,555)
+    }
+    alt='@'+account.login+' appears upstream of '+paths.length+' of '+total+' projects'
+    foot='Based on sampled upstream contributor lists.'
+  }else{
+    const {year,repo,added,gone,kept,through,before,after}=value
+    line(String(year),56,231,118,accent)
+    line(repo,61,295,45,ink,1040)
+    for(const [i,[n,s]] of [[added.length,before?'entered sample':'in first sample'],[kept,'in both'],[gone.length,'left sample']].entries()){
+      line(String(n),60+i*370,435,90,spectrum[i])
+      label(s,64+i*370,486,345)
+    }
+    alt=year+' direct dependency review for '+repo
+    foot=after.format+' · Sampled direct names through '+through
+  }
+  line(foot,60,591,20,muted,620,'@px Arial')
+  label('github.com/kishormorol/nobody-builds-alone',677,591,463)
+  canvas.setAttribute('aria-label',alt);canvas.setAttribute('role','img')
+  canvas.className='storyCard'
+  return canvas
+}
+
+const escapeRoll=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function movie(d,release=d.date){
+  const title=escapeRoll(d.repo+' · '+release)
+  const rows=[...d.people].sort((a,b)=>a.login.localeCompare(b.login)).map(p=>
+    '<li><strong>@'+escapeRoll(p.login)+'</strong><span>'+p.via.map(i=>escapeRoll(d.groups[i].name)).join(' · ')+'</span></li>').join('')
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} • Credits</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0e;color:#f7f5f0;font:clamp(14px,2.4vw,24px)/1.5 system-ui;text-align:center}
+label{position:fixed;top:12px;right:14px;background:#28272d;color:#ffac89;padding:.55em .9em;border-radius:2em;cursor:pointer;font-size:14px;z-index:2}
+input{position:fixed;top:14px;right:24px}input:focus-visible+label{outline:2px solid white}
+main{height:100dvh;overflow:hidden;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
+article{padding:36vh 6vw 60vh;margin:auto;max-width:980px;animation:roll ${Math.ceil(14+d.people.length*.92)}s 1s linear infinite}
+h1{font:italic 2em Georgia;color:#ff7857;margin:.4em}h2{overflow-wrap:anywhere}p{color:#c2bfca;font-size:.83em}
+ol{padding:0;margin:15vh 0}li{display:grid;grid-template-columns:1fr 1fr;gap:1em;padding:.34em 0;text-align:right;overflow-wrap:anywhere}span{color:#ffad95;text-align:left}
+@keyframes roll{to{transform:translateY(-100%)}}
+input:checked~main article{animation-play-state:paused}input:checked+label::after{content:'Play'}input:not(:checked)+label::after{content:'Pause'}
+@media(prefers-reduced-motion:reduce){main{overflow:auto;mask-image:none}article{animation:none;padding:10vh 6vw}label,input{display:none}}
+</style><input type="checkbox" id="pause" aria-label="Pause credits"><label for="pause"></label>
+<main><article><h1>Nobody builds alone.</h1><h2>${title}</h2>
+<p>${d.people.length} accounts in the histories of ${d.groups.length} upstream repositories<br>Sampled ${escapeRoll(d.date)} · Release authorship is unknown.</p>
+<ol>${rows}</ol><h1>Thank you.</h1><p>${title}</p></article></main></html>`
+}
+
+
+
+
+
+
+
+function explorer({$,text,button,link,base,url,download,resolveProject,standalone}){
+  let d,index,peers,task,panel
+  const output=$('storyOutput'),work=$('work')
+  const jump=id=>$(id).scrollIntoView({block:'start'})
+  const note=s=>text('p',s,'note')
+  const historyNote='These paths reflect sampled upstream history. They don’t establish who worked on the app or wrote code in a particular release.'
+  const year=$('yearInput')
+  year.value=year.max=new Date().getUTCFullYear()
+  function address(fields){
+    const dest=new URL(url())
+    for(const [key,value] of Object.entries(fields))dest.searchParams.set(key,value)
+    return dest.href
+  }
+  function share(box,kind,value,href){
+    const card=storyCard(kind,value)
+    const actions=text('div','','actions')
+    const feedback=text('div','','note')
+    feedback.setAttribute('role','status')
+    const fallback=text('input','','copy')
+    fallback.readOnly=true;fallback.hidden=true;fallback.value=href
+    fallback.setAttribute('aria-label','Share link')
+    const copy=async()=>{
+      try{await navigator.clipboard.writeText(href);feedback.textContent='Link copied.'}
+      catch{fallback.hidden=false;fallback.select();feedback.textContent='Copy the selected link.'}
+    }
+    actions.append(button('Save card',()=>download(card.toDataURL('image/png'),'png',kind),'primary'),button('Copy link',copy))
+    if(navigator.share)actions.append(button('Share…',()=>navigator.share({title:'Nobody Builds Alone',url:href}).catch(()=>{})))
+    const more=text('a',kind==='impact'?'Find your own paths ↑':'Explore your own repo ↑','jump')
+    more.href=base
+    actions.append(more)
+    box.append(card,actions,feedback,fallback)
+  }
+  function columns(target){
+    const visual=text('div','','visual'),info=text('div','','explain')
+    target.replaceChildren(visual,info)
+    return [visual,info]
+  }
+  function groupLink(g){
+    return link(g.slug+'/graphs/contributors',g.path.join(' → ')+'  ↗ '+g.slug)
+  }
+  function path(info,x,groups){
+    const row=text('div','','path')
+    const a=text('a',x.repo+' ↗')
+    const dest=new URL(base);dest.searchParams.set('repo',x.repo)
+    if(x.selected)dest.searchParams.set('format',x.selected)
+    a.href=dest.href
+    row.append(a,text('small',x.date))
+    for(const g of groups)row.append(groupLink(g))
+    info.append(row)
+  }
+  function pair(result,id){
+    const {left,right,matches,shared}=result
+    const match=matches.find(m=>m.p.id===id)||matches[0]
+    const [visual,info]=columns(output)
+    const fields={compare:right.repo}
+    if(match)fields.via=match.p.id
+    share(visual,'pair',{...result,match},address(fields))
+    info.append(text('h3',left.people.length+' and '+right.people.length+' accounts sampled'))
+    info.append(note(shared.length+' shared upstream repositories · '+result.bridges+' accounts linked through different sources.'+(right.limited||left.limited?' GitHub limited this comparison.':'')))
+    if(id && match?.p.id!==id)info.append(note('The linked account is missing from this comparison. Showing the current sample.'))
+    if(match){
+      const label=text('label','Trace a shared account')
+      const picker=text('select','')
+      picker.id='sharedPerson'
+      for(const m of matches){
+        const item=text('option','@'+m.p.login+(m.distinct?' · different sources':''))
+        item.value=m.p.id;picker.append(item)
+      }
+      picker.value=match.p.id
+      picker.onchange=()=>{pair(result,Number(picker.value));$('sharedPerson').focus({preventScroll:true})}
+      label.append(picker);info.append(label)
+      path(info,left,[match.paths[0]]);path(info,right,[match.paths[1]])
+      info.append(link(match.p.login,'View @'+match.p.login+' on GitHub ↗'))
+    }else info.append(note('No shared accounts in these samples. Other contributors may fall outside the first page.'))
+    if(shared.length){
+      const details=text('details','')
+      details.append(text('summary','Shared repositories'),...shared.map(g=>link(g.slug)))
+      info.append(details)
+    }
+    info.append(note(historyNote))
+  }
+  function dna(){
+    const [visual,info]=columns(output)
+    share(visual,'dna',d,address({view:'dna'}))
+    info.append(text('h3',d.repo))
+    for(const band of fingerprint(d)){
+      const row=link(band.slug,band.name+' ↗')
+      row.className='band';row.append(text('span',band.ids.length+' accounts'))
+      info.append(row)
+    }
+    info.append(note('A person can appear in several sectors. The total counts each ID once.'))
+  }
+  function suggest(){
+    const box=$('suggestions')
+    box.replaceChildren()
+    for(const row of peers.slice(0,6)){
+      box.append(button(row.right.repo.split('/')[1]+' · '+row.matches.length,()=>{
+        $('peer').value=row.right.repo
+        compareWith(row.right.repo)
+      },'chip'))
+    }
+    const rest=peers.slice(6)
+    if(rest.length){
+      const select=text('select','')
+      select.setAttribute('aria-label','More comparisons')
+      select.append(text('option','More matches…'))
+      for(const row of rest){
+        const option=text('option',row.right.repo+' · '+row.matches.length)
+        option.value=row.right.repo;select.append(option)
+      }
+      select.onchange=()=>{if(select.selectedIndex)compareWith(select.value)}
+      box.append(select)
+    }
+    $('overlap').textContent=peers.length?d.repo+' connects to '+peers.length+' other indexed projects. Try a match below or enter any supported public repo.':'No overlap found in these saved samples. Compare with another public project.'
+    if(peers.length){
+      $('peer').value=peers[0].right.repo
+      pair(peers[0])
+    }
+    else output.append(note('Try tracing an individual path in the contributor list below.'))
+  }
+  function begin(message=''){
+    task?.abort();task=new AbortController()
+    work.textContent=message
+    output.replaceChildren()
+    return task.signal
+  }
+  async function compareWith(input,id){
+    const signal=begin('Comparing public samples…')
+    try{
+      const name=project(input)
+      if(name.toLowerCase()===d.repo.toLowerCase())throw Error('Pick a different project to compare.')
+      const right=await resolveProject(name,'auto',signal,s=>{if(!signal.aborted)work.textContent=s})
+      if(signal.aborted)return
+      $('peer').value=right.repo
+      pair(compare(d,right),id)
+      work.textContent=''
+    }catch(e){if(!signal.aborted)work.textContent=e.message}
+  }
+  async function review(){
+    const signal=begin('Reading dated public manifests…')
+    try{
+      const data=await wrapped(d.repo,Number(year.value),d.selected||d.ecosystem||'javascript',read,new Date(),AbortSignal.any([signal,AbortSignal.timeout(40000)]))
+      if(signal.aborted)return
+      const [visual,info]=columns(output)
+      share(visual,'year',data,address({year:data.year}))
+      info.append(text('h3',d.repo+' · '+data.year))
+      for(const [entry,title] of [[data.before,'Before January'],[data.after,'Through '+data.through]]){
+        if(entry)info.append(link(d.repo+'/blob/'+entry.sha+'/'+entry.format,title+' · '+entry.names.length+' names ↗'))
+        else info.append(note('No prior commits found. Showing the first year’s closing sample.'))
+      }
+      for(const [title,items] of [[data.before?'Entered sample':'First sample',data.added],['Left sample',data.gone]]){
+        if(items.length)info.append(text('h4',title),note(items.join(', ')))
+      }
+      if(data.before&&!data.added.length&&!data.gone.length)info.append(note('The sampled names stayed the same.'))
+      info.append(note('Two default-branch snapshots, up to 32 direct package names each (10 for Rust). Reordering can change the sample. Version changes and contributor activity are excluded.'))
+      work.textContent=''
+    }catch(e){if(!signal.aborted)work.textContent='Could not compare this year. '+e.message+' Try a different year or check GitHub access.'}
+  }
+  function reel(){
+    begin()
+    const html=movie(d,$('release').value.trim()||d.date)
+    const frame=text('iframe','')
+    frame.title='Rolling credits for '+d.repo;frame.setAttribute('sandbox','')
+    frame.srcdoc=html
+    const actions=text('div','','actions')
+    const docs=link('kishormorol/nobody-builds-alone/blob/main/ACTION.md','Automate with GitHub Actions ↗')
+    actions.append(button('Save HTML reel',()=>{
+      const href=URL.createObjectURL(new Blob([html],{type:'text/html'}))
+      download(href,'html','credits')
+      setTimeout(()=>URL.revokeObjectURL(href),60000)
+    },'primary'),docs)
+    output.append(frame,actions)
+  }
+  function show(kind){
+    panel=kind
+    begin()
+    for(const b of document.querySelectorAll('[data-panel]')){
+      const on=b.dataset.panel===kind
+      b.setAttribute('aria-pressed',on);$(b.dataset.panel).hidden=!on
+    }
+    if(kind==='dna')dna()
+    if(kind==='world')suggest()
+  }
+  function reach(term,id){
+    const box=$('impactOutput'),status=$('impactStatus')
+    box.replaceChildren();status.textContent=''
+    try{
+      const result=id?impactById(index,id):impact(index,term)
+      const {paths,account}=result
+      if(!account){status.textContent='No match in the index. This account may be outside the sampled projects or the first 100 records.';return}
+      $('handleQuery').value=account.login
+      const [visual,info]=columns(box)
+      const dest=new URL(base);dest.searchParams.set('impact',account.id)
+      share(visual,'impact',result,dest.href)
+      info.append(text('h3','@'+account.login+' · '+paths.length+' project'+(paths.length===1?'':'s')),note(historyNote))
+      for(const row of paths)path(info,row.d,row.groups)
+    }catch(e){status.textContent=e.message}
+  }
+  for(const b of document.querySelectorAll('[data-panel]'))b.onclick=()=>show(b.dataset.panel)
+  for(const b of document.querySelectorAll('[data-who]'))b.onclick=()=>reach(b.dataset.who)
+  $('compare').onsubmit=e=>{e.preventDefault();compareWith($('peer').value)}
+  $('lookup').onsubmit=e=>{e.preventDefault();reach($('handleQuery').value)}
+  $('annual').onsubmit=e=>{e.preventDefault();review()}
+  $('premiere').onsubmit=e=>{e.preventDefault();reel()}
+  $('worldJump').onclick=()=>{if(panel!=='world')show('world');jump('discover')}
+  $('impactJump').onclick=()=>{jump('impact');$('handleQuery').focus({preventScroll:true})}
+  return {
+    reset(selected,rows){
+      d=selected;index=rows
+      const total=new Set(index.flatMap(x=>x.people.map(p=>p.id))).size
+      $('scope').textContent='Explore '+d.repo
+      $('reach').textContent='Search '+total.toLocaleString('en-US')+' unique accounts upstream of '+index.length+' indexed projects. Enter an exact username to find the paths.'+(index.length<=6?(standalone?' Offline preview includes six examples.':' Full index unavailable. Showing saved examples.'):'')
+      $('repos').replaceChildren(...index.map(x=>text('option',x.repo)))
+      $('peer').value='';$('release').value=''
+      $('impactOutput').replaceChildren();$('impactStatus').textContent='';$('handleQuery').value=''
+      peers=smallWorld(d,index)
+      show('world')
+      $('worldJump').textContent=peers.length?'Explore '+peers.length+' connections ↓':'Compare repos ↓'
+    },
+    route(params){
+      if(params.has('impact')){
+        const token=params.get('impact')
+        if(/^[1-9]\d*$/.test(token))reach('',Number(token))
+        else $('impactStatus').textContent='Invalid account ID.'
+        jump('impact')
+      }else if(params.has('compare')){
+        compareWith(params.get('compare'),Number(params.get('via')))
+        jump('discover')
+      }else if(params.get('view')==='dna'){show('dna');jump('discover')}
+      else if(params.has('year')){show('year');year.value=params.get('year');review();jump('discover')}
+      else if(params.get('view')==='movie'){show('movie');reel();jump('discover')}
+    }
+  }
+}
+
+
 
 
 
@@ -786,10 +1324,11 @@ const sky=new Sky($('sky')),memory=new Map(), snapshots=[{"repo":"kishormorol/ad
 ,{"repo":"BurntSushi/ripgrep","date":"2026-12-31","scanned":7,"found":7,"ecosystem":"rust","format":"Cargo.toml","locked":false,"direct":7,"limited":false,"groups":[{"name":"anyhow","path":["anyhow"],"ref":"latest","slug":"dtolnay/anyhow"},{"name":"bstr","path":["bstr"],"ref":"latest","slug":"BurntSushi/bstr"},{"name":"lexopt","path":["lexopt"],"ref":"latest","slug":"blyxxyz/lexopt"},{"name":"log","path":["log"],"ref":"latest","slug":"rust-lang/log"},{"name":"serde_json","path":["serde_json"],"ref":"latest","slug":"serde-rs/json"},{"name":"termcolor","path":["termcolor"],"ref":"latest","slug":"BurntSushi/termcolor"},{"name":"textwrap","path":["textwrap"],"ref":"latest","slug":"mgeisler/textwrap"}],"people":[{"id":1940490,"login":"dtolnay","via":[0,1,3,4]},{"id":614383,"login":"BramBonne","via":[0]},{"id":330628,"login":"RalfJung","via":[0,5]},{"id":179652704,"login":"DanielEScherzer","via":[0,3]},{"id":1262692,"login":"repi","via":[0]},{"id":1369808,"login":"johnschug","via":[0]},{"id":860665,"login":"thomcc","via":[0,1]},{"id":305416843,"login":"patrick-immometrica","via":[0,4]},{"id":1408859,"login":"Aaron1011","via":[0]},{"id":830952,"login":"zertosh","via":[0,1]},{"id":3698606,"login":"ArekPiekarz","via":[0]},{"id":357361,"login":"Arthur-Milchior","via":[0]},{"id":87248184,"login":"Cyborus04","via":[0]},{"id":105991204,"login":"Ibitier","via":[0]},{"id":6424575,"login":"eoger","via":[0]},{"id":6733660,"login":"hbina","via":[0]},{"id":1993852,"login":"yaahc","via":[0]},{"id":2148248,"login":"lzybkr","via":[0]},{"id":98601,"login":"jfirebaugh","via":[0]},{"id":72159,"login":"kornelski","via":[0]},{"id":7419664,"login":"LukasKalbertodt","via":[0,1,5]},{"id":339354,"login":"kolloch","via":[0]},{"id":33259999,"login":"QuentinCody","via":[0]},{"id":28969,"login":"stepancheg","via":[0,4]},{"id":282543126,"login":"ThomasJenkinson","via":[0]},{"id":15369874,"login":"amesgen","via":[0]},{"id":856222,"login":"timvisee","via":[0]},{"id":230837133,"login":"wyrapeseed","via":[0]},{"id":456674,"login":"BurntSushi","via":[1,5]},{"id":860434,"login":"lopopolo","via":[1]},{"id":162737,"login":"joshtriplett","via":[1]},{"id":26315797,"login":"atouchet","via":[1,3,5]},{"id":783247,"login":"m-ou-se","via":[1,3]},{"id":18645382,"login":"LingMan","via":[1]},{"id":4294434,"login":"TethysSvensson","via":[1,3]},{"id":84711,"login":"erickt","via":[1,4]},{"id":7447,"login":"ggriffiniii","via":[1]},{"id":58758,"login":"Freaky","via":[1]},{"id":63622,"login":"Byron","via":[1]},{"id":4465216,"login":"wbenny","via":[1]},{"id":21090009,"login":"YourFin","via":[1]},{"id":864342,"login":"01mf02","via":[1]},{"id":6864584,"login":"Voultapher","via":[1]},{"id":12191912,"login":"anforowicz","via":[1]},{"id":705278,"login":"drmikehenry","via":[1]},{"id":7953513,"login":"owenthewizard","via":[1]},{"id":321799,"login":"tailhook","via":[1]},{"id":181558744,"login":"Rohan5commit","via":[1]},{"id":301846,"login":"sdroege","via":[1,6]},{"id":733326,"login":"sylvestre","via":[1]},{"id":689230,"login":"mordak","via":[1]},{"id":78398,"login":"infinity0","via":[1]},{"id":46035563,"login":"dylni","via":[1]},{"id":31600343,"login":"FlyingCanoe","via":[1]},{"id":31354274,"login":"ldm0","via":[1]},{"id":52315535,"login":"ShE3py","via":[1]},{"id":134518,"login":"kianmeng","via":[1,6]},{"id":2316028,"login":"Jake-Shadle","via":[1]},{"id":6014046,"login":"skipkayhil","via":[1]},{"id":17973728,"login":"GrayJack","via":[1]},{"id":17986183,"login":"FilipAndersson245","via":[1]},{"id":1618343,"login":"fogti","via":[1]},{"id":16593746,"login":"nolanderc","via":[1]},{"id":5992217,"login":"CAD97","via":[1]},{"id":12105168,"login":"saethlin","via":[1]},{"id":14862687,"login":"postmeback","via":[1]},{"id":1711539,"login":"matklad","via":[1]},{"id":11708972,"login":"adriandelgado","via":[1]},{"id":15526524,"login":"blyxxyz","via":[2]},{"id":6721458,"login":"KodrAus","via":[3]},{"id":1455697,"login":"sfackler","via":[3,4,5]},{"id":64996,"login":"alexcrichton","via":[3]},{"id":3159064,"login":"Thomasdezeeuw","via":[3]},{"id":18818196,"login":"tisonkun","via":[3,4]},{"id":1203825,"login":"huonw","via":[3]},{"id":2467194,"login":"yoshuawuyts","via":[3]},{"id":1920134,"login":"ottaviohartman","via":[3]},{"id":22821514,"login":"nivkner","via":[3]},{"id":79413560,"login":"DIvkov575","via":[3]},{"id":221000,"login":"budziq","via":[3]},{"id":921462,"login":"hellow554","via":[3]},{"id":1641515,"login":"nyurik","via":[3]},{"id":147214,"login":"brson","via":[3]},{"id":3059210,"login":"woodruffw","via":[3]},{"id":26514778,"login":"morrme","via":[3]},{"id":5920,"login":"mbrubeck","via":[3]},{"id":1786438,"login":"jonas-schievink","via":[3]},{"id":18629614,"login":"jehiggs","via":[3]},{"id":2160692,"login":"EFanZh","via":[3,4]},{"id":171674,"login":"alistair23","via":[3]},{"id":1811729,"login":"WaDelma","via":[3]},{"id":161324360,"login":"matteo-zeggiotti-ok","via":[3]},{"id":36663670,"login":"ptosi","via":[3]},{"id":25030997,"login":"JohnTitor","via":[3]},{"id":155700084,"login":"hashcatHitman","via":[3]},{"id":6525150,"login":"AndyGauge","via":[3]},{"id":104095495,"login":"Kleinmarb","via":[3]},{"id":2541726,"login":"tmccombs","via":[3]},{"id":4539057,"login":"Kobzol","via":[3]},{"id":3050060,"login":"GuillaumeGomez","via":[3,5,6]},{"id":8545127,"login":"diondokter","via":[3]},{"id":416575,"login":"frewsxcv","via":[3,4]},{"id":193874,"login":"carols10cents","via":[3]},{"id":33660554,"login":"SpriteOvO","via":[3]},{"id":278509,"login":"Amanieu","via":[3]},{"id":13154246,"login":"AngelicosPhosphoros","via":[3]},{"id":5770194,"login":"MarkMcCaskey","via":[3]},{"id":136037,"login":"maurer","via":[3]},{"id":31559413,"login":"sdkfjuecsec","via":[3]},{"id":2675542,"login":"golddranks","via":[3]},{"id":1575946,"login":"rap2hpoutre","via":[3]},{"id":27786,"login":"steveklabnik","via":[3]},{"id":135563,"login":"dereckson","via":[3]},{"id":31533540,"login":"tjardoo","via":[3]},{"id":184285,"login":"wtetzner","via":[3]},{"id":830762,"login":"opilar","via":[3]},{"id":14054505,"login":"piegamesde","via":[3]},{"id":51209748,"login":"gbbosak","via":[3]},{"id":224922,"login":"swsnr","via":[3]},{"id":138510479,"login":"AryaSingh22","via":[3]},{"id":284007,"login":"aergonaut","via":[3]},{"id":4503403,"login":"sunfishcode","via":[3,6]},{"id":105168,"login":"dbrgn","via":[3]},{"id":54785,"login":"dekellum","via":[3]},{"id":19771356,"login":"ErikWDev","via":[3]},{"id":3193194,"login":"cowang4","via":[3]},{"id":73709188,"login":"HigherOrderLogic","via":[3]},{"id":8846235,"login":"AldaronLau","via":[3]},{"id":517215,"login":"nebkor","via":[3]},{"id":23638587,"login":"jyn514","via":[3]},{"id":1301620,"login":"Lukazoid","via":[3]},{"id":1664,"login":"svenstaro","via":[3,5]},{"id":853468,"login":"stevenroose","via":[3]},{"id":111625,"login":"Kintaro","via":[3]},{"id":1431032,"login":"HaoliangXu","via":[3]},{"id":1650308,"login":"scott-ainsworth","via":[3]},{"id":28710,"login":"vmalloc","via":[3]},{"id":235438,"login":"drbawb","via":[3]},{"id":150875,"login":"peterjoel","via":[3]},{"id":74571,"login":"fitzgen","via":[3]},{"id":342712,"login":"nblumhardt","via":[3]},{"id":1038527,"login":"glandium","via":[3]},{"id":11783500,"login":"vorner","via":[3]},{"id":1885701,"login":"dimo414","via":[3]},{"id":620941,"login":"meven","via":[3]},{"id":20441980,"login":"V0ldek","via":[3]},{"id":2153833,"login":"sinistersnare","via":[3]},{"id":65870,"login":"suhr","via":[3]},{"id":178072968,"login":"xixishidibei","via":[3]},{"id":13445879,"login":"wendajiang","via":[3]},{"id":17464404,"login":"vallentin","via":[3]},{"id":3950119,"login":"brummer-simon","via":[3]},{"id":206998110,"login":"marcoienibot","via":[3]},{"id":66274761,"login":"malezjaa","via":[3]},{"id":3913611,"login":"jesusbv","via":[3]},{"id":8872119,"login":"est31","via":[3,4]},{"id":141624503,"login":"dishmaker","via":[3]},{"id":1194436,"login":"pittma","via":[3]},{"id":442326,"login":"chrysn","via":[3]},{"id":31467609,"login":"cherryblossom000","via":[3]},{"id":12213854,"login":"a1ecbr0wn","via":[3]},{"id":140199,"login":"vhbit","via":[3]},{"id":667901,"login":"tomjakubowski","via":[3,4]},{"id":332036,"login":"oli-obk","via":[4]},{"id":16370781,"login":"purplesyringa","via":[4]},{"id":20063,"login":"killercup","via":[4]},{"id":3093213,"login":"Xanewok","via":[4]},{"id":5241210,"login":"overdrivenpotato","via":[4]},{"id":10212162,"login":"homu","via":[4]},{"id":1073892,"login":"chanced","via":[4]},{"id":4285147,"login":"jwilm","via":[4]},{"id":56029,"login":"dflemstr","via":[4]},{"id":240531,"login":"little-arhat","via":[4]},{"id":24362066,"login":"osiewicz","via":[4]},{"id":959858,"login":"laktak","via":[4]},{"id":951129,"login":"jplatte","via":[4]},{"id":7829205,"login":"lucacasonato","via":[4]},{"id":92535,"login":"imp","via":[4]},{"id":5018213,"login":"japaric","via":[4]},{"id":1481,"login":"vegai","via":[4]},{"id":198327,"login":"s-panferov","via":[4]},{"id":42618346,"login":"swlynch99","via":[4]},{"id":308347,"login":"lnicola","via":[4]},{"id":3192959,"login":"bennofs","via":[4]},{"id":123095,"login":"nox","via":[4]},{"id":7450443,"login":"Arzte","via":[4]},{"id":83299832,"login":"00200200","via":[4]},{"id":1823405,"login":"Lucretiel","via":[4]},{"id":1651197,"login":"ndmitchell","via":[4]},{"id":6571068,"login":"Rufflewind","via":[4]},{"id":2677165,"login":"srijs","via":[4]},{"id":46810991,"login":"WonderLawrence","via":[4]},{"id":5870026,"login":"andrisak","via":[4]},{"id":13426784,"login":"arcnmx","via":[4]},{"id":8278635,"login":"fmoor","via":[4]},{"id":12652341,"login":"koushiro","via":[4]},{"id":54677806,"login":"qwe75983","via":[4]},{"id":657617,"login":"DavidKorczynski","via":[4,6]},{"id":14952658,"login":"Freax13","via":[4]},{"id":18640150,"login":"Krout0n","via":[4]},{"id":3947,"login":"bheylin","via":[4]},{"id":97820,"login":"bouk","via":[4]},{"id":81847,"login":"claude","via":[4]},{"id":6625462,"login":"conradludgate","via":[4]},{"id":451321,"login":"Diggsey","via":[4]},{"id":543661,"login":"Kroisse","via":[4]},{"id":4515110,"login":"mtn","via":[4]},{"id":739170,"login":"GyrosOfWar","via":[4]},{"id":6581079,"login":"kvnvelasco","via":[4]},{"id":36186,"login":"cuviper","via":[4]},{"id":7071132,"login":"JonathanBrouwer","via":[4]},{"id":554344,"login":"yjh0502","via":[4]},{"id":4452134,"login":"druide","via":[4]},{"id":9611672,"login":"GREsau","via":[4]},{"id":1185269,"login":"traviskaufman","via":[4]},{"id":249196,"login":"smarnach","via":[4]},{"id":12034238,"login":"razmser","via":[4]},{"id":5465658,"login":"foriequal0","via":[4]},{"id":5241142,"login":"sdleffler","via":[4]},{"id":19623715,"login":"SOF3","via":[4]},{"id":77261059,"login":"ruifengx","via":[4]},{"id":1283854,"login":"icewind1991","via":[4]},{"id":10121380,"login":"rphmeier","via":[4]},{"id":242367,"login":"raphlinus","via":[4]},{"id":19623228,"login":"SamuelQZQ","via":[4]},{"id":2781017,"login":"pyfisch","via":[4]},{"id":236133619,"login":"puneetdixit200","via":[4]},{"id":4210206,"login":"nlordell","via":[4]},{"id":715947,"login":"nixpulvis","via":[4]},{"id":111161,"login":"Ms2ger","via":[4]},{"id":45661989,"login":"xtqqczze","via":[4,6]},{"id":322284620,"login":"vera-rubin","via":[4]},{"id":7091080,"login":"sinkuu","via":[4]},{"id":6737986,"login":"ratijas","via":[4]},{"id":5926028,"login":"rimutaka","via":[4]},{"id":1292953,"login":"mephinet","via":[4]},{"id":5299031,"login":"kevin9327","via":[4]},{"id":42377006,"login":"keienWang","via":[4]},{"id":168822890,"login":"jimmycathy","via":[4]},{"id":171421479,"login":"haouvw","via":[4]},{"id":80471265,"login":"fritzrehde","via":[4]},{"id":227601537,"login":"claudecodering","via":[4]},{"id":17426603,"login":"bjorn3","via":[4]},{"id":1070352,"login":"b41sh","via":[4]},{"id":19164116,"login":"edwardycl","via":[4]},{"id":13995937,"login":"Xeonacid","via":[4]},{"id":5629059,"login":"xlambein","via":[4]},{"id":9063376,"login":"withoutboats","via":[4]},{"id":1407733,"login":"heiher","via":[4]},{"id":588486,"login":"tshepang","via":[4]},{"id":1176393,"login":"Nilix007","via":[4]},{"id":969900,"login":"3Hren","via":[4]},{"id":4738426,"login":"Enet4","via":[4]},{"id":122095,"login":"okdana","via":[5]},{"id":1876249,"login":"balajisivaraman","via":[5]},{"id":4605603,"login":"tiehuis","via":[5]},{"id":4120606,"login":"ericbn","via":[5]},{"id":4014016,"login":"lyuha","via":[5]},{"id":2866862,"login":"igor-raits","via":[5]},{"id":476013,"login":"matthiaskrgr","via":[5]},{"id":8548,"login":"sebnow","via":[5]},{"id":31533,"login":"chocolateboy","via":[5]},{"id":1404810,"login":"SimenB","via":[5]},{"id":47007,"login":"durka","via":[5]},{"id":37169,"login":"behnam","via":[5]},{"id":181531,"login":"martinlindhe","via":[5]},{"id":621738,"login":"lilianmoraru","via":[5]},{"id":6412,"login":"mernen","via":[5]},{"id":168513,"login":"moshen","via":[5]},{"id":2482408,"login":"mpacer","via":[5]},{"id":563587,"login":"mvitz","via":[5]},{"id":567558,"login":"amhk","via":[5]},{"id":7757342,"login":"mookid","via":[5]},{"id":48936,"login":"thedrow","via":[5]},{"id":59598,"login":"pkgw","via":[5]},{"id":4039449,"login":"samuelcolvin","via":[5]},{"id":103023,"login":"kennytm","via":[5]},{"id":10491937,"login":"tjdgus3537","via":[5]},{"id":440661,"login":"lilydjwg","via":[5]},{"id":63876,"login":"ahmedelgabri","via":[5]},{"id":4200835,"login":"llogiq","via":[5]},{"id":12187228,"login":"carlwgeorge","via":[5]},{"id":260370,"login":"hoodie","via":[5]},{"id":8804879,"login":"dvergeylen","via":[5]},{"id":1847577,"login":"pthariensflame","via":[5]},{"id":396475,"login":"Leandros","via":[5]},{"id":1645881,"login":"alexlafroscia","via":[5]},{"id":37398,"login":"lambda","via":[5]},{"id":1212,"login":"bgianfo","via":[5]},{"id":3344958,"login":"bmalehorn","via":[5]},{"id":538538,"login":"chreekat","via":[5]},{"id":4209276,"login":"sharkdp","via":[5]},{"id":6942134,"login":"kbknapp","via":[5]},{"id":5767112,"login":"jdanford","via":[5]},{"id":3816754,"login":"jacwah","via":[5]},{"id":5225653,"login":"isker","via":[5]},{"id":433817,"login":"grimreaper","via":[5]},{"id":2665334,"login":"gsquire","via":[5]},{"id":478856,"login":"hsivonen","via":[5]},{"id":1973389,"login":"rdnetto","via":[5]},{"id":230613,"login":"Munksgaard","via":[5]},{"id":343183,"login":"PeterSP","via":[5]},{"id":583677,"login":"hackel","via":[5]},{"id":2541595,"login":"partounian","via":[5]},{"id":5841072,"login":"munyari","via":[5]},{"id":3602,"login":"nickstenning","via":[5]},{"id":26119366,"login":"comfortablynick","via":[5]},{"id":32460711,"login":"singhai0","via":[5]},{"id":1840522,"login":"prestancedesign","via":[5]},{"id":1392222,"login":"richard-uk1","via":[5]},{"id":2514290,"login":"MikeFHay","via":[5]},{"id":198999,"login":"mcepl","via":[5]},{"id":957312,"login":"Marwes","via":[5]},{"id":120441,"login":"staabm","via":[5]},{"id":3084593,"login":"Manozco","via":[5]},{"id":654598,"login":"LPGhatguy","via":[5]},{"id":7913492,"login":"ltrzesniewski","via":[5]},{"id":5943573,"login":"latkin","via":[5]},{"id":9885558,"login":"leoyvens","via":[5]},{"id":225897,"login":"santagada","via":[5]},{"id":13484935,"login":"kontomondo","via":[5]},{"id":15143039,"login":"segeljakt","via":[5]},{"id":77278,"login":"DjebbZ","via":[5]},{"id":728060,"login":"kbd","via":[5]},{"id":3578197,"login":"kaushalmodi","via":[5]},{"id":929353,"login":"unsignedint","via":[5]},{"id":30210,"login":"robi-wan","via":[5]},{"id":2244480,"login":"flip111","via":[5]},{"id":43198,"login":"ehuss","via":[5]},{"id":905507,"login":"deepy","via":[5]},{"id":3662816,"login":"8573","via":[5]},{"id":76149,"login":"kalmiz","via":[5]},{"id":1246486,"login":"strangelittlemonkey","via":[5]},{"id":12019216,"login":"YPCrumble","via":[5]},{"id":21787,"login":"wezm","via":[5]},{"id":99752,"login":"djui","via":[5]},{"id":1652595,"login":"tnguyen14","via":[5]},{"id":13724985,"login":"tgross35","via":[5]},{"id":366526,"login":"ddrcoder","via":[5]},{"id":2088,"login":"sanga","via":[5]},{"id":86574,"login":"tkilbourn","via":[5]},{"id":69519,"login":"radhermit","via":[5]},{"id":4861023,"login":"phrohdoh","via":[5]},{"id":901365,"login":"tareqak","via":[5]},{"id":43724913,"login":"taiki-e","via":[5]},{"id":1413468,"login":"tjrana","via":[5]},{"id":89623,"login":"mgeisler","via":[6]},{"id":787439,"login":"koiuo","via":[6]},{"id":178582,"login":"waywardmonkeys","via":[6]},{"id":59656081,"login":"JesseCSlater","via":[6]},{"id":5739676,"login":"axelchalon","via":[6]},{"id":17436405,"login":"hcpl","via":[6]},{"id":190532,"login":"Fraser999","via":[6]},{"id":58668092,"login":"gmntl","via":[6]},{"id":3063022,"login":"tapeinosyne","via":[6]},{"id":17852848,"login":"Cryptjar","via":[6]},{"id":15124148,"login":"JustForMaven","via":[6]},{"id":11643477,"login":"tertsdiepraam","via":[6]},{"id":165115,"login":"robinkrahl","via":[6]},{"id":15312184,"login":"9999years","via":[6]},{"id":36318069,"login":"MakotoE","via":[6]},{"id":169331997,"login":"youdie006","via":[6]},{"id":199444877,"login":"kokorokonekuto","via":[6]},{"id":11684337,"login":"jRimbault","via":[6]},{"id":192647641,"login":"teddytennant","via":[6]},{"id":98086,"login":"lucab","via":[6]},{"id":38139193,"login":"Kestrer","via":[6]},{"id":49032,"login":"jelmer","via":[6]},{"id":398937,"login":"anyakichi","via":[6]},{"id":17474478,"login":"HidenoriKobayashi","via":[6]},{"id":4869194,"login":"cstyles","via":[6]},{"id":20269,"login":"durin42","via":[6]},{"id":76812,"login":"andybalaam","via":[6]},{"id":118875,"login":"Minoru","via":[6]}]}
 ,{"repo":"cli/cli","date":"2026-12-31","scanned":32,"found":31,"ecosystem":"go","format":"go.mod","locked":false,"direct":44,"limited":false,"groups":[{"name":"github.com/AlecAivazis/survey/v2","path":["github.com/AlecAivazis/survey/v2"],"ref":"module","slug":"AlecAivazis/survey"},{"name":"github.com/MakeNowJust/heredoc","path":["github.com/MakeNowJust/heredoc"],"ref":"module","slug":"MakeNowJust/heredoc"},{"name":"github.com/Netflix/go-expect","path":["github.com/Netflix/go-expect"],"ref":"module","slug":"Netflix/go-expect"},{"name":"github.com/atotto/clipboard","path":["github.com/atotto/clipboard"],"ref":"module","slug":"atotto/clipboard"},{"name":"github.com/briandowns/spinner","path":["github.com/briandowns/spinner"],"ref":"module","slug":"briandowns/spinner"},{"name":"github.com/cenkalti/backoff/v4","path":["github.com/cenkalti/backoff/v4"],"ref":"module","slug":"cenkalti/backoff"},{"name":"github.com/charmbracelet/x/ansi","path":["github.com/charmbracelet/x/ansi"],"ref":"module","slug":"charmbracelet/x"},{"name":"github.com/cli/go-gh/v2","path":["github.com/cli/go-gh/v2"],"ref":"module","slug":"cli/go-gh"},{"name":"github.com/cli/go-internal","path":["github.com/cli/go-internal"],"ref":"module","slug":"cli/go-internal"},{"name":"github.com/cli/oauth","path":["github.com/cli/oauth"],"ref":"module","slug":"cli/oauth"}],"people":[{"id":916317,"login":"AlecAivazis","via":[0]},{"id":60973,"login":"coryb","via":[0,2]},{"id":887,"login":"mislav","via":[0,4,7,9]},{"id":620106,"login":"jdoklovic","via":[0]},{"id":22900943,"login":"kataras","via":[0]},{"id":7251668,"login":"System-Glitch","via":[0]},{"id":6493975,"login":"hinshun","via":[0,2]},{"id":17795845,"login":"Equim-chan","via":[0]},{"id":18134219,"login":"zimeg","via":[0,4]},{"id":3457213,"login":"lucassabreu","via":[0]},{"id":7880552,"login":"noerw","via":[0]},{"id":8419434,"login":"stefanvassilev","via":[0]},{"id":4104127,"login":"mostafahussein","via":[0]},{"id":159209,"login":"ahmetb","via":[0]},{"id":7900765,"login":"AielloChan","via":[0]},{"id":2737320,"login":"siredmar","via":[0]},{"id":273688,"login":"cben","via":[0]},{"id":440872,"login":"bmuschko","via":[0]},{"id":25258786,"login":"ces131","via":[0]},{"id":120057,"login":"metacosm","via":[0]},{"id":1858751,"login":"manawasp","via":[0]},{"id":48107184,"login":"CodeLingoTeam","via":[0]},{"id":96040,"login":"danwinship","via":[0]},{"id":13771411,"login":"dmartin35","via":[0]},{"id":676047,"login":"chiaretto","via":[0]},{"id":7475244,"login":"fatihdumanli","via":[0]},{"id":350131,"login":"gregoriokusowski","via":[0]},{"id":30140,"login":"jstrachan","via":[0]},{"id":83862,"login":"johnmccabe","via":[0]},{"id":9373513,"login":"chappjc","via":[0]},{"id":7100581,"login":"Konkrad","via":[0]},{"id":11387200,"login":"liranp","via":[0]},{"id":761220,"login":"Zalgo2462","via":[0]},{"id":27583162,"login":"luanraithz","via":[0]},{"id":5674651,"login":"ldez","via":[0]},{"id":12646029,"login":"mkumatag","via":[0]},{"id":3482344,"login":"crazcalm","via":[0]},{"id":19961857,"login":"MarkusFreitag","via":[0]},{"id":52325575,"login":"MAD-py","via":[0]},{"id":1128849,"login":"mholt","via":[0]},{"id":41014492,"login":"mgabeler-lee-6rs","via":[0]},{"id":49657231,"login":"MehrunesSky","via":[0]},{"id":1226384,"login":"sagikazarmark","via":[0]},{"id":4282465,"login":"patrickdillon","via":[0]},{"id":9881659,"login":"PierreBtz","via":[0]},{"id":25113108,"login":"Roytangrb","via":[0]},{"id":88833410,"login":"SirRegion","via":[0]},{"id":245879,"login":"twelvelabs","via":[0]},{"id":429763,"login":"stbenjam","via":[0]},{"id":13323303,"login":"suzuki-shunsuke","via":[0]},{"id":3866325,"login":"seblegall","via":[0]},{"id":539708,"login":"tklauser","via":[0]},{"id":50483487,"login":"VCisHere","via":[0]},{"id":609452,"login":"wilhelmeek","via":[0]},{"id":189989,"login":"execjosh","via":[0]},{"id":1563634,"login":"gjbae1212","via":[0]},{"id":45997896,"login":"infalmo","via":[0]},{"id":8246204,"login":"soprea","via":[0]},{"id":946294,"login":"ozguncagri","via":[0]},{"id":207816,"login":"orymate","via":[0]},{"id":5772358,"login":"unbyte","via":[0]},{"id":6679325,"login":"makenowjust","via":[1]},{"id":12626037,"login":"tcharding","via":[1]},{"id":65840,"login":"yarcat","via":[1]},{"id":1235374,"login":"JayBeale","via":[1]},{"id":8546709,"login":"spenserblack","via":[1]},{"id":38125236,"login":"leozz37","via":[2]},{"id":28956664,"login":"cia-rana","via":[2]},{"id":86339734,"login":"piggynl","via":[2]},{"id":230004,"login":"sghill","via":[2]},{"id":1064715,"login":"petems","via":[2]},{"id":31407263,"login":"sivadath","via":[2]},{"id":644501,"login":"atotto","via":[3]},{"id":830656,"login":"ewxrjk","via":[3]},{"id":7503585,"login":"anthonyraymond","via":[3]},{"id":212986,"login":"dagoof","via":[3]},{"id":1757801,"login":"JustinJudd","via":[3]},{"id":20316255,"login":"andriikushch","via":[3]},{"id":2458,"login":"robertknight","via":[3]},{"id":5001522,"login":"uvelichitel","via":[3]},{"id":202784,"login":"svent","via":[3]},{"id":1994498,"login":"henesy","via":[3]},{"id":64833,"login":"Schnouki","via":[3]},{"id":559098,"login":"philpennock","via":[3]},{"id":166626,"login":"ikalnytskyi","via":[3]},{"id":3660200,"login":"idawes","via":[3]},{"id":3752189,"login":"hymkor","via":[3]},{"id":4750892,"login":"ewoutp","via":[3]},{"id":498329,"login":"driusan","via":[3]},{"id":256216,"login":"dncohen","via":[3]},{"id":41798,"login":"aral","via":[3]},{"id":5714074,"login":"briandowns","via":[4]},{"id":1855905,"login":"AskAlice","via":[4]},{"id":6550035,"login":"schollz","via":[4]},{"id":8285665,"login":"Guitarbum722","via":[4]},{"id":6811830,"login":"pbnj","via":[4]},{"id":5721344,"login":"jdmaldon","via":[4]},{"id":420028,"login":"soldiermoth","via":[4]},{"id":85237,"login":"alexaandru","via":[4]},{"id":306753,"login":"slippycheeze","via":[4]},{"id":32360417,"login":"Navusas","via":[4]},{"id":25729849,"login":"emford","via":[4]},{"id":197814922,"login":"AdamMagued","via":[4]},{"id":13504878,"login":"Mike-Dax","via":[4]},{"id":873324,"login":"jrslv","via":[4]},{"id":3495636,"login":"madisonrickert","via":[4]},{"id":7122116,"login":"kylecarbs","via":[4]},{"id":4564227,"login":"medyagh","via":[4]},{"id":83737,"login":"mjmac","via":[4]},{"id":17991284,"login":"martymichal","via":[4]},{"id":80724680,"login":"rupayon123","via":[4]},{"id":18619097,"login":"srisco","via":[4]},{"id":198920,"login":"SimonWaldherr","via":[4]},{"id":12216181,"login":"gongzhxu","via":[4]},{"id":8717479,"login":"testwill","via":[4]},{"id":33981703,"login":"ivenk","via":[4]},{"id":12022049,"login":"pnickolov","via":[4]},{"id":12870790,"login":"qneyrat","via":[4]},{"id":70637961,"login":"santosh653","via":[4]},{"id":10204475,"login":"akshaychhajed","via":[4]},{"id":554287,"login":"alpeb","via":[4]},{"id":11901124,"login":"ac1982","via":[4]},{"id":2364546,"login":"ankitpokhrel","via":[4]},{"id":3336879,"login":"chaitan94","via":[4]},{"id":118375461,"login":"bensynapse","via":[4]},{"id":47446,"login":"bwalding","via":[4]},{"id":917931,"login":"BenTheElder","via":[4]},{"id":82591,"login":"carlsverre","via":[4]},{"id":1157180,"login":"ChrisMcKenzie","via":[4]},{"id":3208107,"login":"debarshiray","via":[4]},{"id":49686831,"login":"edglynes","via":[4]},{"id":879348,"login":"efekarakus","via":[4]},{"id":21065409,"login":"mxygem","via":[4]},{"id":880202,"login":"divan","via":[4]},{"id":6023117,"login":"ilgooz","via":[4]},{"id":661618,"login":"cenkalti","via":[5]},{"id":254530615,"login":"jakealti","via":[5]},{"id":365207,"login":"arnaud-lb","via":[5]},{"id":3691472,"login":"ptrus","via":[5]},{"id":43508,"login":"ItalyPaleAle","via":[5]},{"id":10890964,"login":"justin-mp","via":[5]},{"id":268815273,"login":"baimocn","via":[5]},{"id":631446,"login":"vincentbernat","via":[5]},{"id":1166273,"login":"sgg","via":[5]},{"id":115387,"login":"oryband","via":[5]},{"id":2119212,"login":"jsoref","via":[5]},{"id":438920,"login":"fatih","via":[5]},{"id":51058514,"login":"Sanjays2402","via":[5]},{"id":310393,"login":"Stebalien","via":[5]},{"id":3181677,"login":"BlueMonday","via":[5]},{"id":77197,"login":"Groxx","via":[5]},{"id":114921826,"login":"Sufiyan-Mirza","via":[5]},{"id":213856599,"login":"terminalchai","via":[5]},{"id":373559,"login":"niondir","via":[5]},{"id":2355712,"login":"venkatraju","via":[5]},{"id":160263432,"login":"vitalivo","via":[5]},{"id":184799977,"login":"waw666waw666","via":[5]},{"id":5788514,"login":"yashbhutwala","via":[5]},{"id":1315097,"login":"zhangyoufu","via":[5]},{"id":8124,"login":"markchadwick","via":[5]},{"id":46338903,"login":"moyangmu","via":[5]},{"id":127579663,"login":"tony1233200","via":[5]},{"id":52391318,"login":"ump45nose","via":[5]},{"id":121370806,"login":"webdevsamran","via":[5]},{"id":567572,"login":"robbiev","via":[5]},{"id":1149361,"login":"PSUdaemon","via":[5]},{"id":1150,"login":"pingles","via":[5]},{"id":3228886,"login":"alexandear","via":[5,8]},{"id":19717747,"login":"nirrozenbaum","via":[5]},{"id":172216098,"login":"wissaaamm","via":[5]},{"id":1062488,"login":"mkrufky","via":[5]},{"id":4424127,"login":"hpidcock","via":[5]},{"id":334535,"login":"gwatts","via":[5]},{"id":27388955,"login":"gabibguti","via":[5]},{"id":14035230,"login":"estevecastells","via":[5]},{"id":11363907,"login":"DomParfitt","via":[5]},{"id":4771727,"login":"dvrkps","via":[5]},{"id":331061,"login":"bobg","via":[5]},{"id":175948076,"login":"ozkanerbatuhan","via":[5]},{"id":3187948,"login":"aymanbagabas","via":[6]},{"id":245435,"login":"caarlos0","via":[6]},{"id":25087,"login":"meowgorithm","via":[6]},{"id":7011819,"login":"andreynering","via":[6]},{"id":124303983,"login":"charmcli","via":[6]},{"id":175145001,"login":"andrinoff","via":[6]},{"id":92754843,"login":"taciturnaxolotl","via":[6]},{"id":3630346,"login":"raphamorim","via":[6]},{"id":42545625,"login":"maaslalani","via":[6,7]},{"id":15822994,"login":"bashbunni","via":[6]},{"id":1847365,"login":"lrstanley","via":[6]},{"id":8261498,"login":"taigrr","via":[6]},{"id":14311743,"login":"kujtimiihoxha","via":[6]},{"id":4741888,"login":"sven2718","via":[6]},{"id":29684689,"login":"plutonium-239","via":[6]},{"id":45851384,"login":"h0rv","via":[6]},{"id":1552853,"login":"tazjin","via":[6]},{"id":52664542,"login":"sukus21","via":[6]},{"id":42304551,"login":"UncleGedd","via":[6]},{"id":5196169,"login":"pachecot","via":[6]},{"id":28792194,"login":"stefanlogue","via":[6]},{"id":485867,"login":"csandeep","via":[6]},{"id":63599666,"login":"ryan-gang","via":[6]},{"id":74928,"login":"rminnich","via":[6]},{"id":79461,"login":"rzhw","via":[6]},{"id":9090290,"login":"rsteube","via":[6]},{"id":72084907,"login":"Rajvira10","via":[6]},{"id":112498654,"login":"pranavkrishnan02","via":[6]},{"id":422474,"login":"paultyng","via":[6]},{"id":59679977,"login":"lazysegtree","via":[6]},{"id":16880059,"login":"mhmd-azeez","via":[6]},{"id":15156221,"login":"mkotowski","via":[6]},{"id":216057,"login":"clipperhouse","via":[6]},{"id":2263903,"login":"kalensk","via":[6]},{"id":128751788,"login":"JeetuSK0808","via":[6]},{"id":4123047,"login":"ilyagr","via":[6]},{"id":55647468,"login":"Gaurav-Gosain","via":[6]},{"id":26842,"login":"neomantra","via":[6]},{"id":7969779,"login":"samcoe","via":[7]},{"id":1611510,"login":"williammartin","via":[7,8,9]},{"id":2089743,"login":"andyfeller","via":[7]},{"id":36728931,"login":"babakks","via":[7,9]},{"id":47394200,"login":"BagToad","via":[7,9]},{"id":5891697,"login":"jtmcg","via":[7,9]},{"id":3777574,"login":"chelnak","via":[7]},{"id":2452791,"login":"nobe4","via":[7]},{"id":1532486,"login":"heaths","via":[7]},{"id":75402236,"login":"tidy-dev","via":[7,9]},{"id":7128328,"login":"iamazeem","via":[7]},{"id":868958,"login":"sridharavinash","via":[7]},{"id":375258,"login":"itchyny","via":[7]},{"id":1149246,"login":"mntlty","via":[7]},{"id":987638,"login":"y-yagi","via":[7]},{"id":35144141,"login":"ffalor","via":[7]},{"id":41262108,"login":"benekuehn","via":[7]},{"id":80111,"login":"shawnps","via":[7]},{"id":177669517,"login":"ryux1","via":[7]},{"id":17568639,"login":"mszostok","via":[7]},{"id":374906813,"login":"stemar694","via":[7]},{"id":46775,"login":"mjpieters","via":[7]},{"id":264372,"login":"koozz","via":[7]},{"id":10181884,"login":"devonhk","via":[7]},{"id":808808,"login":"bendrucker","via":[7]},{"id":265313502,"login":"AgentSmithClaw","via":[7]},{"id":15844309,"login":"yin1999","via":[7]},{"id":66491,"login":"rogpeppe","via":[8]},{"id":3576549,"login":"mvdan","via":[8]},{"id":3374574,"login":"myitcv","via":[8]},{"id":6942,"login":"twpayne","via":[8]},{"id":142262,"login":"bitfield","via":[8]},{"id":1225294,"login":"FiloSottile","via":[8]},{"id":41730,"login":"abhinav","via":[8]},{"id":31205,"login":"dmitris","via":[8]},{"id":3111805,"login":"leitzler","via":[8]},{"id":1274764,"login":"anthonyfok","via":[8]},{"id":720787,"login":"Merovius","via":[8]},{"id":394382,"login":"bep","via":[8]},{"id":318501,"login":"cespare","via":[8]},{"id":3709715,"login":"cclauss","via":[8]},{"id":275221,"login":"kortschak","via":[8]},{"id":1408172,"login":"frankban","via":[8]},{"id":195615,"login":"jonathantorres","via":[8]},{"id":603885,"login":"lucacome","via":[8]},{"id":128020,"login":"mxey","via":[8]},{"id":150387,"login":"pjvds","via":[8]},{"id":172404,"login":"rudifa","via":[8]},{"id":12636891,"login":"smasher164","via":[8]},{"id":20628140,"login":"thepudds","via":[8]},{"id":96207520,"login":"mouismail","via":[9]},{"id":31844,"login":"abhisek","via":[9]},{"id":5103549,"login":"jamierocks","via":[9]},{"id":359154,"login":"markandrus","via":[9]},{"id":12705417,"login":"looneym","via":[9]},{"id":2379138,"login":"arcanericky","via":[9]},{"id":27806,"login":"swinton","via":[9]},{"id":43003542,"login":"vertextau","via":[9]},{"id":98482,"login":"vilmibm","via":[9]},{"id":35857179,"login":"wingkwong","via":[9]}]}
 ].map(item=>Promise.resolve(item))
-let data,examples=[],limit=20,controller,rolling,active=false
+let data,index=[],examples=[],limit=20,controller,rolling,active=false
 const standalone=location.protocol==='file:' || location.pathname.endsWith('/launch/preview.html')
 const base=standalone?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
 const url=()=>base+'?repo='+encodeURIComponent(data.repo)+(data.selected?'&format='+data.selected:'')
+const discovery=explorer({$,text,button,link,base,url,download,resolveProject,standalone})
 function modal(...nodes){
   $('body').replaceChildren(...nodes);$('dialog').showModal()
   const old=sky.paused;sky.paused=true
@@ -831,7 +1370,7 @@ function photo(p) {
   else img.addEventListener('load',paint,{once:true})
   return node
 }
-const projects=()=>[...new Set([data,...examples,...memory.values()].filter(Boolean))]
+const projects=()=>[...new Set([data,...index,...memory.values()].filter(Boolean))]
 function detail(p){
   const hd=text('div','','identity');hd.append(photo(p),link(p.login,'@'+p.login+' ↗'))
   const address=creditLink(base,projects(),p.id)
@@ -940,6 +1479,7 @@ function render(d,isResult){
   data=d;active=isResult
   $('story').hidden=isResult||standalone
   traceExample(d)
+  discovery.reset(d,index)
   sky.set(d);view('universe')
   $('home').hidden=$('start').hidden=isResult;$('result').hidden=!isResult
   $('repo').textContent=d.repo
@@ -955,23 +1495,30 @@ function render(d,isResult){
   $('person').value='';$('all').checked=false;list()
   document.title=isResult?d.repo+' • Nobody Builds Alone':'Nobody Builds Alone • Open source credits'
 }
-async function openProject(input,save=true,account=null,ecosystem='auto'){
+async function resolveProject(input,ecosystem,signal,progress){
+  const name=project(input),key=name.toLowerCase()+'|'+ecosystem
+  const sample=ecosystem==='auto' && (index.length?index:await ready).find(x=>x.repo.toLowerCase()===name.toLowerCase())
+  const d=memory.get(key) || sample || await build(name,{
+    ecosystem,progress,signal,
+    json:u=>read(u,AbortSignal.any([signal,AbortSignal.timeout(14000)])),
+    textFile:u=>read(u,AbortSignal.any([signal,AbortSignal.timeout(14000)]),true)
+  })
+  signal.throwIfAborted()
+  if(ecosystem!=='auto')d.selected=ecosystem
+  memory.set(key,d)
+  return d
+}
+async function openProject(input,save=true,account=null,ecosystem='auto',params){
   if(active && data){render(data,false)}
   controller?.abort()
   const current=controller=new AbortController()
   const message=s=>{if(!current.signal.aborted)$('message').textContent=s}
   $('go').disabled=true
   try{
-    const name=project(input),key=name.toLowerCase()+'|'+ecosystem
-    const preset=ecosystem==='auto'?presets.findIndex(r=>r.toLowerCase()===name.toLowerCase()):-1
-    const d=memory.get(key) || (preset>=0 && await snapshots[preset]) || await build(name,{
-      ecosystem,progress:message,signal:current.signal,
-      json:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)])),
-      textFile:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)]),true)
-    })
-    if(ecosystem!=='auto')d.selected=ecosystem
+    const d=await resolveProject(input,ecosystem,current.signal,message)
     if(current.signal.aborted)return
-    memory.set(key,d);message('');render(d,true)
+    message('');render(d,true)
+    if(params)discovery.route(params)
     if(save && !standalone)history.pushState(null,'',url())
     if(account){
       const person=creditAccount(d,account)
@@ -983,7 +1530,7 @@ async function openProject(input,save=true,account=null,ecosystem='auto'){
 }
 function home(){
   controller?.abort();$('go').disabled=false;$('message').textContent=''
-  if(examples.length)render(examples[0],false)
+  if(index.length)render(index[0],false)
 }
 $('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').select();$('query').focus()}
 $('search').onsubmit=e=>{e.preventDefault();openProject($('query').value,true,null,$('format').value)}
@@ -994,7 +1541,8 @@ function route(){
   const params=new URLSearchParams(location.search)
   const name=params.get('repo')
   $('format').value=formats.includes(params.get('format'))?params.get('format'):'auto'
-  if(name){$('query').value=name;openProject(name,false,params.get('account'),$('format').value)}
+  if(name){$('query').value=name;openProject(name,false,params.get('account'),$('format').value,params)}
+  else if(data)discovery.route(params)
 }
 window.onpopstate=route
 const canvas=$('sky')
@@ -1019,8 +1567,8 @@ canvas.onpointerup=e=>{
 }
 canvas.onpointercancel=()=>{sky.drag=null}
 canvas.onpointerleave=()=>{sky.hover=null;$('tip').hidden=true}
-function download(href,ext){
-  const a=document.createElement('a');a.href=href;a.download='nobody-builds-alone.'+ext;a.click()
+function download(href,ext,stem='nobody-builds-alone'){
+  const a=document.createElement('a');a.href=href;a.download=stem+'.'+ext;a.click()
 }
 function poster(){
   const out=document.createElement('canvas');out.width=1200;out.height=630
@@ -1072,8 +1620,13 @@ $('share').onclick=()=>{
   }
   modal(text('h2','Share the credits'),text('p','Choose Mosaic before sharing to save a portrait. The README badge captures today’s sample count. A live search can change over time.'),input,actions,feedback,social)
 }
-examples=(await Promise.all(snapshots)).filter(Boolean)
+const catalog=standalone?[]:fetch('data/catalog.json',{signal:AbortSignal.timeout(9000)}).then(r=>r.json()).catch(()=>[])
+const ready=Promise.all([Promise.all(snapshots),catalog]).then(([samples,extra])=>{
+  examples=samples.filter(Boolean)
+  return [...examples,...(Array.isArray(extra)?extra:[])]
+})
+index=await ready
 if(!active&&!controller)route()
-else if(active)list()
+else if(active){discovery.reset(data,index);list()}
 </script>
 </body></html>

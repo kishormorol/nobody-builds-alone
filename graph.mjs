@@ -65,9 +65,10 @@ async function pool(items, count, job) {
   }))
   return results
 }
-export async function build(input,{json=read,textFile=json===read?u=>read(u,signal,true):async()=>null,ecosystem="auto",progress=()=>{},maxSources=10,signal}={}) {
+export async function build(input,{json=read,textFile=json===read?u=>read(u,signal,true):async()=>null,ecosystem="auto",progress=()=>{},maxSources=10,signal,revision="HEAD"}={}) {
   const repo=project(input)
-  const base='https://raw.githubusercontent.com/'+repo+'/HEAD/'
+  if(revision!=='HEAD'&&!/^[a-f0-9]{40}$/i.test(revision))throw Error('Invalid revision.')
+  const base='https://raw.githubusercontent.com/'+repo+'/'+revision+'/'
   progress('Reading the public project manifest…')
   const {paths,...metadata}=await discover(base,ecosystem,json,textFile,routes)
   if(!paths.length)throw Error('No supported public runtime dependencies found.')

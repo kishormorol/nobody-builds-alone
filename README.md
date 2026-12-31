@@ -2,7 +2,9 @@
 
 # Nobody Builds Alone
 
-**Three npm dependencies led to 501 contributor accounts. Who’s behind your project?**
+**What does your project have in common with VS Code?**
+
+[Compare two repos](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&compare=microsoft%2Fvscode&via=1404810) · [Discover your impact](https://kishormorol.github.io/nobody-builds-alone/#impact) · [Try GitHub Wrapped](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress&year=2025)
 
 [**Explore a GitHub repo →**](https://kishormorol.github.io/nobody-builds-alone/) · [Follow a real connection](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343) · [Watch the 12-second demo](https://kishormorol.github.io/nobody-builds-alone/launch/)
 
@@ -17,6 +19,26 @@ I opened the [package.json for my research app](https://github.com/kishormorol/a
 **Adaptive AI Scaffold → Next.js → PostCSS → [@ai](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&account=19343)**
 
 GitHub lists that same account among contributors to another dependency, caniuse-lite. Across ten upstream repositories the sample contained 501 distinct accounts. The links show where those accounts contributed. They can’t tell us whose code shipped in my app.
+
+## Seven accounts in common
+
+I compared Adaptive AI Scaffold with VS Code. The two samples shared seven accounts even though they covered entirely different upstream repositories. One route leads to React and another to Parcel Watcher. [Inspect both paths](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&compare=microsoft%2Fvscode&via=1404810).
+
+[![A shared GitHub account connects Adaptive AI Scaffold through React and VS Code through Parcel Watcher](assets/connection.png)](https://kishormorol.github.io/nobody-builds-alone/?repo=kishormorol%2Fadaptive-ai-scaffold&compare=microsoft%2Fvscode&via=1404810)
+
+| Try it | What you get |
+| --- | --- |
+| [Small World](https://kishormorol.github.io/nobody-builds-alone/#discover) | Automatic matches against 101 indexed projects. Different upstream paths get priority. |
+| [Repo vs Repo](https://kishormorol.github.io/nobody-builds-alone/?repo=psf%2Frequests&compare=BurntSushi%2Fripgrep) | Shared IDs, overlapping repositories, source links, a PNG card and a link to your selected connection. |
+| [Discover your impact](https://kishormorol.github.io/nobody-builds-alone/?impact=1404810) | Enter your exact GitHub handle to see which indexed projects connect to your upstream work. |
+| [Open Source DNA](https://kishormorol.github.io/nobody-builds-alone/?repo=cli%2Fcli&view=dna) | Each sector represents an upstream source. Dots show accounts and rings show dependency depth. |
+| [GitHub Wrapped](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress&year=2025) | Compare sampled direct package names from public default-branch commits at the start and end of a year. Current years run through today. |
+| [Movie credits](https://kishormorol.github.io/nobody-builds-alone/?repo=expressjs%2Fexpress&view=movie) | Download a standalone scrolling credits reel. [Generate one per release](ACTION.md#attach-movie-credits-to-each-release). |
+| [Living README](ACTION.md) | Weekly widget, newly observed accounts and a Markdown summary. |
+
+The initial index contains **10,915 unique GitHub accounts across 101 public projects**. Six featured snapshots stay fixed for reproducible examples. The other [95](data/catalog.json) refresh monthly, sampling up to five upstream repositories per project. Dates are visible on individual paths. The full index is searchable in your browser. An absent match means only that this sample has no record.
+
+[See the 20-project pilot and its limits](launch/second-wave.md#validate-the-idea) · [Download launch cards and videos](https://kishormorol.github.io/nobody-builds-alone/launch/)
 
 ## Try a project
 
@@ -36,7 +58,7 @@ Pick a saved snapshot or [paste a public GitHub URL](https://kishormorol.github.
 
 The samples cover different fractions of each project. Comparing totals won’t tell you which project has the largest community.
 
-- **Find a person.** Drag the globe and pick a portrait, or select **Find my name** and search by GitHub username. The search covers the loaded project and all six saved examples, plus projects opened in this tab.
+- **Find a person.** Drag the globe and pick a portrait, or select **Find my name** and search by GitHub username. The search includes the index and projects opened in this tab. The impact card uses only indexed projects so that shared results are reproducible across browsers until the index refreshes.
 - **Share a connection.** Select **Copy credit link** to open that account’s paths directly. The link uses the public repository name and GitHub account ID. A live result can change as the project evolves.
 - **Make a portrait.** Switch to **Mosaic** and select **Share credits → Save poster**. [Show your discovery](https://github.com/kishormorol/nobody-builds-alone/discussions/1) or [download the launch videos](https://kishormorol.github.io/nobody-builds-alone/launch/).
 
@@ -44,7 +66,9 @@ The samples cover different fractions of each project. Comparing totals won’t 
 
 ## Add credits to your README
 
-**[Set up the weekly GitHub Action](ACTION.md)** to keep the sample fresh. The widget below uses a live scan of the research app and can differ from the December snapshot.
+**[Set up the weekly GitHub Action](ACTION.md)** · [Latest sample changes](assets/changes.md) · [Watch the credits reel](https://kishormorol.github.io/nobody-builds-alone/assets/roll.html)
+
+Use the optional history mode to keep the sample fresh. The widget below uses a live scan of the research app and can differ from the December snapshot.
 
 Choose **Share credits → Save animated widget**, put `nobody-builds-alone.svg` beside your README and paste the generated Markdown. The SVG is self-contained. Generate it again to update the count.
 
@@ -89,6 +113,8 @@ Use Node 22+ for the checks and to regenerate the single-file preview. The websi
 node --test tests/*.test.mjs
 node scripts/preview.mjs
 ```
+
+Use an authenticated GitHub CLI for the maintenance scripts. Run `node scripts/catalog.mjs --refresh` to rescan the current 95 projects, or omit the flag to rebuild from the candidate list. The refresh keeps dated samples for individual failures and stops on rate limits or excessive failures. Run `node scripts/catalog.mjs --pilot` to repeat the separate coverage check. Scheduled commits request a [Pages rebuild](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build).
 
 To refresh the saved samples intentionally, run `node scripts/snapshot.mjs` with the authenticated GitHub CLI. Review any changes to paths and counts, then update the example checks, preview, widget and graphics together.
 

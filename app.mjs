@@ -1,3 +1,4 @@
+import {explorer} from './explore.mjs'
 import {creditCard,recordReveal,videoType} from './export.mjs'
 import {formats} from './readers.mjs'
 import {widget} from './widget.mjs'
@@ -10,10 +11,11 @@ function link(path,title=path){
 }
 function button(s,fn,cls='outline'){const b=text('button',s,cls);b.onclick=fn;return b}
 const sky=new Sky($('sky')),memory=new Map(), snapshots=presets.map((_,i)=>fetch('data/'+i+'.json').then(r=>r.json()).catch(()=>null))
-let data,examples=[],limit=20,controller,rolling,active=false
+let data,index=[],examples=[],limit=20,controller,rolling,active=false
 const standalone=location.protocol==='file:' || location.pathname.endsWith('/launch/preview.html')
 const base=standalone?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
 const url=()=>base+'?repo='+encodeURIComponent(data.repo)+(data.selected?'&format='+data.selected:'')
+const discovery=explorer({$,text,button,link,base,url,download,resolveProject,standalone})
 function modal(...nodes){
   $('body').replaceChildren(...nodes);$('dialog').showModal()
   const old=sky.paused;sky.paused=true
@@ -55,7 +57,7 @@ function photo(p) {
   else img.addEventListener('load',paint,{once:true})
   return node
 }
-const projects=()=>[...new Set([data,...examples,...memory.values()].filter(Boolean))]
+const projects=()=>[...new Set([data,...index,...memory.values()].filter(Boolean))]
 function detail(p){
   const hd=text('div','','identity');hd.append(photo(p),link(p.login,'@'+p.login+' ↗'))
   const address=creditLink(base,projects(),p.id)
@@ -164,6 +166,7 @@ function render(d,isResult){
   data=d;active=isResult
   $('story').hidden=isResult||standalone
   traceExample(d)
+  discovery.reset(d,index)
   sky.set(d);view('universe')
   $('home').hidden=$('start').hidden=isResult;$('result').hidden=!isResult
   $('repo').textContent=d.repo
@@ -179,23 +182,30 @@ function render(d,isResult){
   $('person').value='';$('all').checked=false;list()
   document.title=isResult?d.repo+' • Nobody Builds Alone':'Nobody Builds Alone • Open source credits'
 }
-async function openProject(input,save=true,account=null,ecosystem='auto'){
+async function resolveProject(input,ecosystem,signal,progress){
+  const name=project(input),key=name.toLowerCase()+'|'+ecosystem
+  const sample=ecosystem==='auto' && (index.length?index:await ready).find(x=>x.repo.toLowerCase()===name.toLowerCase())
+  const d=memory.get(key) || sample || await build(name,{
+    ecosystem,progress,signal,
+    json:u=>read(u,AbortSignal.any([signal,AbortSignal.timeout(14000)])),
+    textFile:u=>read(u,AbortSignal.any([signal,AbortSignal.timeout(14000)]),true)
+  })
+  signal.throwIfAborted()
+  if(ecosystem!=='auto')d.selected=ecosystem
+  memory.set(key,d)
+  return d
+}
+async function openProject(input,save=true,account=null,ecosystem='auto',params){
   if(active && data){render(data,false)}
   controller?.abort()
   const current=controller=new AbortController()
   const message=s=>{if(!current.signal.aborted)$('message').textContent=s}
   $('go').disabled=true
   try{
-    const name=project(input),key=name.toLowerCase()+'|'+ecosystem
-    const preset=ecosystem==='auto'?presets.findIndex(r=>r.toLowerCase()===name.toLowerCase()):-1
-    const d=memory.get(key) || (preset>=0 && await snapshots[preset]) || await build(name,{
-      ecosystem,progress:message,signal:current.signal,
-      json:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)])),
-      textFile:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)]),true)
-    })
-    if(ecosystem!=='auto')d.selected=ecosystem
+    const d=await resolveProject(input,ecosystem,current.signal,message)
     if(current.signal.aborted)return
-    memory.set(key,d);message('');render(d,true)
+    message('');render(d,true)
+    if(params)discovery.route(params)
     if(save && !standalone)history.pushState(null,'',url())
     if(account){
       const person=creditAccount(d,account)
@@ -207,7 +217,7 @@ async function openProject(input,save=true,account=null,ecosystem='auto'){
 }
 function home(){
   controller?.abort();$('go').disabled=false;$('message').textContent=''
-  if(examples.length)render(examples[0],false)
+  if(index.length)render(index[0],false)
 }
 $('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').select();$('query').focus()}
 $('search').onsubmit=e=>{e.preventDefault();openProject($('query').value,true,null,$('format').value)}
@@ -218,7 +228,8 @@ function route(){
   const params=new URLSearchParams(location.search)
   const name=params.get('repo')
   $('format').value=formats.includes(params.get('format'))?params.get('format'):'auto'
-  if(name){$('query').value=name;openProject(name,false,params.get('account'),$('format').value)}
+  if(name){$('query').value=name;openProject(name,false,params.get('account'),$('format').value,params)}
+  else if(data)discovery.route(params)
 }
 window.onpopstate=route
 const canvas=$('sky')
@@ -243,8 +254,8 @@ canvas.onpointerup=e=>{
 }
 canvas.onpointercancel=()=>{sky.drag=null}
 canvas.onpointerleave=()=>{sky.hover=null;$('tip').hidden=true}
-function download(href,ext){
-  const a=document.createElement('a');a.href=href;a.download='nobody-builds-alone.'+ext;a.click()
+function download(href,ext,stem='nobody-builds-alone'){
+  const a=document.createElement('a');a.href=href;a.download=stem+'.'+ext;a.click()
 }
 function poster(){
   const out=document.createElement('canvas');out.width=1200;out.height=630
@@ -296,6 +307,11 @@ $('share').onclick=()=>{
   }
   modal(text('h2','Share the credits'),text('p','Choose Mosaic before sharing to save a portrait. The README badge captures today’s sample count. A live search can change over time.'),input,actions,feedback,social)
 }
-examples=(await Promise.all(snapshots)).filter(Boolean)
+const catalog=standalone?[]:fetch('data/catalog.json',{signal:AbortSignal.timeout(9000)}).then(r=>r.json()).catch(()=>[])
+const ready=Promise.all([Promise.all(snapshots),catalog]).then(([samples,extra])=>{
+  examples=samples.filter(Boolean)
+  return [...examples,...(Array.isArray(extra)?extra:[])]
+})
+index=await ready
 if(!active&&!controller)route()
-else if(active)list()
+else if(active){discovery.reset(data,index);list()}

@@ -9,6 +9,18 @@ inputs:
     description: Choose auto, javascript, python, rust or go
     required: false
     default: auto
+  history:
+    description: Write a JSON baseline and Markdown changes beside the SVG
+    required: false
+    default: 'false'
+  release:
+    description: Optional release label for a standalone HTML credits roll
+    required: false
+    default: ''
+  revision:
+    description: Optional full commit SHA for the root manifest and lockfile
+    required: false
+    default: ''
 outputs:
   accounts:
     description: Number of unique sampled accounts
@@ -21,6 +33,9 @@ runs:
       env:
         CREDIT_REPO: ${{ inputs.repository }}
         CREDIT_FORMAT: ${{ inputs.ecosystem }}
+        CREDIT_HISTORY: ${{ inputs.history }}
+        CREDIT_RELEASE: ${{ inputs.release }}
+        CREDIT_REVISION: ${{ inputs.revision }}
         GH_TOKEN: ${{ github.token }}
       run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"
 branding:

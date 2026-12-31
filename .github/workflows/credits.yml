@@ -5,6 +5,7 @@ on:
     - cron: '21 11 * * 1'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: refresh-example-credits
 jobs:
@@ -17,15 +18,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Read the previous sample
+        run: |
+          if [ -f assets/credits.json ]; then cp assets/credits.json nobody-builds-alone.json; fi
       - uses: ./
         with:
           repository: kishormorol/adaptive-ai-scaffold
+          history: 'true'
+          release: Weekly showcase
       - name: Update only the live sample
         run: |
           mv nobody-builds-alone.svg assets/latest.svg
-          git add -- assets/latest.svg
+          mv nobody-builds-alone.json assets/credits.json
+          mv nobody-builds-alone.md assets/changes.md
+          mv nobody-builds-alone.html assets/roll.html
+          git add -- assets/latest.svg assets/credits.json assets/changes.md assets/roll.html
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh live dependency credits' -- assets/latest.svg
+          git commit -m 'Refresh live dependency credits' -- assets/latest.svg assets/credits.json assets/changes.md assets/roll.html
           git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

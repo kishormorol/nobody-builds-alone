@@ -1,6 +1,6 @@
 # Launch kit
 
-[90-day calendar](campaign.md) · [Import dates](https://kishormorol.github.io/nobody-builds-alone/launch/campaign.ics) · [Technical article and gallery](stories.md)
+[Second launch and coverage check](second-wave.md) · [90-day calendar](campaign.md) · [Import dates](https://kishormorol.github.io/nobody-builds-alone/launch/campaign.ics) · [Technical article and gallery](stories.md)
 
 | Asset | Where to use it |
 | --- | --- |

@@ -32,7 +32,7 @@ figure{margin:0;min-width:0}figcaption{font-size:14px;color:var(--dim);margin-to
 <h1>Three packages.<br><em>501 accounts.</em></h1>
 <p>One small app listed three dependencies. Following those packages led to 501 distinct contributor accounts in a sample of ten upstream repositories.</p>
 <div class="actions"><a class="primary" href="../">Explore your repo →</a><a class="outline" href="https://github.com/kishormorol/nobody-builds-alone/discussions/1">Share a discovery ↗</a></div>
-<div class="actions"><label class="label" for="captionText">Share a caption</label><button id="english" aria-pressed="true">English</button><button id="bangla" lang="bn" aria-pressed="false">বাংলা</button></div>
+<div class="actions"><label class="label" for="captionText">Share a caption</label><button id="comparison" aria-pressed="false">Small World</button><button id="english" aria-pressed="true">English</button><button id="bangla" lang="bn" aria-pressed="false">বাংলা</button></div>
 <textarea id="captionText" rows="6" spellcheck="false"></textarea>
 <div class="actions" id="share-links"><button id="copy" class="outline">Copy caption</button><a id="bluesky" target="_blank" rel="noopener">Bluesky ↗</a><a id="x" target="_blank" rel="noopener">X ↗</a><a id="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a><a id="facebook" target="_blank" rel="noopener">Facebook ↗</a></div>
 <small id="status" role="status"></small>
@@ -41,13 +41,16 @@ figure{margin:0;min-width:0}figcaption{font-size:14px;color:var(--dim);margin-to
 <video muted playsinline controls preload="metadata" poster="../assets/social.png" aria-label="Silent animation of one avatar becoming an orbit of portraits, then a mosaic" src="reveal.mp4"></video>
 <figcaption>One GitHub avatar expands into an orbit of contributors. Their portraits form a mosaic of the original avatar. Accounts reflect repository history and can include automation.</figcaption>
 <div class="actions"><a class="outline" download href="reveal.mp4">↓ Square MP4</a><a class="outline" download href="vertical.mp4">↓ Vertical MP4</a><a class="outline" download href="../assets/reveal.gif">↓ GIF</a><a class="outline" download href="../assets/social.png">↓ Poster</a><a class="outline" download href="express.mp4">↓ Express clip</a><a class="outline" download href="../assets/credit-example.png">↓ Sample card</a></div>
+<div class="actions"><a class="outline" download href="../assets/connection.png">↓ VS Code comparison</a><a class="outline" download href="../assets/impact.png">↓ Impact card</a><a class="outline" href="../?repo=expressjs%2Fexpress&amp;view=dna">Create DNA ↗</a></div>
 </figure>
 </main>
 <footer><a href="../">Try the demo</a><a href="https://github.com/kishormorol/nobody-builds-alone#what-counts">How we count contributors ↗</a></footer>
 <script>
 const el=id=>document.getElementById(id)
 const site='https://kishormorol.github.io/nobody-builds-alone/'
+const compareURL=site+'?repo=kishormorol%2Fadaptive-ai-scaffold&compare=microsoft%2Fvscode&via=1404810'
 const captions={
+  comparison:'What does a research app share with VS Code? Seven GitHub accounts appear in both upstream samples. Trace one path through React and Parcel Watcher, then try your own project.',
   english:'Three dependencies. A sample of 501 contributor accounts across ten upstream repos. Nobody Builds Alone turns those connections into a portrait. Who’s behind your software?',
   bangla:'মাত্র তিনটি প্যাকেজ থেকে খুঁজে পাওয়া ১০টি ওপেন সোর্স রিপোজিটরির নমুনায় ৫০১টি কন্ট্রিবিউটর অ্যাকাউন্ট। আপনার প্রজেক্টের পেছনে কারা আছেন? দেখে নিন Nobody Builds Alone দিয়ে।'
 }
@@ -60,9 +63,13 @@ function links(){
 function language(lang){
   for(const k of Object.keys(captions))el(k).setAttribute('aria-pressed',String(k===lang))
   el('captionText').lang=lang==='bangla'?'bn':'en'
-  el('captionText').value=captions[lang]+'\n\n'+site
+  const href=lang==='comparison'?compareURL:site
+  el('linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(href)
+  el('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(href)
+  el('captionText').value=captions[lang]+'\n\n'+href
   links()
 }
+el('comparison').onclick=()=>language('comparison')
 el('english').onclick=()=>language('english')
 el('bangla').onclick=()=>language('bangla')
 el('captionText').oninput=links
