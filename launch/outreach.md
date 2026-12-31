@@ -46,7 +46,7 @@ https://kishormorol.github.io/nobody-builds-alone/
 
 **Cover** — One listed contributor. Who else helped?
 
-**Caption** — Three dependencies led to a sample of 501 GitHub accounts. Paste your npm project into Nobody Builds Alone to see the connections. #OpenSource #GitHub #JavaScript
+**Caption** — Three dependencies led to a sample of 501 GitHub accounts. Paste your public project into Nobody Builds Alone to see the connections. #OpenSource #GitHub #JavaScript
 
 **Voiceover** — “GitHub showed one contributor on my app. I followed three dependencies, sampled ten upstream repositories, and found 501 accounts. This is what their credits look like.”
 
@@ -54,7 +54,7 @@ https://kishormorol.github.io/nobody-builds-alone/
 
 **Tagline** — Turn your open-source dependencies into a portrait.
 
-**Description** — Explore the contributor accounts behind a public npm project. Spin a 3D map, follow a dependency path, or make a mosaic and animated README widget. Free, open source, no login.
+**Description** — Explore the contributor accounts behind a public JavaScript, Python, Rust or Go project. Spin a 3D map, follow a dependency path, or make a mosaic and animated README widget. Free, open source, no login.
 
 ## Newsletter submission draft
 

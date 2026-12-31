@@ -1,5 +1,7 @@
 # Launch kit
 
+[90-day calendar](campaign.md) · [Import dates](https://kishormorol.github.io/nobody-builds-alone/launch/campaign.ics) · [Technical article and gallery](stories.md)
+
 | Asset | Where to use it |
 | --- | --- |
 | [12-second demo](reveal.mp4) | Square 1080p video for X, Bluesky and LinkedIn |

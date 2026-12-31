@@ -1,0 +1,490 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nobody Builds Alone//Campaign//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Nobody Builds Alone
+BEGIN:VEVENT
+UID:0cb5457f-5d34-5196-a4c9-e2f27f3a1bb2@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Nobody Builds Alone - Baseline
+DESCRIPTION:Record traffic\, stars\, forks and independent embeds. Check
+  the six profile pins before changing anything.\nhttps://github.com/kish
+ ormorol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8ef22e9b-101f-5d50-a3b2-0936f066a99e@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Nobody Builds Alone - Demo rehearsal
+DESCRIPTION:Open a saved example on a phone. Rehearse following a path an
+ d saving a card.\nhttps://github.com/kishormorol/nobody-builds-alone/blo
+ b/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4b8efd2d-a799-5b19-8b2b-95b72dd1dcc7@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Nobody Builds Alone - Launch review
+DESCRIPTION:Check the social thumbnail and recording. Invite feedback onl
+ y from people who opted in.\nhttps://github.com/kishormorol/nobody-build
+ s-alone/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/launch/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0efe2718-7926-50b7-9c53-75200e06bc21@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Nobody Builds Alone - LinkedIn launch
+DESCRIPTION:Upload the square clip. Tell the story behind the dependency
+  path. Use one link and answer questions personally.\nhttps://github.com
+ /kishormorol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://www.linkedin.com/feed/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:9ecb5912-db7a-5934-9ca5-613966f3cdfb@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Nobody Builds Alone - X and Bluesky
+DESCRIPTION:Lead with the reveal on one platform. Use a different project
+  and a credit card on the other.\nhttps://github.com/kishormorol/nobody-
+ builds-alone/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/launch/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a866c953-ab3e-5ac2-a922-0afecf27fc50@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Nobody Builds Alone - Changelog News
+DESCRIPTION:Submit one developer-tool story if eligible. Include the demo
+  and the sampling limit.\nhttps://github.com/kishormorol/nobody-builds-a
+ lone/blob/main/launch/campaign.md
+URL:https://changelog.com/news/submit
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8abeca28-6684-5b9d-b7a1-8258d755a200@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Nobody Builds Alone - JavaScript Weekly
+DESCRIPTION:Review the prepared editorial pitch. Confirm sender\, then su
+ bmit once. Check sent mail first.\nhttps://github.com/kishormorol/nobody
+ -builds-alone/blob/main/launch/campaign.md
+URL:https://cooperpress.com/contact/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2130cffe-5acf-587f-9c06-97fc13efcead@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Nobody Builds Alone - Bangla community
+DESCRIPTION:Publish the Bangla caption on your profile. Offer a short dem
+ o through the Dhaka GitHub organizers.\nhttps://github.com/kishormorol/n
+ obody-builds-alone/blob/main/launch/campaign.md
+URL:https://www.meetup.com/dhaka-github-user-group/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ddc29a1f-99b2-5455-aca1-9ac71eb0bb6f@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Nobody Builds Alone - Showoff Saturday
+DESCRIPTION:Check the rules and your participation. Write your own origin
+ al technical question if eligible. No AI-generated text.\nhttps://github
+ .com/kishormorol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://www.reddit.com/r/webdev/wiki/rules/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0db962ce-df38-534f-8089-c7607a6867b7@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Nobody Builds Alone - Week one review
+DESCRIPTION:Compare changes with launch dates. Reproduce one reported gap
+  or verify another project.\nhttps://github.com/kishormorol/nobody-build
+ s-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5c251e37-9072-5668-9642-84ad9c6c28d6@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Nobody Builds Alone - DEV walkthrough
+DESCRIPTION:Publish a useful tutorial with a reproducible traversal test
+  and disclose AI assistance where required.\nhttps://github.com/kishormo
+ rol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://dev.to/new
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:151793b9-2415-540e-be91-6bf4220a5214@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Nobody Builds Alone - YouTube Shorts
+DESCRIPTION:Use the vertical cut. Demonstrate how to click through a port
+ rait.\nhttps://github.com/kishormorol/nobody-builds-alone/blob/main/laun
+ ch/campaign.md
+URL:https://studio.youtube.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d7415fc1-7413-529f-8ebc-4b989e78718d@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Nobody Builds Alone - GitHub directory
+DESCRIPTION:Check duplicates and fit. Propose one widget with a working e
+ xample following the directory guidelines.\nhttps://github.com/kishormor
+ ol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/rzashakeri/beautify-github-profile/blob/master/CON
+ TRIBUTING.md
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:52226982-80ea-5595-a8d7-c053c203784d@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Nobody Builds Alone - Instagram Reels
+DESCRIPTION:Show a second project or a Bangla narration. Use the vertical
+  export.\nhttps://github.com/kishormorol/nobody-builds-alone/blob/main/l
+ aunch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/launch/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:02dd757c-85ff-5c78-a0b9-1755780ebc39@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Nobody Builds Alone - TikTok
+DESCRIPTION:Demonstrate a credit path from a viewer-requested public proj
+ ect or the Requests example.\nhttps://github.com/kishormorol/nobody-buil
+ ds-alone/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/launch/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fbd9a73d-41c6-53b3-94c5-f3bca1091cba@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Nobody Builds Alone - Community discussion
+DESCRIPTION:Check community rules. Ask for a concrete edge case only in a
+ n allowed showcase area.\nhttps://github.com/kishormorol/nobody-builds-a
+ lone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/discussions/1
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dfda331b-b6a6-5c1b-90a3-72b0fc3dfe08@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Nobody Builds Alone - Public changelog
+DESCRIPTION:Share a verified discovery. Attribute other people only with
+  permission.\nhttps://github.com/kishormorol/nobody-builds-alone/blob/ma
+ in/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/discussions/1
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d7a8bf0a-a510-548b-8ea8-e19aa91c40cb@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Nobody Builds Alone - Product iteration
+DESCRIPTION:Select an actionable report. Add a failing test and verify th
+ e fix before releasing it.\nhttps://github.com/kishormorol/nobody-builds
+ -alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/issues
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ec9c5a0b-6599-519f-9228-85fc0594e79c@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Nobody Builds Alone - Show HN eligibility
+DESCRIPTION:Only proceed with substantial personal work and time to engag
+ e. Write all text yourself. No generated copy or requested votes.\nhttps
+ ://github.com/kishormorol/nobody-builds-alone/blob/main/launch/campaign.
+ md
+URL:https://news.ycombinator.com/showhn.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0f5a5523-7945-597b-82de-6e32362d6286@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Nobody Builds Alone - Console submission
+DESCRIPTION:Review fit and the prepared message. Confirm sender and check
+  prior submissions before sending once.\nhttps://github.com/kishormorol/
+ nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://console.dev/selection-criteria
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4e28204d-eb3b-5a96-98b3-9ad5293e050e@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Nobody Builds Alone - Medium
+DESCRIPTION:Write a hands-on account about decisions and limitations rath
+ er than reposting the tutorial.\nhttps://github.com/kishormorol/nobody-b
+ uilds-alone/blob/main/launch/campaign.md
+URL:https://medium.com/new-story
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:65a1b07c-b7fb-5ec4-9ec4-0d6ca9a1fa44@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Nobody Builds Alone - Project comparison
+DESCRIPTION:Compare dependency paths in Requests\, Express and GitHub CLI
+ . Avoid ranking by sample size.\nhttps://github.com/kishormorol/nobody-b
+ uilds-alone/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:18d28e57-bb25-52c9-b80a-93ca8429e07a@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Nobody Builds Alone - Community showcase
+DESCRIPTION:Feature an independently embedded widget with permission or d
+ emonstrate the hosted example.\nhttps://github.com/kishormorol/nobody-bu
+ ilds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/blob/main/ACTION.m
+ d
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fd5af57d-5ffa-5ab1-bc0f-632a6124e41e@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Nobody Builds Alone - Product Hunt readiness
+DESCRIPTION:Check product eligibility\, prepare three screenshots and a s
+ hort walkthrough\, and decide whether to launch.\nhttps://github.com/kis
+ hormorol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://www.producthunt.com/launch
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:40b2e2a1-9a68-559a-b828-fca6952504e1@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Nobody Builds Alone - Product Hunt gallery
+DESCRIPTION:Check screenshots\, accessibility\, links\, attribution and m
+ aker availability.\nhttps://github.com/kishormorol/nobody-builds-alone/b
+ lob/main/launch/campaign.md
+URL:https://www.producthunt.com/launch
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:17c5f00e-6e37-5bdc-8d8e-d23281fc1992@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Nobody Builds Alone - Conditional Product Hunt launch
+DESCRIPTION:Launch only if ready. Ask for genuine feedback without incent
+ ivizing votes.\nhttps://github.com/kishormorol/nobody-builds-alone/blob/
+ main/launch/campaign.md
+URL:https://www.producthunt.com/launch
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:76bf513a-96ff-5061-824b-4f2800b8e8f5@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Nobody Builds Alone - Hashnode architecture
+DESCRIPTION:Explain the no-server browser design and how the Action diffe
+ rs. Include a minimal fixture.\nhttps://github.com/kishormorol/nobody-bu
+ ilds-alone/blob/main/launch/campaign.md
+URL:https://hashnode.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cc43a8b2-bb96-5b5e-85fb-3fda32720b3c@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Nobody Builds Alone - Second clip
+DESCRIPTION:Use a new personalized reveal or contributor card. Test a dif
+ ferent opening frame.\nhttps://github.com/kishormorol/nobody-builds-alon
+ e/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5ff875bc-70d2-5acf-b7de-0e98b7f9781f@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Nobody Builds Alone - Widget adoption
+DESCRIPTION:Check public README installations\, deduplicate forks and ver
+ ify each result.\nhttps://github.com/kishormorol/nobody-builds-alone/blo
+ b/main/launch/campaign.md
+URL:https://github.com/search?q=%22nobody-builds-alone.svg%22+path%3AREAD
+ ME.md&type=code
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:51842090-680b-538b-863d-d59f055ed2ce@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Nobody Builds Alone - January report
+DESCRIPTION:Summarize verified feedback\, distribution and adoption. Docu
+ ment the limits of each metric.\nhttps://github.com/kishormorol/nobody-b
+ uilds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e2b08030-ea0a-5766-96b7-32e8242376b1@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Nobody Builds Alone - February decisions
+DESCRIPTION:Select two channels with real responses and one recurring pro
+ duct problem.\nhttps://github.com/kishormorol/nobody-builds-alone/blob/m
+ ain/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c922086e-323b-5cc4-9850-65450f97420d@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Nobody Builds Alone - Measure repeat use
+DESCRIPTION:Review referral and embed evidence. Publish one original less
+ on on Indie Hackers if relevant and allowed.\nhttps://github.com/kishorm
+ orol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://www.indiehackers.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:408fedca-6a8c-5765-a73a-472b9d819b7f@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Nobody Builds Alone - Maintainer feedback
+DESCRIPTION:Resolve a real attribution edge case. Offer the corrected exa
+ mple on Mastodon if appropriate.\nhttps://github.com/kishormorol/nobody-
+ builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/issues
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:78bddbd7-cc0b-510f-9ba3-1dfc15b02848@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Nobody Builds Alone - Second language campaign
+DESCRIPTION:Compare two languages using one trace each. Ask permission be
+ fore sharing in a Discord community or Facebook group.\nhttps://github.c
+ om/kishormorol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2422bfb4-5d52-5a85-ab99-0b0791e16fe8@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Nobody Builds Alone - February report
+DESCRIPTION:Capture the 14-day traffic window and cumulative star and emb
+ ed changes. Keep the most effective channel.\nhttps://github.com/kishorm
+ orol/nobody-builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:860cc97b-fb36-5418-99f2-ec50d3f9a8b4@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Nobody Builds Alone - Day 66 review
+DESCRIPTION:Follow up on repeat use. Check whether a verified maintainer
+  story warrants a second article.\nhttps://github.com/kishormorol/nobody
+ -builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/discussions/1
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a5cf2f73-f761-5f32-92eb-9387a93b1865@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Nobody Builds Alone - Credit accuracy audit
+DESCRIPTION:Verify sample links and refresh stale records. Test search an
+ d exports on a phone.\nhttps://github.com/kishormorol/nobody-builds-alon
+ e/blob/main/launch/campaign.md
+URL:https://kishormorol.github.io/nobody-builds-alone/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:55295519-837e-56a8-9eca-f34f7315d017@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Nobody Builds Alone - Community release
+DESCRIPTION:Ship improvements supported by real feedback. Offer a concise
+  contributor walkthrough.\nhttps://github.com/kishormorol/nobody-builds-
+ alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/issues
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:697c99f0-8bbd-5606-be5f-ece5cfe39f4d@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Nobody Builds Alone - Campaign recap
+DESCRIPTION:Review clips and independent installations. Capture final-wee
+ k traffic before it rolls off.\nhttps://github.com/kishormorol/nobody-bu
+ ilds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:93ebf0f7-46f5-5cdd-9603-dec30193fbd7@nobody-builds-alone
+DTSTAMP:20261231T060000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Nobody Builds Alone - 90-day report
+DESCRIPTION:Record actual results\, compare them to the 10k goal\, and ch
+ oose to continue\, adjust or stop.\nhttps://github.com/kishormorol/nobod
+ y-builds-alone/blob/main/launch/campaign.md
+URL:https://github.com/kishormorol/nobody-builds-alone/graphs/traffic
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
