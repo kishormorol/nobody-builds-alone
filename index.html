@@ -18,7 +18,7 @@
 <div id="home">
 <div class="eyebrow"><i></i> Open source credits</div>
 <h1>Nobody<br>builds <em>alone.</em></h1>
-<p>Paste a public GitHub repo to meet the contributors behind its npm dependencies. Pick a face to trace the connection.</p>
+<p>Paste a public GitHub repo to meet the contributors behind its dependencies. Pick a face to trace the connection.</p>
 </div>
 <div id="result" hidden>
 <button class="back" id="back">← Another project</button>
@@ -34,8 +34,8 @@
 <button class="primary" id="go">Explore <b>→</b></button>
 </form>
 <div id="message" role="status"></div>
-<div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button></div>
-<small>Requires a root package.json · No sign-in</small>
+<div class="examples">Try <button data-demo="2">VS Code</button><button data-demo="1">Express</button><button data-demo="0">AI Scaffold</button><button data-demo="3">Requests</button><button data-demo="4">ripgrep</button><button data-demo="5">GitHub CLI</button></div>
+<div class="formats"><label for="format">Root manifest</label><select id="format"><option value="auto">Auto-detect</option><option value="javascript">npm / pnpm / Yarn</option><option value="python">Python</option><option value="rust">Rust</option><option value="go">Go</option></select><small>No sign-in</small></div>
 </div>
 <button class="story" id="story" hidden>
 <span class="play" aria-hidden="true">▶</span>
@@ -58,20 +58,21 @@
 <section id="people">
 <div class="eyebrow"><i></i> Trace a connection</div>
 <h2>Who’s in the credits?</h2>
-<p>Search this project or include all three saved examples. Select an account to copy a link to its credits.</p>
-<div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Include all examples</label></div>
+<p>Search this project or include the saved examples and other projects you’ve opened. Select an account to copy a link to its credits.</p>
+<div class="filter"><input id="person" aria-label="Find GitHub username" placeholder="Search by GitHub username" type="search" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="all"> Search all loaded projects</label></div>
 <div class="matches" id="matches" role="status"></div><div id="list"></div><button id="more" class="outline">Load more</button>
 <details><summary>Coverage and source repositories</summary><p id="coverage"></p><div id="sources"></div></details>
 </section>
 </main>
-<footer><span>Built by <a href="https://github.com/kishormorol">Kishor Morol</a> and the open-source community.</span><a href="https://kishormorol.github.io/nobody-builds-alone/launch/">Share the video ↗</a><a href="https://github.com/kishormorol/nobody-builds-alone/discussions/1">Show your mosaic ↗</a></footer>
+<footer><a href="https://github.com/kishormorol/nobody-builds-alone/blob/main/ACTION.md">GitHub Action ↗</a><span>Built by <a href="https://github.com/kishormorol">Kishor Morol</a> and the open-source community.</span><a href="https://kishormorol.github.io/nobody-builds-alone/launch/">Share the video ↗</a><a href="https://github.com/kishormorol/nobody-builds-alone/discussions/1">Show your mosaic ↗</a></footer>
 <dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
 <template id="about">
 <h2>How it works</h2>
-<p>We read a public repository’s root package.json and, where available, its npm lockfile. We follow up to four levels of runtime dependencies and check up to 32 distinct package names against the npm registry. Without a locked or exact version, we look up the latest package metadata.</p>
+<p>Auto-detection checks public root manifests in order: package.json, pyproject.toml, requirements.txt, Cargo.toml and go.mod. Select a format to override it. Saved examples open instantly on Auto. Choosing a format fetches live data.</p>
+<p>We check up to 32 names (ten for Rust) and follow up to four levels with supported npm, pnpm or Yarn lockfiles. Without resolved versions we use current npm metadata. Python and Rust use direct package names and current registry links. Go uses direct github.com modules. Local dependencies, workspaces and private sources may be missing.</p>
 <p>For up to ten linked GitHub repositories we sample the first 100 contributor records each, exclude GitHub bot types and some bot names, and deduplicate by account ID. Automation can still appear. Photos are representative. Dots and initials stand in for unloaded portraits.</p>
 <p>These connections show contributions to upstream repositories across their history. They don’t establish authorship of code in a particular release. Private projects, inaccessible sources, unlinked commits and non-code contributions may be missing.</p>
-<p>Search runs in your browser. GitHub receives repository and avatar requests. npm receives package names and versions. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
+<p>Search runs in your browser. GitHub receives repository and avatar requests. npm, PyPI or crates.io receive package queries for their ecosystems. Shared links contain the public project name. We use no cookies or tracking scripts.</p>
 </template>
 <script type="module" src="app.mjs"></script>
 </body></html>

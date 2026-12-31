@@ -1,0 +1,28 @@
+name: Nobody Builds Alone
+description: Generate an animated SVG of sampled upstream contributor accounts from a public GitHub project
+inputs:
+  repository:
+    description: Public owner/repo to scan
+    required: false
+    default: ${{ github.repository }}
+  ecosystem:
+    description: Choose auto, javascript, python, rust or go
+    required: false
+    default: auto
+outputs:
+  accounts:
+    description: Number of unique sampled accounts
+    value: ${{ steps.render.outputs.accounts }}
+runs:
+  using: composite
+  steps:
+    - id: render
+      shell: bash
+      env:
+        CREDIT_REPO: ${{ inputs.repository }}
+        CREDIT_FORMAT: ${{ inputs.ecosystem }}
+        GH_TOKEN: ${{ github.token }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"
+branding:
+  icon: users
+  color: orange

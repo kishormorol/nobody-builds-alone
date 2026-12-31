@@ -8,7 +8,7 @@ async function json(url) {
   return cache.get(url)
 }
 for (const [i,repo] of presets.entries()) {
-  const d=await build(repo,{json,progress:console.log})
+  const d=await build(repo,{json,textFile:u=>read(u,undefined,true),progress:console.log})
   console.log(repo,d.people.length,d.groups.map(g=>g.slug))
   await writeFile(new URL('../data/'+i+'.json',import.meta.url),JSON.stringify(d)+'\n')
 }

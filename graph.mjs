@@ -1,4 +1,5 @@
-export const presets = ['kishormorol/adaptive-ai-scaffold','expressjs/express','microsoft/vscode']
+import {discover,upstream} from './readers.mjs'
+export const presets = ['kishormorol/adaptive-ai-scaffold','expressjs/express','microsoft/vscode','psf/requests','BurntSushi/ripgrep','cli/cli']
 const valid = /^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/i
 export function project(input) {
   const name = input.trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\/$/,'').replace(/\.git$/i,'')
@@ -47,11 +48,14 @@ export function combine(groups) {
   })
   return [...map.values()]
 }
-export async function read(url,signal) {
+export async function read(url,signal,plain=false) {
   const res=await fetch(url,{signal:signal??AbortSignal.timeout(15000),credentials:'omit',referrerPolicy:'no-referrer'})
   if(!res.ok) throw Object.assign(Error('Request failed ('+res.status+')'),{status:res.status})
   if(Number(res.headers.get('content-length'))>8000000) throw Error('File too large')
-  return res.json()
+  if(!plain)return res.json()
+  const raw=await res.text()
+  if(raw.length>2500000)throw Error('Manifest too large')
+  return raw
 }
 async function pool(items, count, job) {
   let next=0
@@ -61,23 +65,20 @@ async function pool(items, count, job) {
   }))
   return results
 }
-export async function build(input,{json=read,progress=()=>{},maxSources=10,signal}={}) {
+export async function build(input,{json=read,textFile=json===read?u=>read(u,signal,true):async()=>null,ecosystem="auto",progress=()=>{},maxSources=10,signal}={}) {
   const repo=project(input)
   const base='https://raw.githubusercontent.com/'+repo+'/HEAD/'
   progress('Reading the public project manifest…')
-  const [manifest,lock]=await Promise.all(['package.json','package-lock.json'].map(async path=>{
-    try {return await json(base+path)} catch { return null }
-  }))
-  if(!manifest) throw Error('Could not read a public package.json at the repository root. Check the name and connection, or try an example.')
-  const paths=routes(manifest,lock)
-  if(!paths.length) throw Error('No supported runtime npm dependencies in this root package.json. Try a project with dependencies.')
-  progress('Tracing '+paths.length+' packages through npm…')
-  const found=await pool(paths,5,async row=>{
+  const {paths,...metadata}=await discover(base,ecosystem,json,textFile,routes)
+  if(!paths.length)throw Error('No supported public runtime dependencies found.')
+  progress('Tracing '+paths.length+' packages from '+metadata.format+'…')
+  const rust=metadata.ecosystem==='rust'
+  const found=await pool(paths,rust?1:5,async row=>{
     signal?.throwIfAborted()
     try {
-      const info=await json('https://registry.npmjs.org/'+encodeURIComponent(row.name)+'/'+row.ref)
-      const slug=source(info)
-      if(slug && slug.toLowerCase()!==repo.toLowerCase()) return {...row,slug}
+      if(rust && row!==paths[0])await new Promise(resolve=>setTimeout(resolve,1100))
+      const slug=await upstream(metadata.ecosystem,row,json,source)
+      if(slug && slug.toLowerCase()!==repo.toLowerCase()) return {...row,slug:project(slug)}
     } catch {}
   })
   const unique=found.filter((r,i)=>r && found.findIndex(x=>x?.slug.toLowerCase()===r.slug.toLowerCase())===i)
@@ -94,7 +95,7 @@ export async function build(input,{json=read,progress=()=>{},maxSources=10,signa
   const people=combine(groups)
   if(!people.length) throw Error(limited?'GitHub rate limit reached. Try a saved example or return later.':'No contributor data found. Check your connection or try a saved example.')
   return {repo,date:new Date().toISOString().slice(0,10),scanned:paths.length,found:unique.length,
-    direct:Object.keys(manifest.dependencies||{}).length,locked:!!lock?.packages,limited,
+    ...metadata,limited,
     groups:groups.map(({users,...row})=>row),people}
 }
 
@@ -105,6 +106,7 @@ export function creditLink(base, projects, id) {
   if(!match || !Number.isSafeInteger(id) || id<1) return null
   const url=new URL(base)
   url.search=new URLSearchParams({repo:match.repo,account:String(id)})
+  if(match.selected)url.searchParams.set("format",match.selected)
   return url.href
 }
 export function creditAccount(data, token) {

@@ -1,0 +1,31 @@
+name: Refresh example credits
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 11 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: refresh-example-credits
+jobs:
+  credits:
+    if: github.repository == 'kishormorol/nobody-builds-alone' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ./
+        with:
+          repository: kishormorol/adaptive-ai-scaffold
+      - name: Update only the live sample
+        run: |
+          mv nobody-builds-alone.svg assets/latest.svg
+          git add -- assets/latest.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh live dependency credits' -- assets/latest.svg
+          git push

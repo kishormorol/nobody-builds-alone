@@ -102,3 +102,9 @@ dialog video{display:block;border-radius:12px;width:100%;max-height:48vh;aspect-
   footer{flex-wrap:wrap;gap:14px}
   footer span{width:100%}
 }
+.examples{flex-wrap:wrap;gap:6px;max-width:525px}
+.examples button{padding:6px 8px}
+.formats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.formats label,.formats select{color:#bdbcc5;font-size:13px}
+.formats select{padding:6px 10px;background:var(--panel);border-radius:7px;border:1px solid #403f47;max-width:100%}
+@media(max-width:420px){.formats{gap:6px}.formats select{max-width:130px}.examples{margin-bottom:10px}}

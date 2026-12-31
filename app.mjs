@@ -1,5 +1,7 @@
+import {creditCard,recordReveal,videoType} from './export.mjs'
+import {formats} from './readers.mjs'
 import {widget} from './widget.mjs'
-import {build,presets,project,creditAccount,creditLink} from './graph.mjs'
+import {build,presets,project,creditAccount,creditLink,read} from './graph.mjs'
 import {Sky,image} from './sky.mjs'
 const $=id=>document.getElementById(id)
 const text=(tag,s,cls='')=>{const el=document.createElement(tag);el.textContent=s;el.className=cls;return el}
@@ -11,7 +13,7 @@ const sky=new Sky($('sky')),memory=new Map(), snapshots=presets.map((_,i)=>fetch
 let data,examples=[],limit=20,controller,rolling,active=false
 const standalone=location.protocol==='file:' || location.pathname.endsWith('/launch/preview.html')
 const base=standalone?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
-const url=()=>base+'?repo='+encodeURIComponent(data.repo)
+const url=()=>base+'?repo='+encodeURIComponent(data.repo)+(data.selected?'&format='+data.selected:'')
 function modal(...nodes){
   $('body').replaceChildren(...nodes);$('dialog').showModal()
   const old=sky.paused;sky.paused=true
@@ -53,7 +55,7 @@ function photo(p) {
   else img.addEventListener('load',paint,{once:true})
   return node
 }
-const projects=()=>[data,...examples.filter(d=>d.repo.toLowerCase()!==data.repo.toLowerCase())]
+const projects=()=>[...new Set([data,...examples,...memory.values()].filter(Boolean))]
 function detail(p){
   const hd=text('div','','identity');hd.append(photo(p),link(p.login,'@'+p.login+' ↗'))
   const address=creditLink(base,projects(),p.id)
@@ -67,6 +69,8 @@ function detail(p){
     try{await navigator.clipboard.writeText(address);feedback.textContent='Copied'}
     catch{fallback.hidden=false;fallback.select();feedback.textContent='Copy the selected link'}
   },'primary'),feedback)
+  const target=projects().find(d=>d.people.some(a=>a.id===p.id))
+  actions.append(button('Save contributor card',()=>creditCard(p,target,download)))
   const nodes=[hd,text('h2','Follow the connection'),actions,fallback]
   for(const d of projects()){
     const person=d.people.find(a=>a.id===p.id)
@@ -169,26 +173,27 @@ function render(d,isResult){
   $('tag').textContent=isResult?'Selected project':'Featured project'
   $('featured').href='https://github.com/'+d.repo
   $('featured').textContent=d.repo+' ↗'
-  $('coverage').textContent=d.date+' · '+d.direct+' direct dependencies. Checked '+d.scanned+' package names using '+(d.locked?'the npm lockfile where available':'manifest versions and latest metadata')+'. Sampled '+d.groups.length+' of '+d.found+' linked repositories, up to 100 records each. Accounts may include automation. See How it works for limits.'
+  const format=d.format || (d.locked?'npm lockfile where available':'package.json')
+  $('coverage').textContent=(d.warning?d.warning+' ':'')+d.date+' · '+d.direct+' direct dependencies. Checked '+d.scanned+' package names using '+format+'. Sampled '+d.groups.length+' of '+d.found+' linked repositories, up to 100 records each. Accounts may include automation. See How it works for limits.'
   $('sources').replaceChildren(...d.groups.map(g=>link(g.slug,g.path.join(' → ')+'  ↗ '+g.slug+(g.ref==='latest'?' (latest metadata)':' @ '+g.ref))))
   $('person').value='';$('all').checked=false;list()
   document.title=isResult?d.repo+' • Nobody Builds Alone':'Nobody Builds Alone • Open source credits'
 }
-async function openProject(input,save=true,account=null){
+async function openProject(input,save=true,account=null,ecosystem='auto'){
   if(active && data){render(data,false)}
   controller?.abort()
   const current=controller=new AbortController()
   const message=s=>{if(!current.signal.aborted)$('message').textContent=s}
   $('go').disabled=true
   try{
-    const name=project(input),key=name.toLowerCase()
-    const preset=presets.findIndex(r=>r.toLowerCase()===key)
-    const d=memory.get(key) || (preset>=0 && await snapshots[preset]) || await build(name,{progress:message,signal:current.signal,json:async u=>{
-      const r=await fetch(u,{signal:AbortSignal.any([current.signal,AbortSignal.timeout(14000)]),credentials:'omit'})
-      if(!r.ok)throw Object.assign(Error('Unavailable'),{status:r.status})
-      if(Number(r.headers.get('content-length'))>8000000)throw Error('File too large')
-      return r.json()
-    }})
+    const name=project(input),key=name.toLowerCase()+'|'+ecosystem
+    const preset=ecosystem==='auto'?presets.findIndex(r=>r.toLowerCase()===name.toLowerCase()):-1
+    const d=memory.get(key) || (preset>=0 && await snapshots[preset]) || await build(name,{
+      ecosystem,progress:message,signal:current.signal,
+      json:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)])),
+      textFile:u=>read(u,AbortSignal.any([current.signal,AbortSignal.timeout(14000)]),true)
+    })
+    if(ecosystem!=='auto')d.selected=ecosystem
     if(current.signal.aborted)return
     memory.set(key,d);message('');render(d,true)
     if(save && !standalone)history.pushState(null,'',url())
@@ -205,14 +210,15 @@ function home(){
   if(examples.length)render(examples[0],false)
 }
 $('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').select();$('query').focus()}
-$('search').onsubmit=e=>{e.preventDefault();openProject($('query').value)}
+$('search').onsubmit=e=>{e.preventDefault();openProject($('query').value,true,null,$('format').value)}
 for(const b of document.querySelectorAll('[data-demo]'))b.onclick=()=>openProject(presets[b.dataset.demo])
 function route(){
   if($('dialog').open)$('dialog').close()
   home()
   const params=new URLSearchParams(location.search)
   const name=params.get('repo')
-  if(name){$('query').value=name;openProject(name,false,params.get('account'))}
+  $('format').value=formats.includes(params.get('format'))?params.get('format'):'auto'
+  if(name){$('query').value=name;openProject(name,false,params.get('account'),$('format').value)}
 }
 window.onpopstate=route
 const canvas=$('sky')
@@ -271,6 +277,16 @@ $('share').onclick=()=>{
     copy('[![Nobody builds alone](./nobody-builds-alone.svg)]('+url()+')')
     feedback.textContent='Add the SVG beside your README and paste the Markdown above.'
   }))
+  if(videoType()){
+    const videoButton=button('Save 12s video',async()=>{
+      const buttons=[...actions.querySelectorAll('button')]
+      buttons.forEach(b=>b.disabled=true)
+      try{await recordReveal(sky,download,feedback)}
+      catch{feedback.textContent='Recording unavailable in this browser. Try Save poster.'}
+      finally{buttons.forEach(b=>b.disabled=false)}
+    })
+    actions.append(videoButton)
+  }
   if(navigator.share)actions.append(button('Share…',()=>navigator.share({title:document.title,url:url()}).catch(()=>{})))
   const social=text('div','','actions')
   const msg='I found '+data.people.length+' contributor accounts across '+data.groups.length+' upstream repos behind '+data.repo+'. Explore the open-source credits ↓'
