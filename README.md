@@ -14,6 +14,8 @@ My [small research app](https://github.com/kishormorol/adaptive-ai-scaffold/blob
 
 One path goes from [the app’s lockfile](https://github.com/kishormorol/adaptive-ai-scaffold/blob/main/package-lock.json) through Next.js to [PostCSS](https://github.com/postcss/postcss). Click a face to follow a path like that one and see the source.
 
+[Share the 12-second video](https://kishormorol.github.io/nobody-builds-alone/launch/) · [Show your mosaic](https://github.com/kishormorol/nobody-builds-alone/discussions/1)
+
 ## Find your credits
 
 1. Paste a public GitHub URL with a root `package.json`, or pick an example. No account or API key needed.

@@ -9,7 +9,8 @@ function link(path,title=path){
 function button(s,fn,cls='outline'){const b=text('button',s,cls);b.onclick=fn;return b}
 const sky=new Sky($('sky')),memory=new Map(), snapshots=presets.map((_,i)=>fetch('data/'+i+'.json').then(r=>r.json()).catch(()=>null))
 let data,examples=[],limit=20,controller,rolling,active=false
-const base=location.protocol==='file:'?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
+const standalone=location.protocol==='file:' || location.pathname.endsWith('/launch/preview.html')
+const base=standalone?'https://kishormorol.github.io/nobody-builds-alone/':new URL('./',location.href).href
 const url=()=>base+'?repo='+encodeURIComponent(data.repo)
 function modal(...nodes){
   $('body').replaceChildren(...nodes);$('dialog').showModal()
@@ -133,7 +134,7 @@ async function openProject(input,save=true){
     }})
     if(current.signal.aborted)return
     memory.set(key,d);message('');render(d,true)
-    if(save && location.protocol!=='file:')history.pushState(null,'',url())
+    if(save && !standalone)history.pushState(null,'',url())
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sky.paused)view('film')
   }catch(e){message(e.message)}
   finally{if(!current.signal.aborted)$('go').disabled=false}
@@ -142,7 +143,7 @@ function home(){
   controller?.abort();$('go').disabled=false;$('message').textContent=''
   if(examples.length)render(examples[0],false)
 }
-$('back').onclick=()=>{if(location.protocol!=='file:')history.pushState(null,'',base);home();$('query').focus()}
+$('back').onclick=()=>{if(!standalone)history.pushState(null,'',base);home();$('query').focus()}
 $('search').onsubmit=e=>{e.preventDefault();openProject($('query').value)}
 for(const b of document.querySelectorAll('[data-demo]'))b.onclick=()=>openProject(presets[b.dataset.demo])
 function route(){
